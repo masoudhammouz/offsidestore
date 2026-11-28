@@ -1,31 +1,45 @@
 /**
  * OFFSIDE brand pieces (no hooks → usable in server and client components).
- *   <Ring>       the logo's two-piece yellow/orange ring = centre circle
+ *   <Ring>       the logo's ring: four quarter arcs (yellow TL/BR, orange TR/BL),
+ *                split at 12, 3, 6 and 9 o'clock = the centre circle motif
  *   <PitchLines> thin chalk pitch markings (optionally drawing themselves)
- *   <Logo>       admin logo → public/custom file → ring + wordmark fallback
+ *   <Logo>       admin logo URL → else the emblem (logo-mark.png) + HTML wordmark
  */
 import type { CSSProperties } from "react";
 import { img } from "@/lib/images";
-import { LOGO_FILE } from "./config";
+import { BRAND, LOGO_MARK } from "./config";
 
 const R = 44;
 const C = 2 * Math.PI * R;
-const GAP = 9;
 
-/** Two arcs (yellow, orange) with gaps, like the logo ring. */
-export function Ring({ className = "", stroke = 7, title }: { className?: string; stroke?: number; title?: string }) {
-  const arc = C / 2 - GAP;
+/** The logo ring. `gap` = gap between quarters, in viewBox units (0–100). */
+export function Ring({ className = "", stroke = 6, gap = 2.4, title }: { className?: string; stroke?: number; gap?: number; title?: string }) {
+  const arc = C / 4 - gap;
+  // SVG circles start at 3 o'clock and run clockwise: BR, BL, TL, TR.
+  const colors = [BRAND.yellow, BRAND.orange, BRAND.yellow, BRAND.orange];
   return (
     <svg viewBox="0 0 100 100" className={className} role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
-      <circle cx="50" cy="50" r={R} fill="none" stroke="#FEE300" strokeWidth={stroke} strokeLinecap="round" strokeDasharray={`${arc} ${C - arc}`} transform="rotate(-160 50 50)" />
-      <circle cx="50" cy="50" r={R} fill="none" stroke="#EF6B20" strokeWidth={stroke} strokeLinecap="round" strokeDasharray={`${arc} ${C - arc}`} transform="rotate(20 50 50)" />
+      {colors.map((c, i) => (
+        <circle
+          key={i}
+          cx="50"
+          cy="50"
+          r={R}
+          fill="none"
+          stroke={c}
+          strokeWidth={stroke}
+          strokeDasharray={`${arc} ${C - arc}`}
+          transform={`rotate(${i * 90 + (gap / C) * 180} 50 50)`}
+        />
+      ))}
     </svg>
   );
 }
 
 /**
- * Half-pitch / full-pitch markings, landscape (viewBox 0 0 160 100).
- * `draw` animates each line with stroke-dashoffset (CSS .ofs-draw; reduced motion → shown at once).
+ * Full-pitch markings, landscape (viewBox 0 0 160 100).
+ * `draw` animates each line with stroke-dashoffset (CSS .ofs-draw, done in ≤ 1.15 s;
+ * reduced motion → shown at once).
  */
 export function PitchLines({ className = "", draw = false, opacity = 0.18 }: { className?: string; draw?: boolean; opacity?: number }) {
   const d = (len: number, delay = 0) => (draw ? { className: "ofs-draw", style: { "--len": len, animationDelay: `${delay}s` } as CSSProperties } : {});
@@ -45,23 +59,46 @@ export function PitchLines({ className = "", draw = false, opacity = 0.18 }: { c
   );
 }
 
-/** Ring + "OFFSIDE" wordmark, used until a logo file/URL is set. */
+/** "OFFSIDE JERSEYS" in the logo's colors, readable on dark (chalk + orange). */
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`} dir="ltr">
-      <Ring className="size-8" stroke={9} />
-      <span className="font-num text-xl leading-none tracking-wide text-chalk">
-        OFFSIDE<span className="ms-1 align-top text-[0.55em] text-signal">JERSEYS</span>
-      </span>
+    <span className={`font-num leading-none tracking-wide text-chalk ${className}`} dir="ltr">
+      OFFSIDE <span className="text-kick">JERSEYS</span>
     </span>
   );
 }
 
-export function Logo({ logoUrl, name, className = "h-10 w-auto", priority = false }: { logoUrl: string | null; name: string; className?: string; priority?: boolean }) {
-  const src = logoUrl ? img(logoUrl, 320) : LOGO_FILE;
-  if (!src) return <Wordmark />;
+/** Emblem + wordmark. The emblem is a 192 px PNG shown at ≤ 48 px (sharp on retina). */
+export function Logo({
+  logoUrl,
+  name,
+  className = "h-10 w-auto",
+  priority = false,
+  wordmark = "text-lg sm:text-xl",
+}: {
+  logoUrl: string | null;
+  name: string;
+  className?: string;
+  priority?: boolean;
+  /** Classes for the wordmark; null hides it (emblem only). */
+  wordmark?: string | null;
+}) {
+  if (logoUrl) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={img(logoUrl, 320)} alt={name} className={className} height={40} width={120} fetchPriority={priority ? "high" : undefined} decoding="async" />
+    );
+  }
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={name} className={className} height={40} width={120} fetchPriority={priority ? "high" : undefined} decoding="async" />
+    <span className="inline-flex items-center gap-2">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={LOGO_MARK} alt={wordmark === null ? name : ""} width={192} height={192} className={`${className} aspect-square`} fetchPriority={priority ? "high" : undefined} decoding="async" />
+      {wordmark !== null && (
+        <>
+          <Wordmark className={wordmark} />
+          <span className="sr-only">{name}</span>
+        </>
+      )}
+    </span>
   );
 }

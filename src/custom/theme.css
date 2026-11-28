@@ -12,9 +12,9 @@
   --color-pitch: #07080b;
   --color-surface: #11141a;
   --color-surface-2: #181c24;
-  --color-navy: #0f2346;
-  --color-signal: #fee300;
-  --color-kick: #ef6b20;
+  --color-navy: #0e2346;
+  --color-signal: #ffe300;
+  --color-kick: #f16a21;
   --color-chalk: #f4f1ea;
   --color-grey1: #c9c3b8;
   --color-grey2: #a39d92;
@@ -24,9 +24,9 @@
 
 :root {
   --pitch-black: #07080b;
-  --navy: #0f2346;
-  --signal-yellow: #fee300;
-  --kick-orange: #ef6b20;
+  --navy: #0e2346;
+  --signal-yellow: #ffe300;
+  --kick-orange: #f16a21;
   --chalk: #f4f1ea;
   --grey-1: #c9c3b8;
   --grey-2: #a39d92;
@@ -44,8 +44,8 @@
 
 html:has([data-offside]) {
   color-scheme: dark;
-  --store-primary: #fee300;
-  --store-accent: #ef6b20;
+  --store-primary: #ffe300;
+  --store-accent: #f16a21;
 
   /* Inverted, warm-tinted neutral scale (50 = darkest surface, 900 = chalk). */
   --color-neutral-50: #11141a;
@@ -224,11 +224,11 @@ html:has([data-offside]) body::before {
   background:
     radial-gradient(circle at 1px 1px, rgb(0 0 0 / 0.55) 1px, transparent 1.3px) 0 0 / 3px 3px,
     #0b0d12;
-  border-bottom: 1px solid rgb(254 227 0 / 0.25);
+  border-bottom: 1px solid rgb(255 227 0 / 0.25);
 }
 .ofs-led-text {
   color: var(--signal-yellow);
-  text-shadow: 0 0 6px rgb(254 227 0 / 0.45);
+  text-shadow: 0 0 6px rgb(255 227 0 / 0.45);
 }
 .ofs-marquee-track {
   animation: ofs-marquee var(--ofs-marquee-dur, 30s) linear infinite;

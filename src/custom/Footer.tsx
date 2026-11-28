@@ -12,11 +12,12 @@ import { waLink } from "@/lib/utils";
 import { Logo, PitchLines } from "./brand";
 import { versionNodes } from "./config";
 import { LangSwitch } from "./header-client";
+import { exchangeText, zonesText } from "./policy";
 
-export function Footer({ locale, storeName: name, tagline, categories: tree, pages, settings: s }: FooterProps) {
+export function Footer({ locale, storeName: name, tagline, categories: tree, pages, zones, exchangeDays, settings: s }: FooterProps) {
   const t = tr(locale);
   const versions = versionNodes(tree);
-  const days = s.exchangeDays ?? 1;
+  const exchange = exchangeText(exchangeDays, t);
   const exchangePage = pages.find((p) => p.slug === "exchange-policy");
   const deliveryPage = pages.find((p) => p.slug === "delivery");
   const socials = [
@@ -47,7 +48,7 @@ export function Footer({ locale, storeName: name, tagline, categories: tree, pag
 
       <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div className="space-y-3">
-          <Logo logoUrl={s.logoUrl} name={name} className="h-12 w-auto" />
+          <Logo logoUrl={s.logoUrl} name={name} className="h-12 w-auto" wordmark="text-2xl" />
           {tagline && <p className="text-sm text-grey1">{tagline}</p>}
           <ul className="space-y-1.5 text-sm text-grey1">
             <li>💵 {t("الدفع عند الاستلام", "Cash on delivery")}</li>
@@ -55,10 +56,10 @@ export function Footer({ locale, storeName: name, tagline, categories: tree, pag
               🔁{" "}
               {exchangePage ? (
                 <Link href={`/p/${exchangePage.slug}`} className="underline-offset-2 hover:text-signal hover:underline">
-                  {t(`تبديل خلال ${days === 1 ? "يوم" : `${days} أيام`} من الاستلام`, `Exchange within ${days} day${days === 1 ? "" : "s"} of delivery`)}
+                  {exchange}
                 </Link>
               ) : (
-                t(`تبديل خلال ${days === 1 ? "يوم" : `${days} أيام`} من الاستلام`, `Exchange within ${days} day${days === 1 ? "" : "s"} of delivery`)
+                exchange
               )}
             </li>
             <li>
@@ -70,6 +71,7 @@ export function Footer({ locale, storeName: name, tagline, categories: tree, pag
               ) : (
                 t("توصيل لكل المناطق", "Delivery to all areas")
               )}
+              {zones.length > 0 && <span className="mt-1 block text-xs text-grey2">{zonesText(zones, s.currencyCode, locale)}</span>}
             </li>
           </ul>
         </div>

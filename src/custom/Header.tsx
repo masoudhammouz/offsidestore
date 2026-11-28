@@ -23,7 +23,7 @@ export function Header({ locale, storeName: name, logoUrl, categories: tree, sho
         <div className="flex items-center gap-1">
           <BenchMenu tree={tree} storeName={name} showSale={showSale} />
           <Link href="/" className="flex items-center" aria-label={name}>
-            <Logo logoUrl={logoUrl} name={name} className="h-9 w-auto sm:h-10" priority />
+            <Logo logoUrl={logoUrl} name={name} className="h-9 w-auto sm:h-10" wordmark="hidden text-lg min-[400px]:inline sm:text-xl" priority />
           </Link>
         </div>
 

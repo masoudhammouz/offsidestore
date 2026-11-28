@@ -9,9 +9,9 @@ import type { CategoryNode } from "@/lib/catalog";
 
 export const BRAND = {
   pitchBlack: "#07080B",
-  navy: "#0F2346",
-  yellow: "#FEE300",
-  orange: "#EF6B20",
+  navy: "#0E2346",
+  yellow: "#FFE300",
+  orange: "#F16A21",
   chalk: "#F4F1EA",
   /** Warm greys for secondary text (AA ≥ 4.5 on pitch-black and the dark surfaces). */
   grey1: "#C9C3B8",
@@ -21,12 +21,16 @@ export const BRAND = {
 } as const;
 
 /**
- * Logo file in public/custom/. Set to the path once the file is there; `null`
- * shows the built-in ring + wordmark instead. Prefer a transparent PNG/SVG
- * (the current PNG has a black background, which is fine on this dark site).
- * The admin logo (Settings → logo URL) wins when set.
+ * The owner's logo (transparent PNG, 1081×1080): ring + ball + "OFFSIDE JERSEYS"
+ * in navy. Navy is unreadable on the dark site, so the full lockup is only used
+ * on light surfaces (og.png card). On dark the site shows LOGO_MARK (the ring +
+ * ball emblem, cropped by scripts/custom/brand-assets.mjs) + an HTML wordmark.
+ * The admin logo (Settings → logo URL) wins over both when set.
  */
-export const LOGO_FILE: string | null = null;
+export const LOGO_FILE: string | null = "/custom/logo.png";
+export const LOGO_MARK = "/custom/logo-mark.png";
+export const OG_IMAGE = "/custom/og.png";
+export const FAVICON = "/custom/favicon.png";
 
 /* ───────────── Versions (parent categories) ───────────── */
 
@@ -99,7 +103,7 @@ export const TEAM_COLORS: Record<string, string> = {
   arsenal: "#EF0107",
 };
 
-const TEAM_FALLBACK = ["#FEE300", "#EF6B20", "#7F9CD6", "#C9C3B8", "#4ADE80", "#F472B6"];
+const TEAM_FALLBACK = ["#FFE300", "#F16A21", "#7F9CD6", "#C9C3B8", "#4ADE80", "#F472B6"];
 
 export function teamColor(key: string, accent?: string | null): string {
   if (accent && /^#[0-9a-fA-F]{6}$/.test(accent)) return accent;
@@ -140,7 +144,9 @@ export type TeamEntry = {
   imageUrl: string | null;
   color: string;
   /** One link per version this team appears in, in version order. */
-  versions: { slug: string; version: Version }[];
+  versions: { slug: string; version: Version; productCount: number }[];
+  /** Published products over all its versions. */
+  productCount: number;
 };
 
 /** Teams grouped across versions, from the category tree (first image / accent found wins). */
@@ -153,10 +159,11 @@ export function groupTeams(tree: CategoryNode[]): TeamEntry[] {
       const key = teamKey(ch.slug, parent.slug);
       const t =
         map.get(key) ??
-        ({ key, nameAr: ch.nameAr, nameEn: ch.nameEn, imageUrl: null, color: teamColor(key, ch.accentColor), versions: [] } satisfies TeamEntry);
+        ({ key, nameAr: ch.nameAr, nameEn: ch.nameEn, imageUrl: null, color: teamColor(key, ch.accentColor), versions: [], productCount: 0 } satisfies TeamEntry);
       t.imageUrl ??= ch.imageUrl;
       if (ch.accentColor && /^#[0-9a-fA-F]{6}$/.test(ch.accentColor)) t.color = ch.accentColor;
-      t.versions.push({ slug: ch.slug, version });
+      t.versions.push({ slug: ch.slug, version, productCount: ch.productCount });
+      t.productCount += ch.productCount;
       map.set(key, t);
     }
   }
