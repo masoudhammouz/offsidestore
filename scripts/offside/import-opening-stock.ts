@@ -7,7 +7,7 @@
  * Reads data/offside-opening-stock.json and:
  *   1. creates the "player" attribute + its values (NONAME first);
  *   2. adds missing sizes to the existing "size" attribute (adults S…3XL, then kids 8…28);
- *   3. creates categories by slug, hidden (existing ones are left untouched; size charts empty);
+ *   3. creates categories by slug (active — the store hides empty ones; existing ones are left untouched; size charts empty);
  *   4. creates every product as a draft with the full player × size variant grid;
  *   5. adds the opening stock through moveStock() ("adjustment");
  *   6. links a generic placeholder image per product type (uploaded once to Cloudinary).
@@ -265,7 +265,6 @@ async function setupReferenceData(d: DataFile) {
           nameAr: c.ar,
           nameEn: c.en,
           sortOrder: c.sort,
-          isActive: false, // hidden until a product in it is published
           parentId: c.parent ? catIds.get(c.parent)! : null,
         })
         .returning({ id: schema.categories.id });
