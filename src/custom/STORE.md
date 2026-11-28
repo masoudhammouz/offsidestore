@@ -9,9 +9,9 @@ Concept **"Matchday"**: the site feels like walking into a stadium on match day.
 |---|---|---|
 | `--pitch-black` | `#07080B` | page background (site is dark) |
 | `--surface` / `--surface-2` | `#11141A` / `#181C24` | raised panels, inputs |
-| `--navy` | `#0F2346` | logo navy: surfaces/cards only, never small text on black |
-| `--signal-yellow` | `#FEE300` | primary, focus ring, LED text |
-| `--kick-orange` | `#EF6B20` | accent, sale, stock hints |
+| `--navy` | `#0E2346` | logo navy: surfaces/cards only, never small text on black |
+| `--signal-yellow` | `#FFE300` | primary, focus ring, LED text |
+| `--kick-orange` | `#F16A21` | accent, sale, stock hints |
 | `--chalk` | `#F4F1EA` | text, pitch lines |
 | `--grey-1/2/3` | `#C9C3B8` `#A39D92` `#8C867C` | secondary text |
 
@@ -21,7 +21,14 @@ Concept **"Matchday"**: the site feels like walking into a stadium on match day.
   - On pitch-black: chalk 17.8, yellow 15.5, orange 6.5, grey1 11.4, grey2 7.4, grey3 5.6.
   - On navy: grey3 is only 4.3, so **never use grey3 on navy**.
   - Black on yellow is 15.5; black on orange is 6.5. Buttons use black ink on the gradient.
-- The colors were not re-sampled from the logo file (it wasn't in `public/custom/` yet). Re-check once it is.
+- Yellow, orange and navy were **sampled from `logo.png`**: the average of opaque pixels in each color cluster. The brief's values were within 1–2 units.
+
+**Logo** (`public/custom/logo.png`, transparent, 1081×1080):
+- The logo is a four-quarter ring (yellow top-left/bottom-right, orange top-right/bottom-left, split at 12/3/6/9 o'clock), a navy ball on a hanger, and the wordmark "OFFSIDE JERSEYS" (navy + orange).
+- The logo's navy parts read at only about 1.2:1 on the black site. So:
+  - On dark, the site shows `logo-mark.png` (ring + ball; the white panels and ring carry it) plus an HTML wordmark in chalk + orange.
+  - The full logo appears only on a light card, in `og.png`.
+- `scripts/custom/brand-assets.mjs` regenerates `logo-mark.png` (192 px), `favicon.png` (96 px) and `og.png` (1200×630; the logo on a chalk card, centred so square crops on WhatsApp/Instagram keep it).
 
 **Fonts** (`fonts.ts`, next/font):
 - Changa 700/800, arabic + latin → `--ofs-font-head`, class `.font-head`.
@@ -29,7 +36,7 @@ Concept **"Matchday"**: the site feels like walking into a stadium on match day.
 - Body: IBM Plex Sans Arabic (admin setting, unchanged).
 
 **Motifs** (`brand.tsx`, `theme.css`):
-- `<Ring>`: the two-piece yellow/orange ring, the centre circle.
+- `<Ring>`: the logo's four-quarter ring, the centre circle (loader, hero, decoration).
 - `<PitchLines draw>`: chalk markings drawn with stroke-dashoffset, ≤ 1.15 s.
 - `.ofs-stripes` / `.ofs-divider`: diagonal kit stripes, mirrored in RTL.
 - CSS film grain: inline SVG noise on `body::before`, opacity 0.07.
@@ -62,8 +69,11 @@ Concept **"Matchday"**: the site feels like walking into a stadium on match day.
   - `parsePlayer("Lamine Yamal 10")` → `LAMINE YAMAL` / `10`.
   - "No name" / «بدون اسم» means a plain shirt.
 - **Logo:**
-  - The order is: the admin logo URL, then `LOGO_FILE` (`public/custom/…`), then the built-in ring + "OFFSIDE JERSEYS" wordmark.
-  - `LOGO_FILE` is `null` until the file is added.
+  - The order is: the admin logo URL (when set), else `LOGO_MARK` plus the HTML wordmark.
+  - `LOGO_FILE` = the full lockup, used on light surfaces only.
+- **Policy text** (`policy.ts`):
+  - `exchangeText(days)` reads the `exchangeDays` prop, with proper Arabic plurals.
+  - `zonesText(zones)` uses the `zones` prop.
 
 ## Header & announcement bar (phase 1)
 - **LED board:**
@@ -85,15 +95,68 @@ Concept **"Matchday"**: the site feels like walking into a stadium on match day.
 
 ## Footer
 - Players' tunnel: a navy → black gradient, a stripe divider, faint pitch lines, and a «FULL TIME» whistle line.
-- Content: versions, info pages, contact and social links, the logo, COD, the exchange window (`settings.exchangeDays`, linking to the exchange page) and delivery (links to the delivery page).
+- Content: versions, info pages, contact and social links, the logo, COD, the exchange window (the `exchangeDays` prop, linking to the exchange page) and delivery (the `zones` prop with prices, linking to the delivery page).
+
+## Home page (phase 2)
+`HomePage.tsx` and `home/*`. The order is fixed by the brief. The admin's section switches still turn sections off:
+
+| # | Section | Admin switch | Data |
+|---|---|---|---|
+| 1 | Kickoff hero | hero | `hero` (title, subtitle, image, 2 buttons) |
+| 2 | Pick your team | categories | `categoryTree` → `groupTeams` |
+| 3 | Versions | categories | `categoryTree` + `productCount` + config prices |
+| 4 | Today's line-up | featured | `featured` |
+| 5 | Countdown scoreboard | countdown | `countdown` (hidden when not set or past) |
+| 6 | Player or fan? | — | `compare.ts`; shown when both versions exist |
+| 7 | Latest drops | new | `newArrivals` |
+| 8 | Trust strip | trust-bar | `zones`, `exchangeDays` |
+
+Banners (after the hero) and "Most wanted" (best sellers, after latest drops) show only when they're enabled and have content.
+
+**Fallbacks:**
+- Hero:
+  - Title «البس فريقك» / "Wear Your Club".
+  - Buttons «تسوّق الآن» → /shop and «اختار فريقك» → #teams.
+  - The subtitle falls back to the tagline, then to a COD/delivery line.
+  - With no image, the logo emblem floats inside the hero.
+- The line-up uses featured products, else best sellers, else new arrivals.
+
+**Decisions:**
+- **Hero LCP:**
+  - The image is preloaded through `react-dom` `preload()` with a srcset and `fetchPriority=high`, and is never faded in from 0.
+  - The rotating ring is a separate element.
+  - The pitch lines draw in ≤ 1.15 s.
+  - Parallax runs only with a fine pointer, at ≥ 1024 px, without reduced motion, through CSS variables (no re-render).
+- **Teams:**
+  - Native scroll-snap, plus mouse drag-to-scroll; a drag never triggers a click.
+  - A team in one version is a link. A team in several opens a dialog sheet (focus moves in, Escape closes, focus returns).
+  - Kids and tracks have no team children, so they don't appear here; they're in Versions.
+- **Line-up on mobile = vertical pitch (goal to goal), not a carousel:**
+  - The whole line-up stays visible at once, which is the point of the idea.
+  - Four players per row still fit at 360 px (56 px shirts).
+  - A carousel would hide most of the team and lose the formation.
+  - From lg up, the pitch turns landscape and attacks toward the reading direction (`inset-inline-start`, so RTL mirrors).
+  - The formation adapts to the count (11 → 4-3-3, 8 → 3-3-1, …), and the first product leads the attack.
+- **Scoreboard:** ticks once a second by writing text into the digit cells. React doesn't re-render. It hides itself at zero.
+- **Player or fan:**
+  - A real `<input type=range>` over the images, so drag, tap, keyboard and screen readers all work.
+  - The player image is clipped from the inline-start side (RTL-aware).
+  - The points sit in a `<table>`.
+  - Placeholder fabric textures live in `public/custom/compare/*.svg`. To use real close-ups, swap the paths in `compare.ts`.
+- **Entrance motion:** CSS scroll-driven animation (`animation-timeline: view()`), with zero JS. Browsers without support show the sections as they are, and reduced motion turns it off.
+- **Checked at 360 px (ar) and 1440 px (en):** no horizontal overflow (scrollWidth = viewport). Header: solid after scrolling, clock running, progress line filling from the inline-start side.
 
 ## Settings to check in admin
 - **Size assistant:** `show_size_assistant` is currently **on** in the DB, but the brief says off. Turn it off in Settings → Look & colors.
-- **Favicon:**
-  - Set the favicon URL to `https://<your-domain>/custom/favicon.svg`.
-  - The settings field only accepts absolute URLs. See "Needs Base".
+- **Favicon:** set it to `/custom/favicon.png`.
+- **Default share image:** set it to `/custom/og.png`. Paths resolve against `NEXT_PUBLIC_SITE_URL`, so set that to the real domain.
+- **Home page:**
+  - Pick up to 11 featured products for the line-up.
+  - Set the hero image (a cut-out shirt on a transparent PNG looks best inside the ring).
+  - Set a countdown to show the scoreboard.
 
-## Needs Base (core) — not done here
-1. **Favicon / og:image from `public/custom/`:** let `faviconUrl` accept a site path (`/custom/favicon.svg`), and add a site-wide default og:image (setting or `public/custom/og.png`) in `[locale]/layout.tsx` metadata.
-2. **Shipping zones in slot props:** the footer and the home trust strip need zone names and prices. Today only `minDeliveryFee` reaches HomePage, and nothing reaches the Footer.
-3. **Product counts per category:** the version cards should show counts. `CategoryNode` and `HomeCategory` have none.
+## Done in Base (pulled)
+- Favicon and og:image accept site paths, and there's a default og:image setting.
+- `zones` and `exchangeDays` reach the Footer and HomePage.
+- `productCount` on categories.
+- `categoryTree` on HomePage.

@@ -240,13 +240,13 @@ export function BenchMenu({ tree, storeName, showSale }: { tree: CategoryNode[];
 }
 
 /** Team circle: category image, else accent color + initials. */
-export function TeamDot({ name, color, image, size = "size-9" }: { name: string; color: string; image: string | null; size?: string }) {
+export function TeamDot({ name, color, image, size = "size-9 text-[11px]", px = 36 }: { name: string; color: string; image: string | null; size?: string; px?: number }) {
   if (image) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={img(image, 96)} alt="" width={36} height={36} loading="lazy" className={`${size} shrink-0 rounded-full object-cover`} />;
+    return <img src={img(image, px * 2)} alt="" width={px} height={px} loading="lazy" className={`${size} shrink-0 rounded-full object-cover`} />;
   }
   return (
-    <span aria-hidden className={`${size} font-head flex shrink-0 items-center justify-center rounded-full text-[11px]`} style={{ background: color, color: inkOn(color) }}>
+    <span aria-hidden className={`${size} font-head flex shrink-0 items-center justify-center rounded-full`} style={{ background: color, color: inkOn(color) }}>
       {initials(name)}
     </span>
   );

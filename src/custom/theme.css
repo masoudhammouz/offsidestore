@@ -347,3 +347,101 @@ html:has([data-offside]) body::before {
     animation: ofs-fade 0.3s ease-out both !important;
   }
 }
+
+/* ───────────── Home (phase 2) ───────────── */
+
+/* Section entrance: scroll-driven, CSS only (browsers without it just show the section). */
+@supports (animation-timeline: view()) {
+  .ofs-reveal {
+    animation: ofs-fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+.ofs-noscroll {
+  scrollbar-width: none;
+}
+.ofs-noscroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hero: the image floats inside the ring; the stage follows the pointer (desktop, hero-client.tsx). */
+.ofs-float {
+  animation: ofs-float 6s ease-in-out infinite;
+}
+@keyframes ofs-float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.ofs-parallax {
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ofs-hero-glow {
+  background: radial-gradient(closest-side, rgb(255 227 0 / 0.22), rgb(241 106 33 / 0.1) 55%, transparent 75%);
+}
+
+/* Line-up pitch: mowed grass stripes. */
+.ofs-grass {
+  background-color: #0d3b24;
+  background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 12.5%, transparent 12.5% 25%);
+}
+@media (min-width: 1024px) {
+  .ofs-grass {
+    background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 6.25%, transparent 6.25% 12.5%);
+  }
+}
+/* Players: --vx/--vy on the vertical pitch (mobile), --lx/--ly on the landscape pitch (lg). */
+.ofs-player {
+  position: absolute;
+  inset-inline-start: var(--vx);
+  top: var(--vy);
+  transform: translate(-50%, -50%);
+}
+[dir="rtl"] .ofs-player {
+  transform: translate(50%, -50%);
+}
+@media (min-width: 1024px) {
+  .ofs-player {
+    inset-inline-start: var(--lx);
+    top: var(--ly);
+  }
+}
+
+/* Player-or-fan comparison: the player image is clipped from the inline-start side. */
+.ofs-compare-top {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+[dir="rtl"] .ofs-compare-top {
+  clip-path: inset(0 0 0 calc(100% - var(--pos)));
+}
+
+/* Version boards */
+.ofs-board {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.ofs-board:hover {
+  transform: translateY(-4px);
+  border-color: var(--v);
+  box-shadow: 0 12px 30px -12px var(--v);
+}
+.ofs-board:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ofs-reveal {
+    animation: none !important;
+  }
+  .ofs-parallax {
+    transform: none !important;
+  }
+  .ofs-board:hover {
+    transform: none;
+  }
+}
