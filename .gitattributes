@@ -1,1 +1,3 @@
 src/custom/** merge=ours
+
+public/custom/** merge=ours
