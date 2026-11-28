@@ -326,9 +326,9 @@ html:has([data-offside]) body::before {
 /* ───────────── Reduced motion: everything stops or just fades ───────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  html:has([data-offside]) *,
+  html:has([data-offside]) *::before,
+  html:has([data-offside]) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

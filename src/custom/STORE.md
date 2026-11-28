@@ -47,6 +47,7 @@ Concept **"Matchday"**: the site feels like walking into a stadium on match day.
 - `bg-white` maps to `--surface`, while `text-white` stays white (lightbox, WhatsApp button).
 - Light fills with `text-white` (`bg-primary`, `bg-accent`, `bg-neutral-700..900`) get black ink.
 - Primary (`--store-primary`) is forced to yellow and accent to orange on the storefront. The colors in admin → Look & colors don't affect this store's front.
+- **Rule: nothing in `theme.css` may affect `/admin`.** Every element or global selector is under `html:has([data-offside])`, including the reduced-motion reset. The only exceptions are `:root` custom properties and `.ofs-*` / `.font-head` / `.font-num` classes, which admin markup never uses. Checked on 2026-11-29: in the admin at 390 px with touch, `elementFromPoint` on every image button hits the button itself.
 
 ## Data mappings (`config.ts`, the one place)
 
