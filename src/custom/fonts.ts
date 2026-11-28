@@ -1,17 +1,14 @@
 /**
- * STORE SLOT — extra fonts. This file belongs to the store copy: the template
- * ships it once (no extra fonts) and never changes it.
- *
- * Base uses the font chosen in admin → Settings → Look & colors. To add your own,
- * load it with next/font and expose it as a CSS variable, e.g.:
- *
- *   import { Anton } from "next/font/google";
- *   const display = Anton({ subsets: ["latin"], weight: "400", variable: "--font-display" });
- *   export const fonts: StoreFonts = { className: display.variable };
- *
- * then use `var(--font-display)` in theme.css. Set `bodyFamily` to replace the
- * body font, e.g. bodyFamily: "var(--font-display)".
+ * OFFSIDE fonts (store slot). Body stays IBM Plex Sans Arabic (admin setting).
+ *   --ofs-font-head  Changa 700/800  — headings, Arabic + Latin
+ *   --ofs-font-num   Anton 400        — huge Latin numbers, prices, labels
+ * Used through theme.css (.font-head, .font-num).
  */
+import { Anton, Changa } from "next/font/google";
 import type { StoreFonts } from "@/core/custom-types";
 
-export const fonts: StoreFonts = { className: "" };
+const head = Changa({ subsets: ["arabic", "latin"], weight: ["700", "800"], display: "swap", variable: "--ofs-font-head" });
+// Numbers are not the LCP text: don't preload, swap in when ready.
+const num = Anton({ subsets: ["latin"], weight: "400", display: "swap", preload: false, variable: "--ofs-font-num" });
+
+export const fonts: StoreFonts = { className: `${head.variable} ${num.variable}` };

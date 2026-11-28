@@ -1,10 +1,349 @@
 /*
- * Store-specific CSS overrides. This file belongs to the STORE COPY — the
- * template ships it empty and never changes it again (see README.md here).
+ * OFFSIDE JERSEYS — "Matchday" theme. Store-owned (src/custom/**, merge=ours).
+ * Unlayered: wins over the template's layers.
  *
- * Rules here are unlayered, so they win over the template's components and
- * Tailwind utilities. Examples:
- *
- *   :root { --store-radius-card: 0.25rem; }
- *   .btn-primary { letter-spacing: 0.02em; }
+ * The storefront is dark. The dark palette is scoped to pages that render the
+ * OFFSIDE header (`[data-offside]`), so the admin panel stays light.
+ * Core store pages (cart, checkout, product…) use Tailwind neutrals; we invert
+ * that scale instead of touching their code.
  */
+
+@theme inline {
+  --color-pitch: #07080b;
+  --color-surface: #11141a;
+  --color-surface-2: #181c24;
+  --color-navy: #0f2346;
+  --color-signal: #fee300;
+  --color-kick: #ef6b20;
+  --color-chalk: #f4f1ea;
+  --color-grey1: #c9c3b8;
+  --color-grey2: #a39d92;
+  --color-grey3: #8c867c;
+  --color-grass: #0d3b24;
+}
+
+:root {
+  --pitch-black: #07080b;
+  --navy: #0f2346;
+  --signal-yellow: #fee300;
+  --kick-orange: #ef6b20;
+  --chalk: #f4f1ea;
+  --grey-1: #c9c3b8;
+  --grey-2: #a39d92;
+  --grey-3: #8c867c;
+  --surface: #11141a;
+  --surface-2: #181c24;
+  --ofs-gradient: linear-gradient(90deg, var(--signal-yellow), var(--kick-orange));
+  --ofs-header-h: 4rem;
+  /* next/font variables come from src/custom/fonts.ts */
+  --ofs-head: var(--ofs-font-head), var(--store-font), system-ui, sans-serif;
+  --ofs-num: var(--ofs-font-num), "Arial Narrow", Impact, sans-serif;
+}
+
+/* ───────────── Dark storefront palette ───────────── */
+
+html:has([data-offside]) {
+  color-scheme: dark;
+  --store-primary: #fee300;
+  --store-accent: #ef6b20;
+
+  /* Inverted, warm-tinted neutral scale (50 = darkest surface, 900 = chalk). */
+  --color-neutral-50: #11141a;
+  --color-neutral-100: #181c24;
+  --color-neutral-200: #262a33;
+  --color-neutral-300: #363b46;
+  --color-neutral-400: #8c867c;
+  --color-neutral-500: #a39d92;
+  --color-neutral-600: #b9b3a8;
+  --color-neutral-700: #d3cec4;
+  --color-neutral-800: #e6e2d9;
+  --color-neutral-900: #f4f1ea;
+  --color-neutral-950: #fbf9f4;
+
+  /* Status colors readable on dark. */
+  --color-red-50: #2a1214;
+  --color-red-100: #3b1619;
+  --color-red-400: #f87171;
+  --color-red-500: #f87171;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-green-50: #0e2618;
+  --color-green-700: #4ade80;
+  --color-green-800: #86efac;
+  --color-green-900: #bbf7d0;
+  --color-amber-50: #2a2108;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+
+  background: var(--pitch-black);
+}
+
+html:has([data-offside]) body {
+  background: var(--pitch-black);
+  color: var(--chalk);
+}
+
+/* Surfaces the core paints white. */
+html:has([data-offside]) :is(.bg-white, .bg-white\/95, .bg-white\/90, .bg-white\/80) {
+  background-color: var(--surface);
+}
+
+/* Light fills with white text → dark ink (primary is yellow, accent orange, neutrals inverted). */
+html:has([data-offside]) :is(.bg-primary, .bg-accent, .bg-neutral-700, .bg-neutral-800, .bg-neutral-900).text-white,
+html:has([data-offside]) .has-\[\:checked\]\:text-white:has(:checked) {
+  color: var(--pitch-black);
+}
+
+/* Buttons & inputs */
+html:has([data-offside]) .btn-primary {
+  background: var(--ofs-gradient);
+  color: var(--pitch-black);
+  font-family: var(--ofs-head);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+html:has([data-offside]) .btn-primary:hover {
+  opacity: 1;
+  filter: brightness(1.06);
+}
+html:has([data-offside]) .btn-secondary {
+  background: transparent;
+  border-color: rgb(244 241 234 / 0.35);
+  color: var(--chalk);
+}
+html:has([data-offside]) .btn-secondary:hover {
+  background: rgb(244 241 234 / 0.08);
+}
+html:has([data-offside]) .input {
+  background: var(--surface);
+  border-color: var(--color-neutral-300);
+  color: var(--chalk);
+}
+html:has([data-offside]) .input::placeholder {
+  color: var(--grey-3);
+}
+
+/* Big submit buttons in core (checkout, add to cart) use bg-primary → gradient too. */
+html:has([data-offside]) button.bg-primary {
+  background: var(--ofs-gradient);
+}
+
+/* Focus rings: always visible on dark. */
+html:has([data-offside]) :focus-visible {
+  outline: 2px solid var(--signal-yellow);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+html:has([data-offside]) ::selection {
+  background: var(--signal-yellow);
+  color: var(--pitch-black);
+}
+
+/* Film grain: tiny inline SVG noise, fixed, never captures clicks. */
+html:has([data-offside]) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ───────────── Type helpers ───────────── */
+
+.font-head {
+  font-family: var(--ofs-head);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.font-num {
+  font-family: var(--ofs-num);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.ofs-gradient-text {
+  background: var(--ofs-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ofs-gradient-bg {
+  background: var(--ofs-gradient);
+  color: var(--pitch-black);
+}
+
+/* Diagonal kit stripes (section divider / panel texture). */
+.ofs-stripes {
+  background-image: repeating-linear-gradient(-55deg, rgb(244 241 234 / 0.05) 0 10px, transparent 10px 22px);
+}
+.ofs-divider {
+  height: 14px;
+  background-image: repeating-linear-gradient(-55deg, var(--signal-yellow) 0 8px, transparent 8px 16px, var(--kick-orange) 16px 24px, transparent 24px 32px);
+  opacity: 0.85;
+}
+[dir="rtl"] .ofs-divider,
+[dir="rtl"] .ofs-stripes {
+  transform: scaleX(-1);
+}
+
+/* ───────────── Header ───────────── */
+
+.ofs-header {
+  transition:
+    background-color 0.25s ease,
+    backdrop-filter 0.25s ease,
+    border-color 0.25s ease;
+  border-bottom: 1px solid transparent;
+}
+.ofs-header[data-solid="true"] {
+  background-color: rgb(7 8 11 / 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgb(244 241 234 / 0.08);
+}
+.ofs-header[data-solid="false"] {
+  background-color: transparent;
+}
+.ofs-progress {
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+[dir="rtl"] .ofs-progress {
+  transform-origin: right center;
+}
+
+/* ───────────── LED announcement board ───────────── */
+
+.ofs-led {
+  background:
+    radial-gradient(circle at 1px 1px, rgb(0 0 0 / 0.55) 1px, transparent 1.3px) 0 0 / 3px 3px,
+    #0b0d12;
+  border-bottom: 1px solid rgb(254 227 0 / 0.25);
+}
+.ofs-led-text {
+  color: var(--signal-yellow);
+  text-shadow: 0 0 6px rgb(254 227 0 / 0.45);
+}
+.ofs-marquee-track {
+  animation: ofs-marquee var(--ofs-marquee-dur, 30s) linear infinite;
+}
+[dir="rtl"] .ofs-marquee-track {
+  animation-name: ofs-marquee-rtl;
+}
+.ofs-led:hover .ofs-marquee-track,
+.ofs-led:focus-within .ofs-marquee-track {
+  animation-play-state: paused;
+}
+.ofs-led-static {
+  display: none;
+}
+@keyframes ofs-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes ofs-marquee-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+/* ───────────── Centre-circle ring ───────────── */
+
+.ofs-spin {
+  animation: ofs-spin 1s linear infinite;
+}
+.ofs-spin-slow {
+  animation: ofs-spin 40s linear infinite;
+}
+@keyframes ofs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pitch lines drawing themselves (stroke-dashoffset). */
+.ofs-draw {
+  stroke-dasharray: var(--len, 1000);
+  stroke-dashoffset: var(--len, 1000);
+  animation: ofs-draw 0.85s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes ofs-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ofs-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ofs-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mobile "bench" sheet */
+.ofs-sheet {
+  animation: ofs-sheet-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes ofs-sheet-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+[dir="rtl"] .ofs-sheet {
+  animation-name: ofs-sheet-in-rtl;
+}
+@keyframes ofs-sheet-in-rtl {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* ───────────── Footer tunnel ───────────── */
+
+.ofs-tunnel {
+  background: linear-gradient(180deg, var(--navy) 0%, #0a1222 35%, var(--pitch-black) 100%);
+}
+
+/* ───────────── Reduced motion: everything stops or just fades ───────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ofs-draw {
+    stroke-dashoffset: 0;
+  }
+  .ofs-marquee-wrap {
+    display: none;
+  }
+  .ofs-led-static {
+    display: block;
+  }
+  .ofs-motion-fade {
+    animation: ofs-fade 0.3s ease-out both !important;
+  }
+}

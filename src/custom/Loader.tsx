@@ -1,13 +1,17 @@
 /**
- * STORE SLOT — loading placeholder (cart, checkout).
- * This file belongs to the store copy: replace the body to restyle. The
- * template ships it once and never changes it (git pull keeps your version).
- * Props: `LoaderProps` in src/core/custom-types.ts (all data comes from core; don't query the DB here).
- * Rendered inside a client component: hooks are fine. Bilingual text: tr(locale) from "@/lib/t".
+ * STORE SLOT — loading placeholder (cart, checkout): the two-piece logo ring spinning.
+ * Reduced motion: the ring stays still (theme.css stops all animations).
  */
 import type { LoaderProps } from "@/core/custom-types";
-import { DefaultLoader } from "@/core/defaults/client-small";
+import { tr } from "@/lib/t";
+import { Ring } from "./brand";
 
-export function Loader(props: LoaderProps) {
-  return <DefaultLoader {...props} />;
+export function Loader({ locale, size = "sm" }: LoaderProps) {
+  const t = tr(locale);
+  return (
+    <div role="status" className={`flex ${size === "md" ? "h-60" : "h-40"} items-center justify-center`}>
+      <Ring className="ofs-spin size-14" stroke={8} />
+      <span className="sr-only">{t("جاري التحميل…", "Loading…")}</span>
+    </div>
+  );
 }
