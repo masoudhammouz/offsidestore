@@ -124,9 +124,13 @@ export function inkOn(hex: string): string {
   return l > 0.2 ? BRAND.pitchBlack : BRAND.chalk;
 }
 
-/** "Real Madrid" → "RM", "Barcelona" → "BAR", "برشلونة" → "بر". */
+/** "Real Madrid" → "RM", "Barcelona" → "BAR", "برشلونة" → "بر", "البرتغال" → "بر" (Arabic article «ال» dropped). */
 export function initials(name: string): string {
-  const words = name.trim().split(/[\s-]+/).filter(Boolean);
+  const words = name
+    .trim()
+    .split(/[\s-]+/)
+    .filter(Boolean)
+    .map((w) => (/^ال/.test(w) && w.length > 3 ? w.slice(2) : w));
   if (words.length > 1) return words.slice(0, 2).map((w) => w[0]).join("").toUpperCase();
   const w = words[0] ?? "";
   return /^[A-Za-z]/.test(w) ? w.slice(0, 3).toUpperCase() : w.slice(0, 2);

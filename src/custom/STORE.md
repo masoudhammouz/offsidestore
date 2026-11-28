@@ -173,21 +173,47 @@ Banners (after the hero) and "Most wanted" (best sellers, after latest drops) sh
   - It's used as a gradient (`color-mix` with black), with stripes and a bottom rail.
 - **Content:** a huge name, the team image or the initials circle, the version badge, a link to the parent version, the product count (`productCount`), and the version price label.
 - **Contrast:** secondary text is chalk/80, so it stays readable on light team colors.
-- **Not done:** "also in: …" links. See "Needs Base".
+- **Also in:** on team pages, the same team in the other versions, as chips with badge, name and price. They come from `categoryTree` (Base), matched by team key, and only visible categories are linked.
 
 **Filters ("tactical chips"):**
 - CSS only in `theme.css`. The core `Listing` logic is untouched.
+- It uses Base's data hooks `[data-filter-chip]` and `[data-listing-toolbar]`.
 - Chips are squared Changa labels with a gradient when checked, and legends are Anton in yellow.
 - On mobile, the toolbar (Filters · count · sort) sticks under the header.
-- It hooks into core markup (`#filters`, `div:has(> details.lg:hidden)`). If Base renames these, the filters still work and only lose the styling. See "Needs Base".
+
+## Product page (phase 4)
+**VariantPicker:**
+- **Player → team sheet:**
+  - A grid of buttons, each with a numbered circle (Anton) and the name, parsed from the localized label.
+  - "No name" shows "—".
+  - Players unavailable with the current size are faded and struck through, but still selectable. Disabling them could trap the user after picking a size first.
+- **Size:** big Anton buttons. A size out of stock for the chosen player is struck through and `disabled`, with an aria-label "… sold out".
+- **Other attributes:** simple chips or swatches.
+- **Size help:**
+  - The guide shows only if the category has a size chart (none yet).
+  - "Find my size" shows only when core passes it, which happens only when the setting is on.
+- Each group is a `role=group` labelled with the attribute name and the current choice, or «اختار» (choose) in orange.
+
+**ProductHeroExtras → «اطبع ظهرك» (back print):**
+- **The print:**
+  - It uses the ENGLISH value of the selected player: `parsePlayer("Lamine Yamal 10")` → LAMINE YAMAL / 10.
+  - The name is uppercase in Anton, arched on a `textPath`, and auto-sized to its length. It sits above a big number.
+  - "No name" gives a clean back. With no player chosen yet, a prompt shows.
+- **Shirt:**
+  - If a product image's alt text contains back / ظهر / خلف, that image is used, clipped to the shirt shape with a chalk print on top. **To use a real back photo, set that image's alt text to "back".**
+  - Otherwise an SVG silhouette tinted with the team color (`teamColor`, from the category slug). Ink is black or chalk for contrast.
+- **Updates and accessibility:**
+  - It updates instantly, with a small pop-in (`.ofs-print`, keyed on the player).
+  - The caption is `aria-live`, and the SVG has a matching aria-label.
+- **Fonts:** Anton now loads `latin-ext` too (MODRIĆ, CUBARSÍ…). The browser fetches it only when such a glyph appears.
+
+**Kept from core:**
+- **Stock hint:** core shows «باقي N قطع بس» when the variant has ≤ `lowStockThreshold` (3). It's recolored kick-orange via `--color-amber-600` (the only use of that color), so there's no duplicate hint in the slot.
+- **Description, delivery zones and the exchange policy:** they stay in core's details blocks. The description and delivery are open by default.
+- **Headings:** store page `h1`s use the heading font (Changa).
 
 ## Needs Base (core)
-1. **CategoryHeader needs the category tree:**
-   - Add `categoryTree: CategoryNode[]` to `CategoryHeaderProps`, from `getCategoryTree()` in `c/[slug]/page.tsx`. It's cached, and the store layout already fetches it.
-   - With it, the header can list the same team in the other versions ("also in: نسخة جمهور · أطفال").
-2. **Optional styling hooks:**
-   - Add `data-listing-toolbar` on the Listing toolbar row and `data-filter-chip` on filter chip labels.
-   - Then `theme.css` can drop the structural selectors.
+- Nothing open. Done in Base: `categoryTree` on CategoryHeader, plus the `data-listing-toolbar` / `data-filter-chip` hooks.
 
 ## Settings to check in admin
 - **Size assistant:** `show_size_assistant` is currently **on** in the DB, but the brief says off. Turn it off in Settings → Look & colors.

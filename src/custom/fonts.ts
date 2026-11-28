@@ -9,6 +9,6 @@ import type { StoreFonts } from "@/core/custom-types";
 
 const head = Changa({ subsets: ["arabic", "latin"], weight: ["700", "800"], display: "swap", variable: "--ofs-font-head" });
 // Numbers are not the LCP text: don't preload, swap in when ready.
-const num = Anton({ subsets: ["latin"], weight: "400", display: "swap", preload: false, variable: "--ofs-font-num" });
+const num = Anton({ subsets: ["latin", "latin-ext"], weight: "400", display: "swap", preload: false, variable: "--ofs-font-num" });
 
 export const fonts: StoreFonts = { className: `${head.variable} ${num.variable}` };

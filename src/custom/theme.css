@@ -488,17 +488,16 @@ html:has([data-offside]) body::before {
 }
 
 /* ───────────── Category filters: "tactical" chips (CSS only — core Listing logic untouched) ───────────── */
-/* Hooks into core markup (#filters form, the mobile toolbar that holds the Filters <details>).
-   If Base renames these, the filters still work; they just lose this styling. */
+/* Uses Base's data hooks: [data-listing-toolbar] (Filters · count · sort row) and [data-filter-chip]. */
 
-html:has([data-offside]) #filters legend {
+html:has([data-offside]) fieldset:has([data-filter-chip]) > legend {
   font-family: var(--ofs-num);
   letter-spacing: 0.2em;
   font-weight: 400;
   color: var(--signal-yellow);
   text-transform: uppercase;
 }
-html:has([data-offside]) #filters label:has(> input[type="checkbox"].sr-only) {
+html:has([data-offside]) [data-filter-chip] {
   border-radius: 6px;
   border-color: rgb(244 241 234 / 0.18);
   background: var(--surface-2);
@@ -509,22 +508,22 @@ html:has([data-offside]) #filters label:has(> input[type="checkbox"].sr-only) {
     border-color 0.15s ease,
     background 0.15s ease;
 }
-html:has([data-offside]) #filters label:has(> input[type="checkbox"].sr-only):hover {
+html:has([data-offside]) [data-filter-chip]:hover {
   border-color: var(--signal-yellow);
 }
-html:has([data-offside]) #filters label:has(> input[type="checkbox"].sr-only:checked) {
+html:has([data-offside]) [data-filter-chip]:has(:checked) {
   background: var(--ofs-gradient);
   border-color: transparent;
   color: var(--pitch-black);
 }
-html:has([data-offside]) #filters label:has(> input:focus-visible) {
+html:has([data-offside]) [data-filter-chip]:has(:focus-visible) {
   outline: 2px solid var(--signal-yellow);
   outline-offset: 2px;
 }
 
-/* Mobile: the toolbar (Filters · count · sort) sticks under the header like a tactics board. */
+/* Mobile: the toolbar sticks under the header like a tactics board. */
 @media (max-width: 1023.98px) {
-  html:has([data-offside]) div:has(> details.lg\:hidden > summary) {
+  html:has([data-offside]) [data-listing-toolbar] {
     position: sticky;
     top: var(--ofs-header-h);
     z-index: 30;
@@ -535,13 +534,37 @@ html:has([data-offside]) #filters label:has(> input:focus-visible) {
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgb(244 241 234 / 0.08);
   }
-  html:has([data-offside]) details.lg\:hidden > summary {
+  html:has([data-offside]) [data-listing-toolbar] > details > summary {
     font-family: var(--ofs-head);
     border-color: var(--signal-yellow);
     color: var(--signal-yellow);
   }
-  html:has([data-offside]) details.lg\:hidden[open] > div {
+  html:has([data-offside]) [data-listing-toolbar] > details[open] > div {
     border-top: 3px solid var(--signal-yellow);
     background: var(--surface);
+  }
+}
+
+/* ───────────── Product page (phase 4) ───────────── */
+
+/* Store page titles (product, cart, checkout…) in the heading font. */
+html:has([data-offside]) main h1 {
+  font-family: var(--ofs-head);
+  font-weight: 800;
+}
+/* Core's "only N left" hint (the only text-amber-600 in the store) → kick orange. */
+html:has([data-offside]) {
+  --color-amber-600: #f16a21;
+}
+/* Back print: the new name/number pops in when the player changes. */
+.ofs-print {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ofs-print-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes ofs-print-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
   }
 }

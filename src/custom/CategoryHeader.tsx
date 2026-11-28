@@ -2,22 +2,23 @@
  * STORE SLOT — category page header: accent-color gradient, huge name, team
  * image (if uploaded), version badge, product count, breadcrumb to the version.
  * Accent: the category's admin accent color → team color (config) → version color.
- *
- * Not here yet: "also in: نسخة جمهور · أطفال" links to the same team in other
- * versions. The slot only receives this category; it needs the category tree
- * from core (see STORE.md → "Needs Base").
+ * Team pages: "also in: نسخة جمهور · اقتصادية" — the same team (slug suffix) in
+ * the other versions, from the core category tree (only visible categories).
  */
 import { Link } from "@/i18n/navigation";
 import type { CategoryHeaderProps } from "@/core/custom-types";
 import { img } from "@/lib/images";
 import { tr } from "@/lib/t";
-import { initials, inkOn, teamColor, teamKey, versionOf } from "./config";
+import { groupTeams, initials, inkOn, teamColor, teamKey, versionOf } from "./config";
 
-export function CategoryHeader({ locale, category: c }: CategoryHeaderProps) {
+export function CategoryHeader({ locale, category: c, categoryTree }: CategoryHeaderProps) {
   const t = tr(locale);
+  const ar = locale === "ar";
   const version = versionOf(c.parent?.slug) ?? versionOf(c.slug);
   const isTeam = !!c.parent && !!versionOf(c.parent.slug);
-  const accent = isTeam ? teamColor(teamKey(c.slug, c.parent?.slug), c.accentColor) : (c.accentColor ?? version?.color ?? "#FFE300");
+  const key = isTeam ? teamKey(c.slug, c.parent?.slug) : null;
+  const accent = key ? teamColor(key, c.accentColor) : (c.accentColor ?? version?.color ?? "#FFE300");
+  const elsewhere = key ? (groupTeams(categoryTree).find((tm) => tm.key === key)?.versions.filter((v) => v.slug !== c.slug) ?? []) : [];
 
   return (
     <header
@@ -67,6 +68,25 @@ export function CategoryHeader({ locale, category: c }: CategoryHeaderProps) {
             )}
           </p>
           {c.description && <p className="mt-2 max-w-2xl text-sm text-chalk/80">{c.description}</p>}
+          {elsewhere.length > 0 && (
+            <nav aria-label={t("نفس الفريق بنسخ ثانية", "Same team in other versions")} className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+              <span className="text-chalk/80">{t("كمان موجود بـ:", "Also in:")}</span>
+              {elsewhere.map((v) => (
+                <Link
+                  key={v.slug}
+                  href={`/c/${v.slug}`}
+                  className="font-head flex items-center gap-1.5 rounded-full border border-chalk/20 bg-pitch/50 py-1 ps-1.5 pe-3 transition hover:border-[var(--v)]"
+                  style={{ ["--v" as string]: v.version.color }}
+                >
+                  <span className="font-num rounded-full px-1.5 py-0.5 text-[10px] tracking-wider" style={{ background: v.version.color, color: v.version.ink }}>
+                    {v.version.badge}
+                  </span>
+                  {ar ? v.version.labelAr : v.version.labelEn}
+                  {v.version.price != null && <span className="font-num text-signal">{v.version.price}₪</span>}
+                </Link>
+              ))}
+            </nav>
+          )}
         </div>
       </div>
       <span aria-hidden className="absolute inset-x-0 bottom-0 h-1" style={{ background: accent }} />
