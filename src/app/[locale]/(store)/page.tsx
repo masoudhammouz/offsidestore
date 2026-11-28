@@ -4,7 +4,7 @@ import { resolveCountdown, resolveHero } from "@/lib/home-content";
 import { getActiveBanners, getCategoryTree, getShippingZones, listProducts, type CategoryNode } from "@/lib/catalog";
 import { getSettings, toPublicSettings } from "@/lib/settings";
 import { pick } from "@/lib/localized";
-import { toCardData } from "@/core/slot-data";
+import { toCardData, toZoneInfo } from "@/core/slot-data";
 import type { HomeCategory } from "@/core/custom-types";
 import { HomeExtra } from "@/custom/home-extra";
 import { HomePage as HomePageSlot } from "@/custom/HomePage";
@@ -31,7 +31,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const flat = new Map<number, CategoryNode>();
   for (const c of tree) for (const n of [c, ...c.children]) flat.set(n.id, n);
   const pickedCats = (s.featuredCategoryIds ?? []).map((id) => flat.get(id)).filter((c): c is CategoryNode => !!c);
-  const toHomeCat = (c: CategoryNode): HomeCategory => ({ id: c.id, slug: c.slug, name: pick(c, "name", locale), imageUrl: c.imageUrl, accentColor: c.accentColor });
+  const toHomeCat = (c: CategoryNode): HomeCategory => ({
+    id: c.id,
+    slug: c.slug,
+    name: pick(c, "name", locale),
+    imageUrl: c.imageUrl,
+    accentColor: c.accentColor,
+    productCount: c.productCount,
+  });
 
   return (
     <HomePageSlot
@@ -52,11 +59,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       }))}
       categories={(pickedCats.length ? pickedCats : tree).map(toHomeCat)}
       categoriesPicked={pickedCats.length > 0}
+      categoryTree={tree}
       newArrivals={card(latest.items)}
       featured={card(featuredItems)}
       featuredPicked={!!picked?.items.length}
       bestSellers={card(best.items)}
       minDeliveryFee={zones.length ? Math.min(...zones.map((z) => Number(z.price))) : null}
+      zones={toZoneInfo(zones, locale)}
+      exchangeDays={s.exchangeDays}
       extra={<HomeExtra locale={locale} />}
     />
   );
