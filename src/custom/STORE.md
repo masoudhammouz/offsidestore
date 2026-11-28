@@ -146,6 +146,49 @@ Banners (after the hero) and "Most wanted" (best sellers, after latest drops) sh
 - **Entrance motion:** CSS scroll-driven animation (`animation-timeline: view()`), with zero JS. Browsers without support show the sections as they are, and reduced motion turns it off.
 - **Checked at 360 px (ar) and 1440 px (en):** no horizontal overflow (scrollWidth = viewport). Header: solid after scrolling, clock running, progress line filling from the inline-start side.
 
+## Product card & category page (phase 3)
+**ProductCard** ("player card"):
+- **Layout:**
+  - A 1 px gradient frame (`.ofs-card`) around a dark card.
+  - The image sits on a navy panel with faint kit stripes (they show behind cut-out shirts and while loading).
+  - Images use the Cloudinary srcset, with fixed width/height and an aspect of 4/5, so there's no layout shift.
+- **Price:**
+  - It sits in the top-start corner as a big Anton "rating", taken from `pricing` as given. `price.ts` only splits it into number + symbol for display.
+  - On sale: the new price shows in orange, the old one small and struck through, plus the sale badge (core's `badge` text).
+- **Version badge:** top-end, from `versionOfProduct`. It's the parent category, or the category itself for kids/tracks.
+- **Player chips:**
+  - In-stock values of the `player` attribute: the first 3, then "+N".
+  - "No name" is hidden unless it's the only value, in which case it shows as «بدون اسم».
+- **Stock states:**
+  - Sold out: the image is greyed out, with a slanted «نفدت / SOLD OUT» stamp.
+  - Low stock: an orange «آخر القطع» pill.
+- **Hover (desktop):**
+  - CSS only, so there's no JS per card: a light 3D tilt (mirrored in RTL) plus a passing shine.
+  - Only on `(hover:hover) and (pointer:fine)` without reduced motion.
+- **Detail:** `dir="ltr"` goes only on the number spans. On the positioned box it would flip `start-0` to the left in Arabic.
+
+**CategoryHeader:**
+- **Accent color:**
+  - Order: the admin accent, then the team color (`TEAM_COLORS`), then the version color.
+  - It's used as a gradient (`color-mix` with black), with stripes and a bottom rail.
+- **Content:** a huge name, the team image or the initials circle, the version badge, a link to the parent version, the product count (`productCount`), and the version price label.
+- **Contrast:** secondary text is chalk/80, so it stays readable on light team colors.
+- **Not done:** "also in: …" links. See "Needs Base".
+
+**Filters ("tactical chips"):**
+- CSS only in `theme.css`. The core `Listing` logic is untouched.
+- Chips are squared Changa labels with a gradient when checked, and legends are Anton in yellow.
+- On mobile, the toolbar (Filters · count · sort) sticks under the header.
+- It hooks into core markup (`#filters`, `div:has(> details.lg:hidden)`). If Base renames these, the filters still work and only lose the styling. See "Needs Base".
+
+## Needs Base (core)
+1. **CategoryHeader needs the category tree:**
+   - Add `categoryTree: CategoryNode[]` to `CategoryHeaderProps`, from `getCategoryTree()` in `c/[slug]/page.tsx`. It's cached, and the store layout already fetches it.
+   - With it, the header can list the same team in the other versions ("also in: نسخة جمهور · أطفال").
+2. **Optional styling hooks:**
+   - Add `data-listing-toolbar` on the Listing toolbar row and `data-filter-chip` on filter chip labels.
+   - Then `theme.css` can drop the structural selectors.
+
 ## Settings to check in admin
 - **Size assistant:** `show_size_assistant` is currently **on** in the DB, but the brief says off. Turn it off in Settings → Look & colors.
 - **Favicon:** set it to `/custom/favicon.png`.
