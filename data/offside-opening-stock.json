@@ -1,0 +1,2371 @@
+{
+ "supplierNote": "OFFSIDE opening stock (from 'Player version Shirts quantity' sheet, Available columns)",
+ "playerAttribute": {
+  "code": "player",
+  "ar": "اللاعب",
+  "en": "Player",
+  "sort": 0
+ },
+ "players": [
+  {
+   "code": "BELLINGHAM5",
+   "en": "Bellingham 5",
+   "ar": "بيلينغهام 5"
+  },
+  {
+   "code": "CUBARSI2",
+   "en": "Cubarsí 2",
+   "ar": "كوبارسي 2"
+  },
+  {
+   "code": "DEBRUYNE17",
+   "en": "De Bruyne 17",
+   "ar": "دي بروين 17"
+  },
+  {
+   "code": "DEMBELE10",
+   "en": "Dembélé 10",
+   "ar": "ديمبيلي 10"
+  },
+  {
+   "code": "HAALAND9",
+   "en": "Haaland 9",
+   "ar": "هالاند 9"
+  },
+  {
+   "code": "HAKIMI2",
+   "en": "Hakimi 2",
+   "ar": "حكيمي 2"
+  },
+  {
+   "code": "KANE9",
+   "en": "Kane 9",
+   "ar": "كين 9"
+  },
+  {
+   "code": "LAUTARO10",
+   "en": "Lautaro 10",
+   "ar": "لاوتارو 10"
+  },
+  {
+   "code": "LEWANDOWSKI9",
+   "en": "Lewandowski 9",
+   "ar": "ليفاندوفسكي 9"
+  },
+  {
+   "code": "MAHREZ7",
+   "en": "Riyad Mahrez 7",
+   "ar": "رياض محرز 7"
+  },
+  {
+   "code": "MARMOUSH7",
+   "en": "Omar Marmoush 7",
+   "ar": "عمر مرموش 7"
+  },
+  {
+   "code": "MBAPPE10",
+   "en": "Mbappé 10",
+   "ar": "مبابي 10"
+  },
+  {
+   "code": "MBAPPE9",
+   "en": "Mbappé 9",
+   "ar": "مبابي 9"
+  },
+  {
+   "code": "MESSI10",
+   "en": "Messi 10",
+   "ar": "ميسي 10"
+  },
+  {
+   "code": "MODRIC14",
+   "en": "Modrić 14",
+   "ar": "مودريتش 14"
+  },
+  {
+   "code": "MUSIALA10",
+   "en": "Musiala 10",
+   "ar": "موسيالا 10"
+  },
+  {
+   "code": "NEYMAR10",
+   "en": "Neymar 10",
+   "ar": "نيمار 10"
+  },
+  {
+   "code": "NONAME",
+   "en": "No name",
+   "ar": "بدون اسم"
+  },
+  {
+   "code": "OLISE17",
+   "en": "Olise 17",
+   "ar": "أوليسيه 17"
+  },
+  {
+   "code": "PEDRI8",
+   "en": "Pedri 8",
+   "ar": "بيدري 8"
+  },
+  {
+   "code": "RAPHINHA10",
+   "en": "Raphinha 10",
+   "ar": "رافينيا 10"
+  },
+  {
+   "code": "RASHFORD14",
+   "en": "Rashford 14",
+   "ar": "راشفورد 14"
+  },
+  {
+   "code": "RODRYGO11",
+   "en": "Rodrygo 11",
+   "ar": "رودريغو 11"
+  },
+  {
+   "code": "RONALDINHO10",
+   "en": "Ronaldinho 10",
+   "ar": "رونالدينيو 10"
+  },
+  {
+   "code": "RONALDO7",
+   "en": "Ronaldo 7",
+   "ar": "رونالدو 7"
+  },
+  {
+   "code": "SALAH11",
+   "en": "Salah 11",
+   "ar": "صلاح 11"
+  },
+  {
+   "code": "VINI7",
+   "en": "Vini Jr 7",
+   "ar": "فينيسيوس 7"
+  },
+  {
+   "code": "YAMAL10",
+   "en": "Lamine Yamal 10",
+   "ar": "لامين يامال 10"
+  },
+  {
+   "code": "YAMAL19",
+   "en": "Lamine Yamal 19",
+   "ar": "لامين يامال 19"
+  }
+ ],
+ "sizes": [
+  "S",
+  "M",
+  "L",
+  "XL",
+  "XXL",
+  "3XL",
+  "8",
+  "10",
+  "12",
+  "14",
+  "16",
+  "18",
+  "20",
+  "22",
+  "24",
+  "26",
+  "28"
+ ],
+ "categories": [
+  {
+   "slug": "player-version",
+   "ar": "نسخة لاعب",
+   "en": "Player version",
+   "sort": 0
+  },
+  {
+   "slug": "fan-version",
+   "ar": "نسخة جمهور",
+   "en": "Fan version",
+   "sort": 1
+  },
+  {
+   "slug": "economy",
+   "ar": "نسخة اقتصادية",
+   "en": "Economy version",
+   "sort": 2
+  },
+  {
+   "slug": "kids",
+   "ar": "أطفال",
+   "en": "Kids",
+   "sort": 3
+  },
+  {
+   "slug": "tracks",
+   "ar": "تراكات",
+   "en": "Tracksuits",
+   "sort": 4
+  },
+  {
+   "slug": "player-version-barcelona",
+   "ar": "برشلونة",
+   "en": "Barcelona",
+   "parent": "player-version",
+   "sort": 5
+  },
+  {
+   "slug": "player-version-real-madrid",
+   "ar": "ريال مدريد",
+   "en": "Real Madrid",
+   "parent": "player-version",
+   "sort": 6
+  },
+  {
+   "slug": "player-version-al-nassr",
+   "ar": "النصر",
+   "en": "Al-Nassr",
+   "parent": "player-version",
+   "sort": 7
+  },
+  {
+   "slug": "player-version-inter-miami",
+   "ar": "إنتر ميامي",
+   "en": "Inter Miami",
+   "parent": "player-version",
+   "sort": 8
+  },
+  {
+   "slug": "player-version-liverpool",
+   "ar": "ليفربول",
+   "en": "Liverpool",
+   "parent": "player-version",
+   "sort": 9
+  },
+  {
+   "slug": "player-version-man-city",
+   "ar": "مانشستر سيتي",
+   "en": "Man City",
+   "parent": "player-version",
+   "sort": 10
+  },
+  {
+   "slug": "player-version-psg",
+   "ar": "باريس سان جيرمان",
+   "en": "PSG",
+   "parent": "player-version",
+   "sort": 11
+  },
+  {
+   "slug": "player-version-bayern",
+   "ar": "بايرن ميونخ",
+   "en": "Bayern",
+   "parent": "player-version",
+   "sort": 12
+  },
+  {
+   "slug": "player-version-inter",
+   "ar": "إنتر ميلان",
+   "en": "Inter Milan",
+   "parent": "player-version",
+   "sort": 13
+  },
+  {
+   "slug": "player-version-ac-milan",
+   "ar": "إي سي ميلان",
+   "en": "AC Milan",
+   "parent": "player-version",
+   "sort": 14
+  },
+  {
+   "slug": "player-version-argentina",
+   "ar": "الأرجنتين",
+   "en": "Argentina",
+   "parent": "player-version",
+   "sort": 15
+  },
+  {
+   "slug": "player-version-portugal",
+   "ar": "البرتغال",
+   "en": "Portugal",
+   "parent": "player-version",
+   "sort": 16
+  },
+  {
+   "slug": "player-version-france",
+   "ar": "فرنسا",
+   "en": "France",
+   "parent": "player-version",
+   "sort": 17
+  },
+  {
+   "slug": "player-version-brazil",
+   "ar": "البرازيل",
+   "en": "Brazil",
+   "parent": "player-version",
+   "sort": 18
+  },
+  {
+   "slug": "player-version-spain",
+   "ar": "إسبانيا",
+   "en": "Spain",
+   "parent": "player-version",
+   "sort": 19
+  },
+  {
+   "slug": "player-version-morocco",
+   "ar": "المغرب",
+   "en": "Morocco",
+   "parent": "player-version",
+   "sort": 20
+  },
+  {
+   "slug": "player-version-algeria",
+   "ar": "الجزائر",
+   "en": "Algeria",
+   "parent": "player-version",
+   "sort": 21
+  },
+  {
+   "slug": "player-version-germany",
+   "ar": "ألمانيا",
+   "en": "Germany",
+   "parent": "player-version",
+   "sort": 22
+  },
+  {
+   "slug": "fan-version-argentina",
+   "ar": "الأرجنتين",
+   "en": "Argentina",
+   "parent": "fan-version",
+   "sort": 23
+  },
+  {
+   "slug": "fan-version-portugal",
+   "ar": "البرتغال",
+   "en": "Portugal",
+   "parent": "fan-version",
+   "sort": 24
+  },
+  {
+   "slug": "fan-version-france",
+   "ar": "فرنسا",
+   "en": "France",
+   "parent": "fan-version",
+   "sort": 25
+  },
+  {
+   "slug": "fan-version-brazil",
+   "ar": "البرازيل",
+   "en": "Brazil",
+   "parent": "fan-version",
+   "sort": 26
+  },
+  {
+   "slug": "fan-version-spain",
+   "ar": "إسبانيا",
+   "en": "Spain",
+   "parent": "fan-version",
+   "sort": 27
+  },
+  {
+   "slug": "fan-version-morocco",
+   "ar": "المغرب",
+   "en": "Morocco",
+   "parent": "fan-version",
+   "sort": 28
+  },
+  {
+   "slug": "fan-version-algeria",
+   "ar": "الجزائر",
+   "en": "Algeria",
+   "parent": "fan-version",
+   "sort": 29
+  },
+  {
+   "slug": "fan-version-germany",
+   "ar": "ألمانيا",
+   "en": "Germany",
+   "parent": "fan-version",
+   "sort": 30
+  },
+  {
+   "slug": "fan-version-egypt",
+   "ar": "مصر",
+   "en": "Egypt",
+   "parent": "fan-version",
+   "sort": 31
+  },
+  {
+   "slug": "economy-portugal",
+   "ar": "البرتغال",
+   "en": "Portugal",
+   "parent": "economy",
+   "sort": 32
+  },
+  {
+   "slug": "economy-netherlands",
+   "ar": "هولندا",
+   "en": "Netherlands",
+   "parent": "economy",
+   "sort": 33
+  },
+  {
+   "slug": "economy-england",
+   "ar": "إنجلترا",
+   "en": "England",
+   "parent": "economy",
+   "sort": 34
+  },
+  {
+   "slug": "economy-algeria",
+   "ar": "الجزائر",
+   "en": "Algeria",
+   "parent": "economy",
+   "sort": 35
+  },
+  {
+   "slug": "economy-spain",
+   "ar": "إسبانيا",
+   "en": "Spain",
+   "parent": "economy",
+   "sort": 36
+  },
+  {
+   "slug": "economy-germany",
+   "ar": "ألمانيا",
+   "en": "Germany",
+   "parent": "economy",
+   "sort": 37
+  },
+  {
+   "slug": "economy-france",
+   "ar": "فرنسا",
+   "en": "France",
+   "parent": "economy",
+   "sort": 38
+  },
+  {
+   "slug": "economy-arsenal",
+   "ar": "آرسنال",
+   "en": "Arsenal",
+   "parent": "economy",
+   "sort": 39
+  },
+  {
+   "slug": "economy-man-city",
+   "ar": "مانشستر سيتي",
+   "en": "Man City",
+   "parent": "economy",
+   "sort": 40
+  },
+  {
+   "slug": "economy-barcelona",
+   "ar": "برشلونة",
+   "en": "Barcelona",
+   "parent": "economy",
+   "sort": 41
+  },
+  {
+   "slug": "economy-real-madrid",
+   "ar": "ريال مدريد",
+   "en": "Real Madrid",
+   "parent": "economy",
+   "sort": 42
+  },
+  {
+   "slug": "economy-brazil",
+   "ar": "البرازيل",
+   "en": "Brazil",
+   "parent": "economy",
+   "sort": 43
+  }
+ ],
+ "products": [
+  {
+   "slug": "barcelona-home-24-25-player",
+   "category": "player-version-barcelona",
+   "nameAr": "برشلونة أساسي 24/25 – نسخة لاعب",
+   "nameEn": "Barcelona Home 24/25 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China5/6",
+   "stock": {
+    "LEWANDOWSKI9": {
+     "L": 2
+    },
+    "CUBARSI2": {
+     "L": 1
+    }
+   }
+  },
+  {
+   "slug": "real-madrid-home-24-25-player",
+   "category": "player-version-real-madrid",
+   "nameAr": "ريال مدريد أساسي 24/25 (أبيض) – نسخة لاعب",
+   "nameEn": "Real Madrid Home 24/25 (White) – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China5/6",
+   "stock": {
+    "MBAPPE9": {
+     "L": 2
+    },
+    "VINI7": {
+     "L": 1,
+     "XL": 1
+    }
+   }
+  },
+  {
+   "slug": "real-madrid-third-24-25-player",
+   "category": "player-version-real-madrid",
+   "nameAr": "ريال مدريد ثالث 24/25 (رمادي) – نسخة لاعب",
+   "nameEn": "Real Madrid Third 24/25 (Gray) – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China5/6",
+   "stock": {
+    "MBAPPE9": {
+     "XXL": 1
+    },
+    "VINI7": {
+     "L": 1,
+     "XL": 1
+    },
+    "RODRYGO11": {
+     "M": 2,
+     "XXL": 1
+    }
+   }
+  },
+  {
+   "slug": "al-nassr-home-24-25-player",
+   "category": "player-version-al-nassr",
+   "nameAr": "النصر أساسي 24/25 (أصفر) – نسخة لاعب",
+   "nameEn": "Al-Nassr Home 24/25 (Yellow) – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.",
+   "price": 120,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China5/6",
+   "stock": {
+    "RONALDO7": {
+     "M": 2,
+     "L": 6,
+     "XL": 1
+    }
+   }
+  },
+  {
+   "slug": "inter-miami-home-24-25-player",
+   "category": "player-version-inter-miami",
+   "nameAr": "إنتر ميامي أساسي 24/25 (زهري) – نسخة لاعب",
+   "nameEn": "Inter Miami Home 24/25 (Pink) – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.",
+   "price": 120,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China5/6",
+   "stock": {
+    "MESSI10": {
+     "M": 2,
+     "L": 5,
+     "XXL": 2
+    }
+   }
+  },
+  {
+   "slug": "liverpool-home-24-25-player",
+   "category": "player-version-liverpool",
+   "nameAr": "ليفربول أساسي 24/25 – نسخة لاعب",
+   "nameEn": "Liverpool Home 24/25 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China5/6",
+   "stock": {
+    "SALAH11": {
+     "L": 1,
+     "XL": 2
+    }
+   }
+  },
+  {
+   "slug": "man-city-home-24-25-player",
+   "category": "player-version-man-city",
+   "nameAr": "مانشستر سيتي أساسي 24/25 (سماوي) – نسخة لاعب",
+   "nameEn": "Man City Home 24/25 (Sky Blue) – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش بطل الدوري الإنجليزي.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Premier League champions patch.",
+   "price": 120,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China5/6",
+   "stock": {
+    "HAALAND9": {
+     "L": 5
+    }
+   }
+  },
+  {
+   "slug": "man-city-fourth-24-25-player",
+   "category": "player-version-man-city",
+   "nameAr": "مانشستر سيتي رابع 24/25 – نسخة لاعب",
+   "nameEn": "Man City Fourth 24/25 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش بطل الدوري الإنجليزي.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Premier League champions patch.",
+   "price": 120,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China5/6",
+   "stock": {
+    "MARMOUSH7": {
+     "M": 2,
+     "L": 2,
+     "XL": 1
+    },
+    "DEBRUYNE17": {
+     "M": 1,
+     "XL": 1
+    }
+   }
+  },
+  {
+   "slug": "barcelona-home-25-26-player",
+   "category": "player-version-barcelona",
+   "nameAr": "برشلونة أساسي 25/26 – نسخة لاعب",
+   "nameEn": "Barcelona Home 25/26 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "Player-China1/10 + Player-Egypt24/8",
+   "stock": {
+    "PEDRI8": {
+     "S": 5,
+     "M": 4,
+     "L": 2
+    },
+    "YAMAL10": {
+     "S": 2,
+     "XXL": 2
+    },
+    "RASHFORD14": {
+     "S": 1,
+     "L": 1
+    },
+    "NONAME": {
+     "M": 1
+    }
+   }
+  },
+  {
+   "slug": "barcelona-away-25-26-player",
+   "category": "player-version-barcelona",
+   "nameAr": "برشلونة احتياطي 25/26 – نسخة لاعب",
+   "nameEn": "Barcelona Away 25/26 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China1/10",
+   "stock": {
+    "NONAME": {
+     "S": 4,
+     "M": 8,
+     "L": 4,
+     "XXL": 3
+    }
+   }
+  },
+  {
+   "slug": "real-madrid-home-25-26-player",
+   "category": "player-version-real-madrid",
+   "nameAr": "ريال مدريد أساسي 25/26 (أبيض) – نسخة لاعب",
+   "nameEn": "Real Madrid Home 25/26 (White) – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China1/10",
+   "stock": {
+    "MBAPPE9": {
+     "S": 5,
+     "M": 2
+    },
+    "BELLINGHAM5": {
+     "S": 1,
+     "M": 5,
+     "XXL": 2
+    }
+   }
+  },
+  {
+   "slug": "real-madrid-third-25-26-player",
+   "category": "player-version-real-madrid",
+   "nameAr": "ريال مدريد ثالث 25/26 (رمادي) – نسخة لاعب",
+   "nameEn": "Real Madrid Third 25/26 (Gray) – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China1/10",
+   "stock": {
+    "MBAPPE9": {
+     "S": 1,
+     "M": 1
+    },
+    "BELLINGHAM5": {
+     "S": 1
+    }
+   }
+  },
+  {
+   "slug": "psg-home-25-26-player",
+   "category": "player-version-psg",
+   "nameAr": "باريس سان جيرمان أساسي 25/26 – نسخة لاعب",
+   "nameEn": "PSG Home 25/26 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China1/10",
+   "stock": {
+    "HAKIMI2": {
+     "S": 3,
+     "M": 1
+    },
+    "DEMBELE10": {
+     "S": 2
+    }
+   }
+  },
+  {
+   "slug": "bayern-away-25-26-player",
+   "category": "player-version-bayern",
+   "nameAr": "بايرن ميونخ احتياطي 25/26 – نسخة لاعب",
+   "nameEn": "Bayern Away 25/26 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China1/10",
+   "stock": {
+    "KANE9": {
+     "S": 3,
+     "M": 1
+    },
+    "MUSIALA10": {
+     "S": 2,
+     "M": 3
+    }
+   }
+  },
+  {
+   "slug": "barcelona-home-26-27-player",
+   "category": "player-version-barcelona",
+   "nameAr": "برشلونة أساسي 26/27 – نسخة لاعب",
+   "nameEn": "Barcelona Home 26/27 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China2627 + World-cup-China&Egypt",
+   "stock": {
+    "YAMAL10": {
+     "S": 1,
+     "M": 6,
+     "L": 1,
+     "XL": 1,
+     "XXL": 1
+    },
+    "NONAME": {
+     "S": 3,
+     "L": 12,
+     "XL": 3,
+     "XXL": 2
+    }
+   }
+  },
+  {
+   "slug": "barcelona-away-26-27-player",
+   "category": "player-version-barcelona",
+   "nameAr": "برشلونة احتياطي 26/27 – نسخة لاعب",
+   "nameEn": "Barcelona Away 26/27 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China2627",
+   "stock": {
+    "YAMAL10": {
+     "S": 1,
+     "M": 4,
+     "L": 4,
+     "XL": 3,
+     "XXL": 1
+    }
+   }
+  },
+  {
+   "slug": "barcelona-third-26-27-player",
+   "category": "player-version-barcelona",
+   "nameAr": "برشلونة ثالث 26/27 – نسخة لاعب",
+   "nameEn": "Barcelona Third 26/27 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China2627",
+   "stock": {
+    "PEDRI8": {
+     "S": 2,
+     "M": 4,
+     "L": 3,
+     "XL": 3,
+     "XXL": 2
+    }
+   }
+  },
+  {
+   "slug": "real-madrid-home-26-27-player",
+   "category": "player-version-real-madrid",
+   "nameAr": "ريال مدريد أساسي 26/27 – نسخة لاعب",
+   "nameEn": "Real Madrid Home 26/27 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China2627 + World-cup-China&Egypt",
+   "stock": {
+    "MBAPPE10": {
+     "L": 1,
+     "XL": 1,
+     "XXL": 3
+    },
+    "NONAME": {
+     "S": 2,
+     "M": 3,
+     "L": 5,
+     "XL": 6,
+     "XXL": 2
+    }
+   }
+  },
+  {
+   "slug": "real-madrid-away-26-27-player",
+   "category": "player-version-real-madrid",
+   "nameAr": "ريال مدريد احتياطي 26/27 – نسخة لاعب",
+   "nameEn": "Real Madrid Away 26/27 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China2627",
+   "stock": {
+    "MBAPPE10": {
+     "M": 1,
+     "XL": 3,
+     "XXL": 2
+    }
+   }
+  },
+  {
+   "slug": "real-madrid-third-26-27-player",
+   "category": "player-version-real-madrid",
+   "nameAr": "ريال مدريد ثالث 26/27 – نسخة لاعب",
+   "nameEn": "Real Madrid Third 26/27 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China2627",
+   "stock": {
+    "MBAPPE10": {
+     "S": 2,
+     "M": 3,
+     "L": 3,
+     "XL": 3,
+     "XXL": 1
+    }
+   }
+  },
+  {
+   "slug": "bayern-home-26-27-player",
+   "category": "player-version-bayern",
+   "nameAr": "بايرن ميونخ أساسي 26/27 – نسخة لاعب",
+   "nameEn": "Bayern Home 26/27 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China2627",
+   "stock": {
+    "KANE9": {
+     "S": 2,
+     "M": 3,
+     "L": 4,
+     "XL": 3,
+     "XXL": 2
+    }
+   }
+  },
+  {
+   "slug": "bayern-away-26-27-player",
+   "category": "player-version-bayern",
+   "nameAr": "بايرن ميونخ احتياطي 26/27 – نسخة لاعب",
+   "nameEn": "Bayern Away 26/27 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China2627",
+   "stock": {
+    "OLISE17": {
+     "M": 2,
+     "L": 4,
+     "XL": 2,
+     "XXL": 2
+    }
+   }
+  },
+  {
+   "slug": "psg-home-26-27-player",
+   "category": "player-version-psg",
+   "nameAr": "باريس سان جيرمان أساسي 26/27 – نسخة لاعب",
+   "nameEn": "PSG Home 26/27 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China2627",
+   "stock": {
+    "DEMBELE10": {
+     "S": 2,
+     "M": 2,
+     "L": 4,
+     "XL": 2,
+     "XXL": 1
+    }
+   }
+  },
+  {
+   "slug": "man-city-home-26-27-player",
+   "category": "player-version-man-city",
+   "nameAr": "مانشستر سيتي أساسي 26/27 – نسخة لاعب",
+   "nameEn": "Man City Home 26/27 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China2627",
+   "stock": {
+    "HAALAND9": {
+     "S": 1,
+     "M": 2,
+     "L": 3,
+     "XL": 2,
+     "XXL": 1
+    }
+   }
+  },
+  {
+   "slug": "inter-home-26-27-player",
+   "category": "player-version-inter",
+   "nameAr": "إنتر ميلان أساسي 26/27 – نسخة لاعب",
+   "nameEn": "Inter Milan Home 26/27 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China2627",
+   "stock": {
+    "LAUTARO10": {
+     "M": 1,
+     "L": 2,
+     "XL": 1,
+     "XXL": 1
+    }
+   }
+  },
+  {
+   "slug": "ac-milan-home-26-27-player",
+   "category": "player-version-ac-milan",
+   "nameAr": "إي سي ميلان أساسي 26/27 – نسخة لاعب",
+   "nameEn": "AC Milan Home 26/27 – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش دوري أبطال أوروبا.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the Champions League patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Player-China2627",
+   "stock": {
+    "MODRIC14": {
+     "L": 2,
+     "XL": 1,
+     "XXL": 1
+    }
+   }
+  },
+  {
+   "slug": "argentina-home-wc-player",
+   "category": "player-version-argentina",
+   "nameAr": "الأرجنتين أساسي كأس العالم – نسخة لاعب",
+   "nameEn": "Argentina Home World Cup – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the World Cup patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "MESSI10": {
+     "XL": 1,
+     "XXL": 1
+    }
+   }
+  },
+  {
+   "slug": "portugal-home-wc-player",
+   "category": "player-version-portugal",
+   "nameAr": "البرتغال أساسي كأس العالم – نسخة لاعب",
+   "nameEn": "Portugal Home World Cup – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the World Cup patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "RONALDO7": {
+     "L": 2,
+     "XL": 4
+    }
+   }
+  },
+  {
+   "slug": "portugal-away-wc-player",
+   "category": "player-version-portugal",
+   "nameAr": "البرتغال احتياطي كأس العالم (أسود) – نسخة لاعب",
+   "nameEn": "Portugal Away World Cup (Black) – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the World Cup patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "RONALDO7": {
+     "L": 2,
+     "XL": 2,
+     "XXL": 2
+    }
+   }
+  },
+  {
+   "slug": "portugal-third-wc-player",
+   "category": "player-version-portugal",
+   "nameAr": "البرتغال ثالث كأس العالم – نسخة لاعب",
+   "nameEn": "Portugal Third World Cup – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China&Egypt",
+   "stock": {
+    "NONAME": {
+     "S": 3,
+     "M": 6,
+     "L": 6,
+     "XL": 4,
+     "XXL": 2
+    }
+   }
+  },
+  {
+   "slug": "france-away-wc-player",
+   "category": "player-version-france",
+   "nameAr": "فرنسا احتياطي كأس العالم (أزرق) – نسخة لاعب",
+   "nameEn": "France Away World Cup (Blue) – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the World Cup patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "MBAPPE10": {
+     "S": 1,
+     "M": 2,
+     "L": 3,
+     "XL": 2,
+     "3XL": 1
+    }
+   }
+  },
+  {
+   "slug": "brazil-home-wc-player",
+   "category": "player-version-brazil",
+   "nameAr": "البرازيل أساسي كأس العالم – نسخة لاعب",
+   "nameEn": "Brazil Home World Cup – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the World Cup patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "VINI7": {
+     "XL": 1,
+     "3XL": 1
+    },
+    "NEYMAR10": {
+     "XL": 2,
+     "3XL": 1
+    }
+   }
+  },
+  {
+   "slug": "brazil-away-wc-player",
+   "category": "player-version-brazil",
+   "nameAr": "البرازيل احتياطي كأس العالم – نسخة لاعب",
+   "nameEn": "Brazil Away World Cup – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China&Egypt",
+   "stock": {
+    "NONAME": {
+     "S": 1,
+     "M": 4,
+     "L": 3,
+     "XXL": 1
+    }
+   }
+  },
+  {
+   "slug": "spain-home-wc-player",
+   "category": "player-version-spain",
+   "nameAr": "إسبانيا أساسي كأس العالم (برتقالي) – نسخة لاعب",
+   "nameEn": "Spain Home World Cup (Orange) – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the World Cup patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "YAMAL19": {
+     "L": 1,
+     "XL": 2,
+     "XXL": 1,
+     "3XL": 1
+    }
+   }
+  },
+  {
+   "slug": "spain-away-wc-player",
+   "category": "player-version-spain",
+   "nameAr": "إسبانيا احتياطي كأس العالم (أبيض) – نسخة لاعب",
+   "nameEn": "Spain Away World Cup (White) – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China&Egypt",
+   "stock": {
+    "NONAME": {
+     "S": 3,
+     "L": 5,
+     "XL": 3,
+     "XXL": 1
+    }
+   }
+  },
+  {
+   "slug": "morocco-home-wc-player",
+   "category": "player-version-morocco",
+   "nameAr": "المغرب أساسي كأس العالم (أحمر) – نسخة لاعب",
+   "nameEn": "Morocco Home World Cup (Red) – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the World Cup patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6 + World-cup-China&Egypt",
+   "stock": {
+    "HAKIMI2": {
+     "S": 1,
+     "M": 1
+    },
+    "NONAME": {
+     "S": 3,
+     "M": 4,
+     "L": 4,
+     "XL": 3,
+     "XXL": 2
+    }
+   }
+  },
+  {
+   "slug": "algeria-home-wc-player",
+   "category": "player-version-algeria",
+   "nameAr": "الجزائر أساسي كأس العالم (أبيض) – نسخة لاعب",
+   "nameEn": "Algeria Home World Cup (White) – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the World Cup patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "MAHREZ7": {
+     "S": 2,
+     "XL": 1,
+     "3XL": 1
+    }
+   }
+  },
+  {
+   "slug": "germany-home-wc-player",
+   "category": "player-version-germany",
+   "nameAr": "ألمانيا أساسي كأس العالم (أبيض) – نسخة لاعب",
+   "nameEn": "Germany Home World Cup (White) – Player version",
+   "descriptionAr": "نسخة اللاعب: نفس قماش وقصّة القميص اللي بيلبسه اللاعبين بالملعب، قماش خفيف بيهوّي وقصّة ضيقة شوي على الجسم.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Player version: the same lightweight, breathable fabric and slimmer athletic fit worn on the pitch.\nComes with the World Cup patch.",
+   "price": 120,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "MUSIALA10": {
+     "L": 1,
+     "XXL": 1,
+     "3XL": 1
+    }
+   }
+  },
+  {
+   "slug": "argentina-home-wc-fan",
+   "category": "fan-version-argentina",
+   "nameAr": "الأرجنتين أساسي كأس العالم – نسخة جمهور",
+   "nameEn": "Argentina Home World Cup – Fan version",
+   "descriptionAr": "نسخة الجمهور: قماش مريح وقصّة عادية مناسبة للبس اليومي والتشجيع.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Fan version: comfortable fabric and regular fit for everyday wear.\nComes with the World Cup patch.",
+   "price": 100,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "MESSI10": {
+     "S": 1,
+     "L": 1
+    }
+   }
+  },
+  {
+   "slug": "portugal-home-wc-fan",
+   "category": "fan-version-portugal",
+   "nameAr": "البرتغال أساسي كأس العالم – نسخة جمهور",
+   "nameEn": "Portugal Home World Cup – Fan version",
+   "descriptionAr": "نسخة الجمهور: قماش مريح وقصّة عادية مناسبة للبس اليومي والتشجيع.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Fan version: comfortable fabric and regular fit for everyday wear.\nComes with the World Cup patch.",
+   "price": 100,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "RONALDO7": {
+     "M": 3,
+     "L": 4,
+     "XL": 1,
+     "3XL": 1
+    }
+   }
+  },
+  {
+   "slug": "france-home-wc-fan",
+   "category": "fan-version-france",
+   "nameAr": "فرنسا أساسي كأس العالم (كحلي) – نسخة جمهور",
+   "nameEn": "France Home World Cup (Navy) – Fan version",
+   "descriptionAr": "نسخة الجمهور: قماش مريح وقصّة عادية مناسبة للبس اليومي والتشجيع.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Fan version: comfortable fabric and regular fit for everyday wear.\nComes with the World Cup patch.",
+   "price": 100,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "MBAPPE10": {
+     "L": 4,
+     "XL": 1,
+     "3XL": 1
+    }
+   }
+  },
+  {
+   "slug": "brazil-home-wc-fan",
+   "category": "fan-version-brazil",
+   "nameAr": "البرازيل أساسي كأس العالم – نسخة جمهور",
+   "nameEn": "Brazil Home World Cup – Fan version",
+   "descriptionAr": "نسخة الجمهور: قماش مريح وقصّة عادية مناسبة للبس اليومي والتشجيع.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Fan version: comfortable fabric and regular fit for everyday wear.\nComes with the World Cup patch.",
+   "price": 100,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "VINI7": {
+     "L": 2,
+     "XL": 1,
+     "XXL": 1,
+     "3XL": 1
+    },
+    "RAPHINHA10": {
+     "S": 1,
+     "M": 1,
+     "XL": 1,
+     "XXL": 1,
+     "3XL": 1
+    }
+   }
+  },
+  {
+   "slug": "spain-home-wc-fan",
+   "category": "fan-version-spain",
+   "nameAr": "إسبانيا أساسي كأس العالم (برتقالي) – نسخة جمهور",
+   "nameEn": "Spain Home World Cup (Orange) – Fan version",
+   "descriptionAr": "نسخة الجمهور: قماش مريح وقصّة عادية مناسبة للبس اليومي والتشجيع.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Fan version: comfortable fabric and regular fit for everyday wear.\nComes with the World Cup patch.",
+   "price": 100,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "YAMAL19": {
+     "L": 3,
+     "XL": 1,
+     "XXL": 1
+    }
+   }
+  },
+  {
+   "slug": "morocco-home-wc-fan",
+   "category": "fan-version-morocco",
+   "nameAr": "المغرب أساسي كأس العالم (أحمر) – نسخة جمهور",
+   "nameEn": "Morocco Home World Cup (Red) – Fan version",
+   "descriptionAr": "نسخة الجمهور: قماش مريح وقصّة عادية مناسبة للبس اليومي والتشجيع.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Fan version: comfortable fabric and regular fit for everyday wear.\nComes with the World Cup patch.",
+   "price": 100,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "HAKIMI2": {
+     "XXL": 1
+    }
+   }
+  },
+  {
+   "slug": "algeria-home-wc-fan",
+   "category": "fan-version-algeria",
+   "nameAr": "الجزائر أساسي كأس العالم (أبيض) – نسخة جمهور",
+   "nameEn": "Algeria Home World Cup (White) – Fan version",
+   "descriptionAr": "نسخة الجمهور: قماش مريح وقصّة عادية مناسبة للبس اليومي والتشجيع.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Fan version: comfortable fabric and regular fit for everyday wear.\nComes with the World Cup patch.",
+   "price": 100,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "MAHREZ7": {
+     "S": 1,
+     "M": 2,
+     "L": 2,
+     "XL": 1,
+     "XXL": 1,
+     "3XL": 1
+    }
+   }
+  },
+  {
+   "slug": "germany-home-wc-fan",
+   "category": "fan-version-germany",
+   "nameAr": "ألمانيا أساسي كأس العالم (أبيض) – نسخة جمهور",
+   "nameEn": "Germany Home World Cup (White) – Fan version",
+   "descriptionAr": "نسخة الجمهور: قماش مريح وقصّة عادية مناسبة للبس اليومي والتشجيع.\nالقميص عليه باتش كأس العالم.",
+   "descriptionEn": "Fan version: comfortable fabric and regular fit for everyday wear.\nComes with the World Cup patch.",
+   "price": 100,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-China16/6",
+   "stock": {
+    "MUSIALA10": {
+     "S": 2,
+     "M": 2,
+     "L": 2,
+     "XXL": 1
+    }
+   }
+  },
+  {
+   "slug": "morocco-home-wc-fan-egypt",
+   "category": "fan-version-morocco",
+   "nameAr": "المغرب أساسي كأس العالم (أحمر) – صناعة مصرية – نسخة جمهور",
+   "nameEn": "Morocco Home World Cup (Red) – Egyptian make – Fan version",
+   "descriptionAr": "نسخة الجمهور: قماش مريح وقصّة عادية مناسبة للبس اليومي والتشجيع.",
+   "descriptionEn": "Fan version: comfortable fabric and regular fit for everyday wear.",
+   "price": 100,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "World-cup-China&Egypt",
+   "stock": {
+    "NONAME": {
+     "M": 8,
+     "L": 9,
+     "XL": 9,
+     "XXL": 9
+    }
+   }
+  },
+  {
+   "slug": "egypt-home-wc-fan",
+   "category": "fan-version-egypt",
+   "nameAr": "مصر أساسي كأس العالم (أحمر) – نسخة جمهور",
+   "nameEn": "Egypt Home World Cup (Red) – Fan version",
+   "descriptionAr": "نسخة الجمهور: قماش مريح وقصّة عادية مناسبة للبس اليومي والتشجيع.",
+   "descriptionEn": "Fan version: comfortable fabric and regular fit for everyday wear.",
+   "price": 100,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "World-cup-China&Egypt",
+   "stock": {
+    "NONAME": {
+     "M": 5,
+     "L": 5,
+     "XL": 5,
+     "XXL": 6
+    }
+   }
+  },
+  {
+   "slug": "portugal-home-wc-economy",
+   "category": "economy-portugal",
+   "nameAr": "البرتغال أساسي كأس العالم – نسخة اقتصادية",
+   "nameEn": "Portugal Home World Cup – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "source": "World-cup-egypt20/5",
+   "stock": {
+    "RONALDO7": {
+     "3XL": 5
+    }
+   }
+  },
+  {
+   "slug": "netherlands-home-wc-economy",
+   "category": "economy-netherlands",
+   "nameAr": "هولندا أساسي كأس العالم – نسخة اقتصادية",
+   "nameEn": "Netherlands Home World Cup – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "World-cup-egypt20/5",
+   "stock": {
+    "NONAME": {
+     "M": 1,
+     "XL": 1
+    }
+   }
+  },
+  {
+   "slug": "england-black-wc-economy",
+   "category": "economy-england",
+   "nameAr": "إنجلترا كأس العالم (أسود) – نسخة اقتصادية",
+   "nameEn": "England World Cup (Black) – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "World-cup-egypt20/5",
+   "stock": {
+    "NONAME": {
+     "L": 2,
+     "XL": 7,
+     "XXL": 3
+    }
+   }
+  },
+  {
+   "slug": "england-away-wc-economy",
+   "category": "economy-england",
+   "nameAr": "إنجلترا احتياطي كأس العالم (أحمر) – نسخة اقتصادية",
+   "nameEn": "England Away World Cup (Red) – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "World-cup-egypt20/5",
+   "stock": {
+    "NONAME": {
+     "M": 2,
+     "L": 2,
+     "XL": 2,
+     "XXL": 2
+    }
+   }
+  },
+  {
+   "slug": "algeria-home-wc-economy",
+   "category": "economy-algeria",
+   "nameAr": "الجزائر أساسي كأس العالم (أبيض) – نسخة اقتصادية",
+   "nameEn": "Algeria Home World Cup (White) – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "World-cup-egypt20/5",
+   "stock": {
+    "NONAME": {
+     "M": 2,
+     "L": 2,
+     "XL": 2
+    }
+   }
+  },
+  {
+   "slug": "spain-home-wc-economy",
+   "category": "economy-spain",
+   "nameAr": "إسبانيا أساسي كأس العالم (برتقالي) – نسخة اقتصادية",
+   "nameEn": "Spain Home World Cup (Orange) – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "World-cup-egypt20/5",
+   "stock": {
+    "NONAME": {
+     "XL": 1,
+     "XXL": 1
+    }
+   }
+  },
+  {
+   "slug": "germany-home-wc-economy",
+   "category": "economy-germany",
+   "nameAr": "ألمانيا أساسي كأس العالم (أبيض) – نسخة اقتصادية",
+   "nameEn": "Germany Home World Cup (White) – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "World-cup-egypt20/5",
+   "stock": {
+    "NONAME": {
+     "M": 2,
+     "XL": 2,
+     "XXL": 2
+    }
+   }
+  },
+  {
+   "slug": "france-home-wc-economy",
+   "category": "economy-france",
+   "nameAr": "فرنسا أساسي كأس العالم (كحلي) – نسخة اقتصادية",
+   "nameEn": "France Home World Cup (Navy) – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "World-cup-egypt20/5",
+   "stock": {
+    "NONAME": {
+     "M": 1,
+     "L": 1,
+     "XL": 2,
+     "XXL": 2
+    }
+   }
+  },
+  {
+   "slug": "france-away-wc-economy",
+   "category": "economy-france",
+   "nameAr": "فرنسا احتياطي كأس العالم (أزرق) – نسخة اقتصادية",
+   "nameEn": "France Away World Cup (Blue) – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "World-cup-egypt20/5",
+   "stock": {
+    "NONAME": {
+     "M": 1,
+     "L": 3,
+     "XL": 3,
+     "XXL": 3
+    }
+   }
+  },
+  {
+   "slug": "arsenal-home-26-27-economy",
+   "category": "economy-arsenal",
+   "nameAr": "آرسنال أساسي 26/27 – نسخة اقتصادية",
+   "nameEn": "Arsenal Home 26/27 – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "World-cup-egypt20/5",
+   "stock": {
+    "NONAME": {
+     "M": 3,
+     "L": 3,
+     "XL": 3,
+     "XXL": 3
+    }
+   }
+  },
+  {
+   "slug": "man-city-home-26-27-economy",
+   "category": "economy-man-city",
+   "nameAr": "مانشستر سيتي أساسي 26/27 – نسخة اقتصادية",
+   "nameEn": "Man City Home 26/27 – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "World-cup-egypt20/5",
+   "stock": {
+    "NONAME": {
+     "M": 2,
+     "L": 3,
+     "XL": 3,
+     "XXL": 3
+    }
+   }
+  },
+  {
+   "slug": "barcelona-home-26-27-economy",
+   "category": "economy-barcelona",
+   "nameAr": "برشلونة أساسي 26/27 – نسخة اقتصادية",
+   "nameEn": "Barcelona Home 26/27 – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "World-cup-egypt20/5",
+   "stock": {
+    "NONAME": {
+     "M": 6,
+     "L": 6,
+     "XL": 6,
+     "XXL": 5
+    }
+   }
+  },
+  {
+   "slug": "real-madrid-home-25-26-economy",
+   "category": "economy-real-madrid",
+   "nameAr": "ريال مدريد أساسي 25/26 (أبيض) – نسخة اقتصادية",
+   "nameEn": "Real Madrid Home 25/26 (White) – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Egypt8/1",
+   "stock": {
+    "NONAME": {
+     "L": 1
+    }
+   }
+  },
+  {
+   "slug": "real-madrid-third-25-26-economy",
+   "category": "economy-real-madrid",
+   "nameAr": "ريال مدريد ثالث 25/26 (أزرق) – نسخة اقتصادية",
+   "nameEn": "Real Madrid Third 25/26 (Blue) – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Egypt8/1",
+   "stock": {
+    "NONAME": {
+     "M": 3,
+     "XL": 2
+    }
+   }
+  },
+  {
+   "slug": "brazil-retro-ronaldinho-economy",
+   "category": "economy-brazil",
+   "nameAr": "البرازيل – رونالدينيو – نسخة اقتصادية",
+   "nameEn": "Brazil – Ronaldinho – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Egypt8/1",
+   "stock": {
+    "RONALDINHO10": {
+     "M": 3,
+     "L": 3,
+     "XL": 3,
+     "XXL": 3
+    }
+   }
+  },
+  {
+   "slug": "man-city-away-25-26-economy",
+   "category": "economy-man-city",
+   "nameAr": "مانشستر سيتي احتياطي 25/26 – نسخة اقتصادية",
+   "nameEn": "Man City Away 25/26 – Economy version",
+   "descriptionAr": "نسخة اقتصادية بسعر مناسب وجودة ممتازة.",
+   "descriptionEn": "Economy version: great quality at an affordable price.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Egypt8/1",
+   "stock": {
+    "NONAME": {
+     "M": 3,
+     "L": 3,
+     "XL": 3,
+     "XXL": 3
+    }
+   }
+  },
+  {
+   "slug": "real-madrid-track-black",
+   "category": "tracks",
+   "nameAr": "تراك ريال مدريد (أسود)",
+   "nameEn": "Real Madrid Track (Black)",
+   "descriptionAr": "تراك مريح ودافئ.",
+   "descriptionEn": "Comfortable, warm tracksuit.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Egypt8/1",
+   "stock": {
+    "NONAME": {
+     "XL": 4,
+     "XXL": 3
+    }
+   }
+  },
+  {
+   "slug": "barcelona-track-black",
+   "category": "tracks",
+   "nameAr": "تراك برشلونة (أسود)",
+   "nameEn": "Barcelona Track (Black)",
+   "descriptionAr": "تراك مريح ودافئ.",
+   "descriptionEn": "Comfortable, warm tracksuit.",
+   "price": 80,
+   "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "source": "Egypt8/1",
+   "stock": {
+    "NONAME": {
+     "L": 4,
+     "XL": 5,
+     "XXL": 5
+    }
+   }
+  },
+  {
+   "slug": "kids-spain-home-wc",
+   "category": "kids",
+   "nameAr": "إسبانيا أساسي كأس العالم (برتقالي) – أطفال",
+   "nameEn": "Spain Home World Cup (Orange) – Kids",
+   "descriptionAr": "قميص أطفال مريح بمقاسات حسب العمر.",
+   "descriptionEn": "Comfortable kids' jersey.",
+   "price": 80,
+   "sizes": [
+    "8",
+    "10",
+    "12",
+    "14",
+    "16",
+    "18"
+   ],
+   "source": "Kids-World-cup-egypt20/5",
+   "stock": {
+    "NONAME": {
+     "8": 4,
+     "10": 3,
+     "12": 5,
+     "14": 2,
+     "16": 4,
+     "18": 4
+    }
+   }
+  },
+  {
+   "slug": "kids-argentina-home-wc",
+   "category": "kids",
+   "nameAr": "الأرجنتين أساسي كأس العالم – أطفال",
+   "nameEn": "Argentina Home World Cup – Kids",
+   "descriptionAr": "قميص أطفال مريح بمقاسات حسب العمر.",
+   "descriptionEn": "Comfortable kids' jersey.",
+   "price": 80,
+   "sizes": [
+    "8",
+    "10",
+    "12",
+    "14",
+    "16",
+    "18"
+   ],
+   "source": "Kids-World-cup-egypt20/5",
+   "stock": {
+    "MESSI10": {
+     "8": 4,
+     "10": 4,
+     "12": 3,
+     "14": 4,
+     "16": 3,
+     "18": 2
+    }
+   }
+  },
+  {
+   "slug": "kids-portugal-home-wc",
+   "category": "kids",
+   "nameAr": "البرتغال أساسي كأس العالم – أطفال",
+   "nameEn": "Portugal Home World Cup – Kids",
+   "descriptionAr": "قميص أطفال مريح بمقاسات حسب العمر.",
+   "descriptionEn": "Comfortable kids' jersey.",
+   "price": 80,
+   "sizes": [
+    "8",
+    "10",
+    "12",
+    "14",
+    "16",
+    "18"
+   ],
+   "source": "Kids-World-cup-egypt20/5",
+   "stock": {
+    "RONALDO7": {
+     "8": 3,
+     "10": 4,
+     "12": 4,
+     "14": 4,
+     "16": 3,
+     "18": 3
+    }
+   }
+  },
+  {
+   "slug": "kids-barcelona-home-25-26",
+   "category": "kids",
+   "nameAr": "برشلونة أساسي 25/26 – أطفال",
+   "nameEn": "Barcelona Home 25/26 – Kids",
+   "descriptionAr": "قميص أطفال مريح بمقاسات حسب العمر.",
+   "descriptionEn": "Comfortable kids' jersey.",
+   "price": 80,
+   "sizes": [
+    "8",
+    "10",
+    "12",
+    "14",
+    "16",
+    "18"
+   ],
+   "source": "Kids-World-cup-egypt20/5",
+   "stock": {
+    "NONAME": {
+     "8": 3,
+     "10": 3,
+     "12": 3,
+     "14": 3,
+     "16": 3,
+     "18": 2
+    }
+   }
+  },
+  {
+   "slug": "kids-real-madrid-black",
+   "category": "kids",
+   "nameAr": "ريال مدريد (أسود) – أطفال",
+   "nameEn": "Real Madrid (Black) – Kids",
+   "descriptionAr": "قميص أطفال مريح بمقاسات حسب العمر.",
+   "descriptionEn": "Comfortable kids' jersey.",
+   "price": 80,
+   "sizes": [
+    "8",
+    "10",
+    "12",
+    "14",
+    "16",
+    "18"
+   ],
+   "source": "Kids-World-cup-egypt20/5",
+   "stock": {
+    "NONAME": {
+     "8": 4,
+     "10": 3,
+     "12": 4,
+     "14": 5,
+     "16": 4,
+     "18": 4
+    }
+   }
+  },
+  {
+   "slug": "kids-spain-home-wc-fan-cn",
+   "category": "kids",
+   "nameAr": "إسبانيا أساسي كأس العالم (برتقالي) – أطفال، نسخة جمهور",
+   "nameEn": "Spain Home World Cup (Orange) – Kids, Fan version",
+   "descriptionAr": "قميص أطفال مريح بمقاسات حسب العمر.",
+   "descriptionEn": "Comfortable kids' jersey.",
+   "price": 80,
+   "sizes": [
+    "16",
+    "18",
+    "20",
+    "22",
+    "24",
+    "26",
+    "28"
+   ],
+   "source": "Kids-World-cup-China6",
+   "stock": {
+    "YAMAL19": {
+     "18": 1,
+     "26": 2,
+     "28": 2
+    }
+   }
+  },
+  {
+   "slug": "kids-portugal-home-wc-fan-cn",
+   "category": "kids",
+   "nameAr": "البرتغال أساسي كأس العالم – أطفال، نسخة جمهور",
+   "nameEn": "Portugal Home World Cup – Kids, Fan version",
+   "descriptionAr": "قميص أطفال مريح بمقاسات حسب العمر.",
+   "descriptionEn": "Comfortable kids' jersey.",
+   "price": 80,
+   "sizes": [
+    "16",
+    "18",
+    "20",
+    "22",
+    "24",
+    "26",
+    "28"
+   ],
+   "source": "Kids-World-cup-China6",
+   "stock": {
+    "RONALDO7": {
+     "18": 1,
+     "20": 2,
+     "24": 2,
+     "26": 4,
+     "28": 4
+    }
+   }
+  },
+  {
+   "slug": "kids-argentina-home-wc-fan-cn",
+   "category": "kids",
+   "nameAr": "الأرجنتين أساسي كأس العالم – أطفال، نسخة جمهور",
+   "nameEn": "Argentina Home World Cup – Kids, Fan version",
+   "descriptionAr": "قميص أطفال مريح بمقاسات حسب العمر.",
+   "descriptionEn": "Comfortable kids' jersey.",
+   "price": 80,
+   "sizes": [
+    "16",
+    "18",
+    "20",
+    "22",
+    "24",
+    "26",
+    "28"
+   ],
+   "source": "Kids-World-cup-China6",
+   "stock": {
+    "MESSI10": {
+     "16": 2,
+     "18": 2,
+     "24": 1,
+     "26": 4,
+     "28": 4
+    }
+   }
+  }
+ ]
+}
