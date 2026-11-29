@@ -1,23 +1,8 @@
 @import "tailwindcss";
 /*
- * Store fonts (admin → Settings → Look & colors). @font-face is lazy: the browser
- * downloads only the family the layout puts in --store-font.
+ * Store fonts (admin → Settings → Look & colors) come from next/font
+ * (src/core/fonts.ts): arabic + latin only, 400/500/700, the default one preloaded.
  */
-@import "@fontsource/ibm-plex-sans-arabic/400.css";
-@import "@fontsource/ibm-plex-sans-arabic/500.css";
-@import "@fontsource/ibm-plex-sans-arabic/700.css";
-@import "@fontsource/cairo/arabic-400.css";
-@import "@fontsource/cairo/arabic-500.css";
-@import "@fontsource/cairo/arabic-700.css";
-@import "@fontsource/cairo/latin-400.css";
-@import "@fontsource/cairo/latin-500.css";
-@import "@fontsource/cairo/latin-700.css";
-@import "@fontsource/tajawal/arabic-400.css";
-@import "@fontsource/tajawal/arabic-500.css";
-@import "@fontsource/tajawal/arabic-700.css";
-@import "@fontsource/tajawal/latin-400.css";
-@import "@fontsource/tajawal/latin-500.css";
-@import "@fontsource/tajawal/latin-700.css";
 /*
  * Per-store overrides (src/custom/theme.css). Its rules are unlayered, so they win over
  * everything the template ships — all of which lives in cascade layers, including the
@@ -34,7 +19,7 @@
   :root {
     --store-primary: #111827;
     --store-accent: #c2410c;
-    --store-font: "IBM Plex Sans Arabic";
+    --store-font: var(--font-plex);
     --store-radius-ui: 0.5rem;
     --store-radius-card: 1rem;
   }
@@ -88,5 +73,37 @@
 
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-ui bg-primary px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-50;
+  }
+}
+
+/*
+ * Admin on phones (touch or narrow screens only — desktop admin is unchanged,
+ * and nothing here reaches the storefront: everything is under [data-admin]).
+ * - Tap targets ≥ 44 px (WCAG 2.5.5): buttons, selects, inputs, nav links,
+ *   checkbox/radio rows.
+ * - 16 px form text so iOS Safari doesn't zoom into a focused field.
+ * In the utilities layer so it also beats size utilities like text-sm / h-9.
+ */
+@layer utilities {
+  @media (pointer: coarse), (max-width: 640px) {
+    [data-admin] :is(input:not([type="checkbox"], [type="radio"], [type="color"], [type="hidden"], [type="file"], [type="range"]), select, textarea) {
+      font-size: 16px;
+    }
+    [data-admin] :is(button, .btn-primary, .btn-secondary, .btn-danger, select, input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"], [type="range"])) {
+      min-height: 2.75rem;
+    }
+    [data-admin] :is(button, .btn-primary, .btn-secondary, .btn-danger) {
+      min-width: 2.75rem;
+    }
+    [data-admin] :is(input[type="checkbox"], input[type="radio"]) {
+      width: 1.375rem;
+      height: 1.375rem;
+    }
+    [data-admin] label:has(> input[type="checkbox"], > input[type="radio"]),
+    [data-admin] nav a {
+      min-height: 2.75rem;
+      display: flex;
+      align-items: center;
+    }
   }
 }
