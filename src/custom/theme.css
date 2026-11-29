@@ -58,6 +58,11 @@ html[data-theme="light"] {
   --ofs-overlay: rgb(14 35 70 / 0.45);
   --ofs-economy: #0e2346; /* ECONOMY badge: navy on light, chalk on dark */
   --ofs-economy-ink: #f4f1ea;
+  /* Line-up pitch: soft green, navy chalk lines. Footer tunnel: faint navy tint. */
+  --ofs-grass: #dde8d9;
+  --ofs-grass-stripe: rgb(14 35 70 / 0.03);
+  --ofs-grass-line: #0e2346;
+  --ofs-tunnel: #eceff3;
 
   --store-primary: #ffe300;
   --store-accent: #f16a21;
@@ -91,6 +96,10 @@ html[data-theme="dark"] {
   --ofs-overlay: rgb(0 0 0 / 0.65);
   --ofs-economy: #f4f1ea;
   --ofs-economy-ink: #0e2346;
+  --ofs-grass: #12301f;
+  --ofs-grass-stripe: rgb(255 255 255 / 0.025);
+  --ofs-grass-line: #f4f1ea;
+  --ofs-tunnel: #111b2e;
 
   --store-primary: #ffe300;
   --store-accent: #f16a21;
@@ -273,6 +282,83 @@ html[data-theme] main h1 {
   animation: ofs-fade 0.2s ease-out;
 }
 
+/* Hero pitch lines: each line draws itself once; the whole set is done in ~1.5 s. */
+.ofs-draw {
+  stroke-dasharray: var(--len, 1000);
+  stroke-dashoffset: var(--len, 1000);
+  animation: ofs-draw 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes ofs-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+svg.ofs-pitch {
+  pointer-events: none;
+}
+
+/* ───────────── LED announcement board (calm) ───────────── */
+
+.ofs-led {
+  background:
+    radial-gradient(circle at 1px 1px, rgb(127 127 127 / 0.08) 1px, transparent 1.3px) 0 0 / 3px 3px,
+    var(--ofs-surface);
+  border-bottom: 1px solid var(--ofs-line);
+}
+.ofs-marquee-track {
+  animation: ofs-marquee var(--ofs-marquee-dur, 40s) linear infinite;
+}
+[dir="rtl"] .ofs-marquee-track {
+  animation-name: ofs-marquee-rtl;
+}
+.ofs-led:hover .ofs-marquee-track,
+.ofs-led:focus-within .ofs-marquee-track {
+  animation-play-state: paused;
+}
+.ofs-led-static {
+  display: none;
+}
+@keyframes ofs-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes ofs-marquee-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+/* Header scroll line (home): 2 px, soft. */
+.ofs-progress {
+  background: var(--ofs-gradient);
+  opacity: 0.55;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+[dir="rtl"] .ofs-progress {
+  transform-origin: right center;
+}
+
+/* Dressing-room board: the big faint shirt number (decoration, from data-num). */
+.ofs-board-num::after {
+  content: attr(data-num);
+}
+
+/* Footer tunnel: a faint navy tint fading into the page. */
+.ofs-tunnel {
+  background: linear-gradient(180deg, var(--ofs-tunnel) 0%, var(--ofs-bg) 70%);
+}
+
+/* Player-or-fan slider: the player image is clipped from the inline-start side. */
+.ofs-compare-top {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+[dir="rtl"] .ofs-compare-top {
+  clip-path: inset(0 0 0 calc(100% - var(--pos)));
+}
+
 @media (prefers-reduced-motion: reduce) {
   html[data-theme] *,
   html[data-theme] *::before,
@@ -282,6 +368,15 @@ html[data-theme] main h1 {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .ofs-draw {
+    stroke-dashoffset: 0;
+  }
+  .ofs-marquee-wrap {
+    display: none;
+  }
+  .ofs-led-static {
+    display: block;
+  }
 }
 
 /* ───────────── Product card ───────────── */
@@ -290,15 +385,17 @@ html[data-theme] main h1 {
   transition: opacity 0.2s ease;
 }
 
-/* ───────────── Line-up pitch (optional home layout) ───────────── */
+/* ───────────── Line-up pitch (home, store option "pitch-layout", on by default) ───────────── */
 
+/* Muted grass (dark green / soft green by theme); the SVG chalk uses currentColor. */
 .ofs-grass {
-  background-color: #0d3b24;
-  background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 12.5%, transparent 12.5% 25%);
+  color: var(--ofs-grass-line);
+  background-color: var(--ofs-grass);
+  background-image: repeating-linear-gradient(0deg, var(--ofs-grass-stripe) 0 12.5%, transparent 12.5% 25%);
 }
 @media (min-width: 1024px) {
   .ofs-grass {
-    background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 6.25%, transparent 6.25% 12.5%);
+    background-image: repeating-linear-gradient(90deg, var(--ofs-grass-stripe) 0 6.25%, transparent 6.25% 12.5%);
   }
 }
 .ofs-player {

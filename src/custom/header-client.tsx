@@ -1,8 +1,11 @@
 "use client";
 
 /**
- * OFFSIDE header islands: Menu (side sheet: versions, teams, account,
- * language), LangSwitch, and TeamDot (shared with the home team strip).
+ * OFFSIDE header islands: MatchClock + ScrollLine (home only), Menu (side
+ * sheet: versions, teams, account, language), LangSwitch, and TeamDot
+ * (shared with the home team strip).
+ * Scroll work: one passive listener per island, coalesced with rAF, writing to
+ * the DOM directly (no React re-render per frame).
  */
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
@@ -12,6 +15,69 @@ import type { CategoryNode } from "@/lib/catalog";
 import { img } from "@/lib/images";
 import { useT } from "@/lib/use-t";
 import { groupTeams, initials, readableOn, versionNodes } from "./config";
+
+/** Calls fn(progress 0…1) on scroll, at most once per frame. */
+function useScrollProgress(fn: (p: number) => void, enabled: boolean) {
+  const ref = useRef(fn);
+  useEffect(() => {
+    ref.current = fn;
+  });
+  useEffect(() => {
+    if (!enabled) return;
+    let raf = 0;
+    const run = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      ref.current(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(run);
+    };
+    run();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [enabled]);
+}
+
+/** Home only: scroll progress as a match clock, 0' → 90' (HT at 45', FT at the end). A small quiet pill. */
+export function MatchClock() {
+  const t = useT();
+  const isHome = usePathname() === "/";
+  const out = useRef<HTMLSpanElement>(null);
+  const last = useRef("");
+  useScrollProgress((p) => {
+    const m = Math.round(p * 90);
+    const label = m >= 90 ? "FT" : m === 45 ? "HT" : `${m}'`;
+    if (label !== last.current && out.current) {
+      last.current = label;
+      out.current.textContent = label;
+    }
+  }, isHome);
+  if (!isHome) return null;
+  return (
+    <span className="me-1 inline-flex h-7 min-w-11 items-center justify-center rounded-full border border-line px-2 text-xs font-bold text-muted tabular-nums" dir="ltr" title={t("دقيقة المباراة", "Match minute")}>
+      <span ref={out} aria-hidden>
+        0&apos;
+      </span>
+    </span>
+  );
+}
+
+/** Home only: a 2 px, low-opacity yellow→orange line under the header that fills with scroll (inline-start → end). */
+export function ScrollLine() {
+  const isHome = usePathname() === "/";
+  const bar = useRef<HTMLDivElement>(null);
+  useScrollProgress((p) => {
+    if (bar.current) bar.current.style.transform = `scaleX(${p})`;
+  }, isHome);
+  if (!isHome) return null;
+  return <div ref={bar} aria-hidden className="ofs-progress absolute inset-x-0 -bottom-px h-0.5" />;
+}
 
 /** Language switch (keeps path and query): «English» / «العربية». */
 export function LangSwitch({ className = "" }: { className?: string }) {

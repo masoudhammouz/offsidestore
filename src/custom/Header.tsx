@@ -1,8 +1,9 @@
 /**
  * STORE SLOT — OFFSIDE header, calm: solid background, menu, logo, (desktop:
- * version links with teams on hover), then theme toggle, search, account (sm+)
- * and cart (data-cart-icon from core HeaderActions). The language switch lives
- * in the menu.
+ * version links with teams on hover), then the match clock (home only), theme
+ * toggle, search, account (sm+) and cart (data-cart-icon from core
+ * HeaderActions). The language switch lives in the menu. Home only: a 2 px,
+ * low-opacity progress line under the header. Nothing else moves here.
  */
 import { preconnect } from "react-dom";
 import { Link } from "@/i18n/navigation";
@@ -12,7 +13,7 @@ import { tr } from "@/lib/t";
 import { HeaderActions } from "@/components/store/header-client";
 import { Logo } from "./brand";
 import { teamKey, versionNodes } from "./config";
-import { Menu } from "./header-client";
+import { MatchClock, Menu, ScrollLine } from "./header-client";
 
 export function Header({ locale, storeName: name, logoUrl, categories: tree, showSale, themeToggle }: HeaderProps) {
   const t = tr(locale);
@@ -54,10 +55,12 @@ export function Header({ locale, storeName: name, logoUrl, categories: tree, sho
         </nav>
 
         <div className="flex items-center">
+          <MatchClock />
           {themeToggle}
           <HeaderActions />
         </div>
       </div>
+      <ScrollLine />
     </header>
   );
 }

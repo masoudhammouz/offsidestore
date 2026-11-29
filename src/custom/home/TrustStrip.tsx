@@ -12,7 +12,7 @@ export function TrustStrip({ locale, zones, exchangeDays, currency }: { locale: 
   const exchange =
     exchangeDays <= 0 ? t("بدون تبديل", "No exchanges") : exchangeDays === 1 ? t("تبديل خلال يوم", "1-day exchange") : t(`تبديل خلال ${exchangeDays === 2 ? "يومين" : `${exchangeDays} أيام`}`, `${exchangeDays}-day exchange`);
   return (
-    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6" aria-label={t("ليش تطلب منّا", "Why order from us")}>
+    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12" aria-label={t("ليش تطلب منّا", "Why order from us")}>
       <ul className="grid grid-cols-3 gap-2 border-y border-line py-4 text-center">
         <Item icon={<path d="M3 7h18v10H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />}>{t("الدفع عند الاستلام", "Cash on delivery")}</Item>
         <Item icon={<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7M7 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM17 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" />}>{delivery}</Item>

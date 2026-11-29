@@ -26,6 +26,9 @@ export const LOGO_FILE: string | null = "/custom/logo.png";
 export const LOGO_MARK = "/custom/logo-mark-96.png";
 /** Big emblem for the hero fallback (no hero image set). */
 export const LOGO_MARK_LARGE = "/custom/logo-mark-640.webp";
+/** The emblem without its ring (same canvas): the hero turns <Ring> around it. */
+export const LOGO_BALL_LARGE = "/custom/logo-ball-640.webp";
+export const LOGO_BALL_SMALL = "/custom/logo-ball-480.webp";
 export const OG_IMAGE = "/custom/og.png";
 export const FAVICON = "/custom/favicon.png";
 
@@ -42,17 +45,19 @@ export type Version = {
   color: string;
   /** Text color on `color` (navy on yellow/orange, always ≥ 4.5:1). */
   ink: string;
+  /** Big faint "shirt number" on the dressing-room board (home). */
+  number: string;
   /** Price label shown on the version card (null = don't show a price). */
   price: number | null;
 };
 
 export const VERSIONS: Version[] = [
-  { slug: "player-version", badge: "PLAYER", labelAr: "نسخة لاعب", labelEn: "Player version", color: BRAND.yellow, ink: BRAND.navy, price: 120 },
-  { slug: "fan-version", badge: "FAN", labelAr: "نسخة جمهور", labelEn: "Fan version", color: BRAND.orange, ink: BRAND.navy, price: 100 },
+  { slug: "player-version", badge: "PLAYER", labelAr: "نسخة لاعب", labelEn: "Player version", color: BRAND.yellow, ink: BRAND.navy, number: "10", price: 120 },
+  { slug: "fan-version", badge: "FAN", labelAr: "نسخة جمهور", labelEn: "Fan version", color: BRAND.orange, ink: BRAND.navy, number: "12", price: 100 },
   // Chalk on light pages would vanish: navy badge in light mode, chalk in dark (theme.css).
-  { slug: "economy", badge: "ECONOMY", labelAr: "نسخة اقتصادية", labelEn: "Economy version", color: "var(--ofs-economy)", ink: "var(--ofs-economy-ink)", price: 80 },
-  { slug: "kids", badge: "KIDS", labelAr: "أطفال", labelEn: "Kids", color: "#7F9CD6", ink: BRAND.navy, price: null },
-  { slug: "tracks", badge: "TRACK", labelAr: "تراكات", labelEn: "Tracksuits", color: "#A8A39A", ink: BRAND.navy, price: null },
+  { slug: "economy", badge: "ECONOMY", labelAr: "نسخة اقتصادية", labelEn: "Economy version", color: "var(--ofs-economy)", ink: "var(--ofs-economy-ink)", number: "08", price: 80 },
+  { slug: "kids", badge: "KIDS", labelAr: "أطفال", labelEn: "Kids", color: "#7F9CD6", ink: BRAND.navy, number: "06", price: null },
+  { slug: "tracks", badge: "TRACK", labelAr: "تراكات", labelEn: "Tracksuits", color: "#A8A39A", ink: BRAND.navy, number: "90", price: null },
 ];
 
 const BY_SLUG = new Map(VERSIONS.map((v) => [v.slug as string, v]));

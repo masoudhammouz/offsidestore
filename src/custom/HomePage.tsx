@@ -1,11 +1,13 @@
 /**
- * STORE SLOT — OFFSIDE home page, "Matchday, calm". At most 6 sections, fixed order:
- *   1 Hero · (countdown, only when set) · 2 Versions · 3 Pick your team ·
- *   4 Today's line-up (featured) · 5 Latest · 6 Trust strip
+ * STORE SLOT — OFFSIDE home page, "Matchday, calm". Fixed order:
+ *   Hero · (countdown, only when set) · Versions (dressing-room boards) ·
+ *   Pick your team · Today's line-up (the pitch, main featured) · Latest ·
+ *   Player or fan? (slider) · Trust strip
  * The admin's section switches (Settings → Look & colors) still turn them off:
- * hero → 1, countdown, categories → 2+3, featured → 4, new → 5, trust-bar → 6.
- * Banners and best sellers are not shown here (kept out to stay calm).
- * The line-up is a product grid; the 4-3-3 pitch is a store option (off by default).
+ * hero, countdown, categories → versions + teams, featured → line-up,
+ * new → latest, trust-bar. Banners and best sellers are not shown here.
+ * The line-up is a 4-3-3 pitch (store option "pitch-layout", on by default; off = grid).
+ * Spacing: 64 px between sections on phones, 96 px on desktop (home/ui.tsx SECTION).
  */
 import { Link } from "@/i18n/navigation";
 import type { HomePageProps, ProductCardData } from "@/core/custom-types";
@@ -13,14 +15,15 @@ import { customOption } from "@/lib/custom-options";
 import { tr } from "@/lib/t";
 import { ProductGrid } from "@/components/store/product-card";
 import { ProductCard } from "./ProductCard";
-import { groupTeams } from "./config";
+import { groupTeams, versionOf } from "./config";
 import { Hero } from "./home/Hero";
 import { LineUp } from "./home/LineUp";
+import { PlayerOrFan } from "./home/PlayerOrFan";
 import { Scoreboard } from "./home/Scoreboard";
 import { TeamStrip, type StripTeam } from "./home/TeamStrip";
 import { TrustStrip } from "./home/TrustStrip";
 import { Versions } from "./home/Versions";
-import { MoreLink, SectionHead } from "./home/ui";
+import { MoreLink, SECTION, SectionHead } from "./home/ui";
 
 export function HomePage(props: HomePageProps) {
   const { locale, settings: s, tagline, sections, hero, countdown, categoryTree, newArrivals, featured, bestSellers, zones, exchangeDays, extra } = props;
@@ -43,9 +46,11 @@ export function HomePage(props: HomePageProps) {
       productCount: v.productCount,
     })),
   }));
-  // Line-up: the admin's picks, else best sellers (never the newest: that's the next section).
+  // Line-up: the admin's picks, else best sellers (never the newest: "Latest" shows those).
   const lineup = featured.length > 0 ? featured : bestSellers;
   const pitch = customOption(s, "pitch-layout");
+  const player = categoryTree.some((c) => c.slug === "player-version") ? versionOf("player-version") : null;
+  const fan = categoryTree.some((c) => c.slug === "fan-version") ? versionOf("fan-version") : null;
 
   return (
     <>
@@ -56,8 +61,8 @@ export function HomePage(props: HomePageProps) {
       {on("categories") && <Versions locale={locale} tree={categoryTree} />}
 
       {on("categories") && teams.length > 0 && (
-        <section id="teams" className="mx-auto max-w-7xl scroll-mt-20 py-6" aria-labelledby="ofs-teams">
-          <SectionHead id="ofs-teams" title={t("اختار فريقك", "Pick your team")} />
+        <section id="teams" className={`${SECTION} scroll-mt-20`} aria-labelledby="ofs-teams">
+          <SectionHead id="ofs-teams" eyebrow="TEAM SHEET" locale={locale} title={t("اختار فريقك", "Pick your team")} />
           <TeamStrip teams={teams} />
         </section>
       )}
@@ -66,12 +71,14 @@ export function HomePage(props: HomePageProps) {
         (pitch ? (
           <LineUp locale={locale} products={lineup} />
         ) : (
-          <Grid id="ofs-lineup" title={t("تشكيلة اليوم", "Today's line-up")} items={lineup.slice(0, 8)} href="/shop" locale={locale} more={t("كل المنتجات", "All products")} />
+          <Grid id="ofs-lineup" eyebrow="LINE-UP" title={t("تشكيلة اليوم", "Today's line-up")} items={lineup.slice(0, 8)} href="/shop" locale={locale} more={t("كل المنتجات", "All products")} />
         ))}
 
-      {on("new") && <Grid id="ofs-new" title={t("آخر الوصول", "Latest")} items={newArrivals} href="/shop?sort=new" locale={locale} more={t("عرض الكل", "View all")} />}
+      {on("new") && <Grid id="ofs-new" eyebrow="NEW SIGNINGS" title={t("آخر الوصول", "Latest drops")} items={newArrivals} href="/shop?sort=new" locale={locale} more={t("عرض الكل", "View all")} />}
 
-      {newArrivals.length === 0 && lineup.length === 0 && <p className="mx-auto max-w-7xl px-6 py-16 text-center text-muted">{t("القمصان نازلة قريباً.", "Shirts are coming soon.")}</p>}
+      {newArrivals.length === 0 && lineup.length === 0 && <p className="mx-auto max-w-7xl px-6 py-16 text-center text-muted">{t("القمصان نازلة على الملعب قريباً.", "The shirts are coming out of the tunnel soon.")}</p>}
+
+      {player && fan && <PlayerOrFan locale={locale} player={player} fan={fan} />}
 
       {on("trust-bar") && <TrustStrip locale={locale} zones={zones} exchangeDays={exchangeDays} currency={s.currencyCode} />}
 
@@ -80,12 +87,14 @@ export function HomePage(props: HomePageProps) {
   );
 }
 
-function Grid({ id, title, items, href, locale, more }: { id: string; title: string; items: ProductCardData[]; href: string; locale: string; more: string }) {
+function Grid({ id, eyebrow, title, items, href, locale, more }: { id: string; eyebrow: string; title: string; items: ProductCardData[]; href: string; locale: string; more: string }) {
   if (items.length === 0) return null;
   return (
-    <section className="mx-auto max-w-7xl py-6" aria-labelledby={id}>
+    <section className={SECTION} aria-labelledby={id}>
       <SectionHead
         id={id}
+        eyebrow={eyebrow}
+        locale={locale}
         title={title}
         action={
           <Link href={href} className="group shrink-0">

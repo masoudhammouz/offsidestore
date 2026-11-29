@@ -43,7 +43,7 @@ export function Scoreboard({ countdown, fallbackTitle }: { countdown: ResolvedCo
   }, [end]);
 
   return (
-    <section ref={root} className="mx-auto max-w-7xl px-4 pt-2 pb-6 sm:px-6" aria-labelledby="ofs-countdown">
+    <section ref={root} className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12" aria-labelledby="ofs-countdown">
       <div className="flex flex-col items-center gap-4 rounded-2xl border border-line bg-card px-4 py-6 text-center sm:flex-row sm:justify-between sm:text-start">
         <h2 id="ofs-countdown" className="font-head text-xl text-fg">
           {countdown.title || fallbackTitle}

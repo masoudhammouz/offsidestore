@@ -4,7 +4,10 @@
  * Writes to public/custom/:
  *   logo-mark.png  192×192  the ring + ball emblem
  *   logo-mark-96.png  96×96 header/footer emblem (≤ 48 px on screen)
- *   logo-mark-640.webp      hero fallback emblem
+ *   logo-mark-640.webp      emblem, large
+ *   logo-ball-640.webp / logo-ball-480.webp
+ *                           the emblem WITHOUT its ring (ball + hanger), same canvas:
+ *                           the hero puts the slowly turning <Ring> around it
  *   favicon.png     96×96   the emblem, transparent
  *   og.png        1200×630  share image: the full logo on a chalk card over a dark pitch
  *
@@ -33,6 +36,13 @@ async function main() {
   await mark.clone().resize(96, 96).png({ compressionLevel: 9, palette: true }).toFile(path.join(dir, "logo-mark-96.png"));
   // Hero fallback (≈ 340 px wide on phones, 460 px on desktop) → a 640 px WebP.
   await mark.clone().resize(640, 640).webp({ quality: 86, alphaQuality: 90 }).toFile(path.join(dir, "logo-mark-640.webp"));
+  // Ring-less centre: the ring spans r ≈ 236–270 of the 274 px half-crop; content stays inside r ≈ 218.
+  const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${MARK.width}" height="${MARK.height}"><circle cx="274" cy="274" r="228" fill="#fff"/></svg>`);
+  // sharp runs resize before composite, so mask at full size first, then resize each copy.
+  const ball = await mark.clone().composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
+  await sharp(ball).resize(640, 640).webp({ quality: 86, alphaQuality: 90 }).toFile(path.join(dir, "logo-ball-640.webp"));
+  // Phones show the hero stage at ≤ 280 px → a 480 px copy is enough for 1.75–2× screens.
+  await sharp(ball).resize(480, 480).webp({ quality: 86, alphaQuality: 90 }).toFile(path.join(dir, "logo-ball-480.webp"));
 
   // og.png — centred card (WhatsApp/Instagram crop previews to the centre square).
   const W = 1200, H = 630, CARD = 540;
