@@ -1,4 +1,5 @@
 /**
+ * Optional home layout (admin → Store options → "pitch layout", off by default):
  * «تشكيلة اليوم» — featured products (≤ 11) on a dark-green pitch in a
  * formation that fits the count (11 → 4-3-3). The first product leads the attack.
  *
@@ -11,7 +12,7 @@ import type { ProductCardData } from "@/core/custom-types";
 import { img } from "@/lib/images";
 import { tr } from "@/lib/t";
 import { formatPrice } from "@/lib/utils";
-import { SectionHead } from "./ui";
+import { MoreLink, SectionHead } from "./ui";
 
 /** Rows from attack to goal; the last row (1) is the keeper once there are ≥ 4 players. */
 const FORMATIONS: Record<number, number[]> = {
@@ -51,22 +52,21 @@ export function LineUp({ locale, products }: { locale: string; products: Product
   const t = tr(locale);
   const team = products.filter((p) => p.image1).slice(0, 11);
   if (team.length === 0) return null;
-  const { spots: pos, label } = spots(team.length);
+  const { spots: pos } = spots(team.length);
 
   return (
-    <section className="ofs-reveal mx-auto max-w-7xl py-10" aria-labelledby="ofs-lineup">
+    <section className="mx-auto max-w-7xl py-6" aria-labelledby="ofs-lineup">
       <SectionHead
         id="ofs-lineup"
-        kicker={label ? `LINE-UP · ${label}` : "LINE-UP"}
         title={t("تشكيلة اليوم", "Today's line-up")}
         action={
-          <Link href="/shop" className="font-head shrink-0 text-sm text-signal hover:underline">
-            {t("كل المنتجات", "All products")}
+          <Link href="/shop" className="group shrink-0">
+            <MoreLink>{t("كل المنتجات", "All products")}</MoreLink>
           </Link>
         }
       />
       <div className="px-4 sm:px-6">
-        <div className="ofs-grass relative mx-auto aspect-[3/4.3] max-w-md overflow-hidden rounded-3xl border border-chalk/10 lg:aspect-[16/9] lg:max-w-none">
+        <div className="ofs-grass relative mx-auto aspect-[3/4.3] max-w-md overflow-hidden rounded-2xl lg:aspect-[16/9] lg:max-w-none">
           <PitchVertical className="absolute inset-0 h-full w-full lg:hidden" />
           <PitchLandscape className="absolute inset-0 hidden h-full w-full lg:block" />
           <ol className="absolute inset-0">
@@ -85,9 +85,9 @@ export function LineUp({ locale, products }: { locale: string; products: Product
                       height={56}
                       loading="lazy"
                       decoding="async"
-                      className="size-14 rounded-full border-2 border-chalk/80 bg-navy object-cover shadow-lg transition group-hover:scale-110 group-hover:border-signal group-focus-visible:border-signal lg:size-[72px]"
+                      className="size-14 rounded-full border-2 border-white/80 bg-plate object-cover transition-colors duration-150 group-hover:border-signal group-focus-visible:border-signal lg:size-[72px]"
                     />
-                    <span className={`font-num rounded-md bg-pitch/85 px-1.5 py-0.5 text-xs leading-none lg:text-sm ${p.pricing.onSale ? "text-kick" : "text-signal"}`} dir="ltr">
+                    <span className={`rounded-md bg-[#07080B]/85 px-1.5 py-0.5 text-xs leading-none font-bold lg:text-sm ${p.pricing.onSale ? "text-kick" : "text-signal"}`} dir="ltr">
                       {price}
                     </span>
                   </Link>

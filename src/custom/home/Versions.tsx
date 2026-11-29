@@ -1,6 +1,6 @@
 /**
- * The 5 versions as dressing-room boards: huge faint shirt number, badge,
- * name, price label (config.ts) and product count (core productCount).
+ * The 5 versions as compact cards: badge, name, price. A horizontal scroll on
+ * phones, 5 columns on desktop.
  */
 import { Link } from "@/i18n/navigation";
 import type { CategoryNode } from "@/lib/catalog";
@@ -14,40 +14,17 @@ export function Versions({ locale, tree }: { locale: string; tree: CategoryNode[
   const versions = versionNodes(tree);
   if (versions.length === 0) return null;
   return (
-    <section className="ofs-reveal mx-auto max-w-7xl py-10" aria-labelledby="ofs-versions">
-      <SectionHead id="ofs-versions" kicker="DRESSING ROOM" title={t("اختار نسختك", "Pick your version")} />
-      <ul className="grid grid-cols-2 gap-3 px-4 sm:px-6 lg:grid-cols-5">
-        {versions.map(({ node, version: v }, i) => (
-          <li key={node.id} className={i === 0 ? "col-span-2 lg:col-span-1" : ""}>
-            <Link
-              href={`/c/${node.slug}`}
-              className="ofs-board relative flex h-full min-h-40 flex-col justify-end overflow-hidden rounded-2xl border border-chalk/10 bg-surface p-4 sm:min-h-48"
-              style={{ ["--v" as string]: v.color }}
-            >
-              {/* top rail with two pegs, like a dressing-room shirt board */}
-              <span aria-hidden className="absolute inset-x-0 top-0 h-1.5" style={{ background: v.color }} />
-              <span aria-hidden className="absolute start-4 top-4 flex gap-1.5">
-                <span className="size-2 rounded-full bg-chalk/25" />
-                <span className="size-2 rounded-full bg-chalk/25" />
-              </span>
-              <span aria-hidden className="font-num pointer-events-none absolute -bottom-6 end-1 text-[8.5rem] leading-none sm:text-[10rem]" style={{ color: v.color, opacity: 0.13 }}>
-                {v.number}
-              </span>
-
-              <span className="font-num w-fit rounded px-2 py-0.5 text-[11px] tracking-[0.2em]" style={{ background: v.color, color: v.ink }}>
+    <section className="mx-auto max-w-7xl py-6" aria-labelledby="ofs-versions">
+      <SectionHead id="ofs-versions" title={t("اختار نسختك", "Pick your version")} />
+      <ul className="ofs-noscroll flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 sm:px-6 lg:grid lg:grid-cols-5 lg:overflow-visible">
+        {versions.map(({ node, version: v }) => (
+          <li key={node.id} className="w-[42%] shrink-0 snap-start sm:w-[30%] lg:w-auto">
+            <Link href={`/c/${node.slug}`} className="flex h-full flex-col gap-2 rounded-xl border border-line bg-card p-3 transition-colors duration-150 hover:border-fg">
+              <span className="font-head w-fit rounded px-1.5 py-0.5 text-[10px] tracking-wider" style={{ background: v.color, color: v.ink }}>
                 {v.badge}
               </span>
-              <span className="font-head mt-2 text-xl text-chalk sm:text-2xl">{ar ? node.nameAr : node.nameEn}</span>
-              <span className="mt-1 flex items-baseline justify-between gap-2">
-                {v.price != null ? (
-                  <span className="font-num text-2xl" style={{ color: v.color }}>
-                    {v.price}₪
-                  </span>
-                ) : (
-                  <span />
-                )}
-                <span className="text-xs text-grey1">{t(`${node.productCount} موديل`, `${node.productCount} style${node.productCount === 1 ? "" : "s"}`)}</span>
-              </span>
+              <span className="font-head text-base text-fg">{ar ? node.nameAr : node.nameEn}</span>
+              {v.price != null && <span className="mt-auto text-sm font-bold text-fg">{v.price}₪</span>}
             </Link>
           </li>
         ))}

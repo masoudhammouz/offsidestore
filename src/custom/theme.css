@@ -1,62 +1,110 @@
 /*
- * OFFSIDE JERSEYS — "Matchday" theme. Store-owned (src/custom/**, merge=ours).
+ * OFFSIDE JERSEYS — "Matchday, calm". Store-owned (src/custom/**, merge=ours).
  * Unlayered: wins over the template's layers.
  *
- * The storefront is dark. The dark palette is scoped to pages that render the
- * OFFSIDE header (`[data-offside]`), so the admin panel stays light.
- * Core store pages (cart, checkout, product…) use Tailwind neutrals; we invert
- * that scale instead of touching their code.
+ * Light + dark. Base puts <html data-theme="light|dark"> on storefront pages
+ * only (never on /admin), so every rule that styles elements is scoped to
+ * html[data-theme] and the admin is never touched. Components use the
+ * semantic tokens below (bg-page, bg-surface, bg-card, text-fg, text-muted,
+ * border-line, bg-plate, text-kick-ink…), never hard-coded colors.
+ * Core store pages use Tailwind neutrals: each palette remaps that scale.
  */
 
+/* Tailwind tokens → CSS variables that switch with the theme. */
 @theme inline {
-  --color-pitch: #07080b;
-  --color-surface: #11141a;
-  --color-surface-2: #181c24;
-  --color-navy: #0e2346;
+  --color-page: var(--ofs-bg);
+  --color-surface: var(--ofs-surface);
+  --color-card: var(--ofs-card);
+  --color-fg: var(--ofs-fg);
+  --color-muted: var(--ofs-muted);
+  --color-line: var(--ofs-line);
+  /* Neutral image surface behind product photos (no pattern). */
+  --color-plate: var(--ofs-plate);
+  /* Accents. signal / kick are FILLS; text on them is always navy. */
   --color-signal: #ffe300;
   --color-kick: #f16a21;
-  --color-chalk: #f4f1ea;
-  --color-grey1: #c9c3b8;
-  --color-grey2: #a39d92;
-  --color-grey3: #8c867c;
-  --color-grass: #0d3b24;
+  /* Orange for TEXT: AA on the page in both themes. */
+  --color-kick-ink: var(--ofs-kick-ink);
+  /* Links / small accents in text: yellow on dark, navy on light. */
+  --color-link: var(--ofs-link);
+  --color-navy: #0e2346;
 }
 
 :root {
-  --pitch-black: #07080b;
-  --navy: #0e2346;
-  --signal-yellow: #ffe300;
-  --kick-orange: #f16a21;
-  --chalk: #f4f1ea;
-  --grey-1: #c9c3b8;
-  --grey-2: #a39d92;
-  --grey-3: #8c867c;
-  --surface: #11141a;
-  --surface-2: #181c24;
-  --ofs-gradient: linear-gradient(90deg, var(--signal-yellow), var(--kick-orange));
-  --ofs-header-h: 4rem;
-  /* next/font variables come from src/custom/fonts.ts */
+  --ofs-yellow: #ffe300;
+  --ofs-orange: #f16a21;
+  --ofs-navy: #0e2346;
+  --ofs-gradient: linear-gradient(90deg, var(--ofs-yellow), var(--ofs-orange));
+  --ofs-header-h: 3.5rem;
+  --ofs-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* next/font variable from src/custom/fonts.ts */
   --ofs-head: var(--ofs-font-head), var(--store-font), system-ui, sans-serif;
-  --ofs-num: var(--ofs-font-num), "Arial Narrow", Impact, sans-serif;
 }
 
-/* ───────────── Dark storefront palette ───────────── */
+/* ───────────── Palettes ───────────── */
 
-html:has([data-offside]) {
-  color-scheme: dark;
+html[data-theme="light"] {
+  color-scheme: light;
+  --ofs-bg: #f7f6f2;
+  --ofs-surface: #ffffff;
+  --ofs-card: #ffffff;
+  --ofs-fg: #0e2346;
+  --ofs-muted: #5b6477;
+  --ofs-line: #e6e3dc;
+  --ofs-plate: #ecebe6;
+  --ofs-kick-ink: #b5470c; /* #F16A21 is 2.9:1 here; the brief's #C24E0F is 4.4 → darkened to 5.0 */
+  --ofs-link: #0e2346;
+  --ofs-focus: #0e2346;
+  --ofs-overlay: rgb(14 35 70 / 0.45);
+  --ofs-economy: #0e2346; /* ECONOMY badge: navy on light, chalk on dark */
+  --ofs-economy-ink: #f4f1ea;
+
   --store-primary: #ffe300;
   --store-accent: #f16a21;
 
-  /* Inverted, warm-tinted neutral scale (50 = darkest surface, 900 = chalk). */
-  --color-neutral-50: #11141a;
-  --color-neutral-100: #181c24;
-  --color-neutral-200: #262a33;
-  --color-neutral-300: #363b46;
-  --color-neutral-400: #8c867c;
-  --color-neutral-500: #a39d92;
-  --color-neutral-600: #b9b3a8;
-  --color-neutral-700: #d3cec4;
-  --color-neutral-800: #e6e2d9;
+  /* Neutral scale, navy-tinted to match the logo (50 = lightest). */
+  --color-neutral-50: #f3f2ed;
+  --color-neutral-100: #ecebe6;
+  --color-neutral-200: #e6e3dc;
+  --color-neutral-300: #d4d0c7;
+  --color-neutral-400: #687082;
+  --color-neutral-500: #5b6477;
+  --color-neutral-600: #4a5366;
+  --color-neutral-700: #2e3a52;
+  --color-neutral-800: #1b2a47;
+  --color-neutral-900: #0e2346;
+  --color-neutral-950: #08162e;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ofs-bg: #0b0d12;
+  --ofs-surface: #121826;
+  --ofs-card: #161e2e;
+  --ofs-fg: #f4f1ea;
+  --ofs-muted: #a7a39a;
+  --ofs-line: #232c3e;
+  --ofs-plate: #1b2539; /* dark navy */
+  --ofs-kick-ink: #f16a21;
+  --ofs-link: #ffe300;
+  --ofs-focus: #ffe300;
+  --ofs-overlay: rgb(0 0 0 / 0.65);
+  --ofs-economy: #f4f1ea;
+  --ofs-economy-ink: #0e2346;
+
+  --store-primary: #ffe300;
+  --store-accent: #f16a21;
+
+  /* Inverted scale (50 = darkest surface, 900 = chalk). */
+  --color-neutral-50: #121826;
+  --color-neutral-100: #1b2539;
+  --color-neutral-200: #232c3e;
+  --color-neutral-300: #323c52;
+  --color-neutral-400: #918d85;
+  --color-neutral-500: #a7a39a;
+  --color-neutral-600: #bdb9b0;
+  --color-neutral-700: #d6d2c9;
+  --color-neutral-800: #e8e5dd;
   --color-neutral-900: #f4f1ea;
   --color-neutral-950: #fbf9f4;
 
@@ -75,81 +123,85 @@ html:has([data-offside]) {
   --color-amber-600: #fbbf24;
   --color-amber-700: #fcd34d;
   --color-amber-800: #fde68a;
-
-  background: var(--pitch-black);
 }
 
-html:has([data-offside]) body {
-  background: var(--pitch-black);
-  color: var(--chalk);
+html[data-theme] {
+  background: var(--ofs-bg);
+}
+html[data-theme] body {
+  background: var(--ofs-bg);
+  color: var(--ofs-fg);
 }
 
 /* Surfaces the core paints white. */
-html:has([data-offside]) :is(.bg-white, .bg-white\/95, .bg-white\/90, .bg-white\/80) {
-  background-color: var(--surface);
+html[data-theme] :is(.bg-white, .bg-white\/95, .bg-white\/90, .bg-white\/80) {
+  background-color: var(--ofs-surface);
 }
 
-/* Light fills with white text → dark ink (primary is yellow, accent orange, neutrals inverted). */
-html:has([data-offside]) :is(.bg-primary, .bg-accent, .bg-neutral-700, .bg-neutral-800, .bg-neutral-900).text-white,
-html:has([data-offside]) .has-\[\:checked\]\:text-white:has(:checked) {
-  color: var(--pitch-black);
+/* Text on yellow / orange fills is always navy. */
+html[data-theme] :is(.bg-primary, .bg-accent).text-white,
+html[data-theme] .has-\[\:checked\]\:text-white:has(:checked) {
+  color: var(--ofs-navy);
+}
+/* Dark only: the inverted neutrals are light, so their white text turns dark. */
+html[data-theme="dark"] :is(.bg-neutral-700, .bg-neutral-800, .bg-neutral-900).text-white {
+  color: var(--ofs-bg);
 }
 
-/* Buttons & inputs */
-html:has([data-offside]) .btn-primary {
+/* Core accent text: yellow/orange don't read on light → navy / AA orange. */
+html[data-theme] .text-primary {
+  color: var(--ofs-link);
+}
+html[data-theme] .text-accent {
+  color: var(--ofs-kick-ink);
+}
+html[data-theme="light"] .border-primary {
+  border-color: var(--ofs-navy);
+}
+
+/* Buttons & inputs. The yellow→orange gradient lives on primary buttons only. */
+html[data-theme] :is(.btn-primary, button.bg-primary) {
   background: var(--ofs-gradient);
-  color: var(--pitch-black);
+  color: var(--ofs-navy);
   font-family: var(--ofs-head);
   font-weight: 700;
-  letter-spacing: 0.01em;
 }
-html:has([data-offside]) .btn-primary:hover {
+html[data-theme] :is(.btn-primary, button.bg-primary):hover {
   opacity: 1;
-  filter: brightness(1.06);
+  filter: brightness(1.05);
 }
-html:has([data-offside]) .btn-secondary {
+html[data-theme] .btn-secondary {
   background: transparent;
-  border-color: rgb(244 241 234 / 0.35);
-  color: var(--chalk);
+  border-color: var(--ofs-line);
+  color: var(--ofs-fg);
 }
-html:has([data-offside]) .btn-secondary:hover {
-  background: rgb(244 241 234 / 0.08);
+html[data-theme] .btn-secondary:hover {
+  border-color: var(--ofs-fg);
 }
-html:has([data-offside]) .input {
-  background: var(--surface);
+html[data-theme] .input {
+  background: var(--ofs-surface);
   border-color: var(--color-neutral-300);
-  color: var(--chalk);
+  color: var(--ofs-fg);
 }
-html:has([data-offside]) .input::placeholder {
-  color: var(--grey-3);
-}
-
-/* Big submit buttons in core (checkout, add to cart) use bg-primary → gradient too. */
-html:has([data-offside]) button.bg-primary {
-  background: var(--ofs-gradient);
+html[data-theme] .input::placeholder {
+  color: var(--color-neutral-400);
 }
 
-/* Focus rings: always visible on dark. */
-html:has([data-offside]) :focus-visible {
-  outline: 2px solid var(--signal-yellow);
+/* Focus: always visible (yellow on dark, navy on light). */
+html[data-theme] :focus-visible {
+  outline: 2px solid var(--ofs-focus);
   outline-offset: 2px;
   border-radius: 4px;
 }
-
-html:has([data-offside]) ::selection {
-  background: var(--signal-yellow);
-  color: var(--pitch-black);
+html[data-theme] ::selection {
+  background: var(--ofs-yellow);
+  color: var(--ofs-navy);
 }
 
-/* Film grain: tiny inline SVG noise, fixed, never captures clicks. */
-html:has([data-offside]) body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.045; /* no mix-blend-mode: blending a fixed full-screen layer re-composites the page every scroll frame */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Headings in Changa (store page titles: product, cart, checkout…). */
+html[data-theme] main h1 {
+  font-family: var(--ofs-head);
+  font-weight: 700;
 }
 
 /* ───────────── Type helpers ───────────── */
@@ -157,205 +209,11 @@ html:has([data-offside]) body::before {
 .font-head {
   font-family: var(--ofs-head);
   font-weight: 700;
-  line-height: 1.1;
-}
-.font-num {
-  font-family: var(--ofs-num);
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  font-variant-numeric: tabular-nums;
-}
-.ofs-gradient-text {
-  background: var(--ofs-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  line-height: 1.15;
 }
 .ofs-gradient-bg {
   background: var(--ofs-gradient);
-  color: var(--pitch-black);
-}
-
-/* Diagonal kit stripes (section divider / panel texture). */
-.ofs-stripes {
-  background-image: repeating-linear-gradient(-55deg, rgb(244 241 234 / 0.05) 0 10px, transparent 10px 22px);
-}
-.ofs-divider {
-  height: 14px;
-  background-image: repeating-linear-gradient(-55deg, var(--signal-yellow) 0 8px, transparent 8px 16px, var(--kick-orange) 16px 24px, transparent 24px 32px);
-  opacity: 0.85;
-}
-[dir="rtl"] .ofs-divider,
-[dir="rtl"] .ofs-stripes {
-  transform: scaleX(-1);
-}
-
-/* ───────────── Header ───────────── */
-
-.ofs-header {
-  transition:
-    background-color 0.25s ease,
-    backdrop-filter 0.25s ease,
-    border-color 0.25s ease;
-  border-bottom: 1px solid transparent;
-}
-.ofs-header[data-solid="true"] {
-  background-color: rgb(7 8 11 / 0.82);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-bottom-color: rgb(244 241 234 / 0.08);
-}
-.ofs-header[data-solid="false"] {
-  background-color: transparent;
-}
-.ofs-progress {
-  transform: scaleX(0);
-  transform-origin: left center;
-  will-change: transform;
-}
-[dir="rtl"] .ofs-progress {
-  transform-origin: right center;
-}
-
-/* ───────────── LED announcement board ───────────── */
-
-.ofs-led {
-  background:
-    radial-gradient(circle at 1px 1px, rgb(0 0 0 / 0.55) 1px, transparent 1.3px) 0 0 / 3px 3px,
-    #0b0d12;
-  border-bottom: 1px solid rgb(255 227 0 / 0.25);
-}
-.ofs-led-text {
-  color: var(--signal-yellow);
-  text-shadow: 0 0 6px rgb(255 227 0 / 0.45);
-}
-.ofs-marquee-track {
-  animation: ofs-marquee var(--ofs-marquee-dur, 30s) linear infinite;
-}
-[dir="rtl"] .ofs-marquee-track {
-  animation-name: ofs-marquee-rtl;
-}
-.ofs-led:hover .ofs-marquee-track,
-.ofs-led:focus-within .ofs-marquee-track {
-  animation-play-state: paused;
-}
-.ofs-led-static {
-  display: none;
-}
-@keyframes ofs-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@keyframes ofs-marquee-rtl {
-  to {
-    transform: translateX(50%);
-  }
-}
-
-/* ───────────── Centre-circle ring ───────────── */
-
-.ofs-spin {
-  animation: ofs-spin 1s linear infinite;
-}
-.ofs-spin-slow {
-  animation: ofs-spin 40s linear infinite;
-}
-@keyframes ofs-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Pitch lines drawing themselves (stroke-dashoffset). */
-.ofs-draw {
-  stroke-dasharray: var(--len, 1000);
-  stroke-dashoffset: var(--len, 1000);
-  animation: ofs-draw 0.85s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-@keyframes ofs-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes ofs-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes ofs-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Mobile "bench" sheet */
-.ofs-sheet {
-  animation: ofs-sheet-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@keyframes ofs-sheet-in {
-  from {
-    transform: translateX(-100%);
-  }
-}
-[dir="rtl"] .ofs-sheet {
-  animation-name: ofs-sheet-in-rtl;
-}
-@keyframes ofs-sheet-in-rtl {
-  from {
-    transform: translateX(100%);
-  }
-}
-
-/* ───────────── Footer tunnel ───────────── */
-
-.ofs-tunnel {
-  background: linear-gradient(180deg, var(--navy) 0%, #0a1222 35%, var(--pitch-black) 100%);
-}
-
-/* ───────────── Reduced motion: everything stops or just fades ───────────── */
-
-@media (prefers-reduced-motion: reduce) {
-  html:has([data-offside]) *,
-  html:has([data-offside]) *::before,
-  html:has([data-offside]) *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .ofs-draw {
-    stroke-dashoffset: 0;
-  }
-  .ofs-marquee-wrap {
-    display: none;
-  }
-  .ofs-led-static {
-    display: block;
-  }
-  .ofs-motion-fade {
-    animation: ofs-fade 0.3s ease-out both !important;
-  }
-}
-
-/* ───────────── Home (phase 2) ───────────── */
-
-/* Section entrance: scroll-driven, CSS only (browsers without it just show the section). */
-@supports (animation-timeline: view()) {
-  .ofs-reveal {
-    animation: ofs-fade-up linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 35%;
-  }
+  color: var(--ofs-navy);
 }
 
 .ofs-noscroll {
@@ -365,24 +223,75 @@ html:has([data-offside]) body::before {
   display: none;
 }
 
-/* Hero: the image floats inside the ring; the stage follows the pointer (desktop, hero-client.tsx). */
-.ofs-float {
-  animation: ofs-float 6s ease-in-out infinite;
-}
-@keyframes ofs-float {
-  50% {
-    transform: translateY(-10px);
+/* ───────────── Motion: fades + hovers, ≤ 250 ms ───────────── */
+
+@keyframes ofs-fade {
+  from {
+    opacity: 0;
   }
 }
-.ofs-parallax {
-  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+@keyframes ofs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
-.ofs-hero-glow {
-  background: radial-gradient(closest-side, rgb(255 227 0 / 0.22), rgb(241 106 33 / 0.1) 55%, transparent 75%);
+.ofs-fade {
+  animation: ofs-fade 0.2s ease-out;
+}
+/* Announcement: one message at a time, fading in. */
+.ofs-ann {
+  animation: ofs-fade 0.25s ease-out;
+}
+/* Sheets (menu, team versions, "what's the difference"). */
+.ofs-sheet {
+  animation: ofs-fade 0.2s ease-out;
+}
+.ofs-rise {
+  animation: ofs-rise 0.22s var(--ofs-ease);
+}
+/* Logo ring: very slow turn in the hero; quick spin for the loader. */
+.ofs-spin-slow {
+  animation: ofs-spin 90s linear infinite;
+}
+.ofs-spin {
+  animation: ofs-spin 1s linear infinite;
+}
+@keyframes ofs-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-/* Line-up pitch: mowed grass stripes. */
+/* Add-to-cart toast (the one motion allowed over 250 ms). */
+.ofs-toast {
+  animation: ofs-rise 0.3s var(--ofs-ease);
+}
+
+/* Back print: the new name/number fades in when the player changes. */
+.ofs-print {
+  animation: ofs-fade 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] *,
+  html[data-theme] *::before,
+  html[data-theme] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ───────────── Product card ───────────── */
+
+.ofs-card-img {
+  transition: opacity 0.2s ease;
+}
+
+/* ───────────── Line-up pitch (optional home layout) ───────────── */
+
 .ofs-grass {
   background-color: #0d3b24;
   background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 12.5%, transparent 12.5% 25%);
@@ -392,7 +301,6 @@ html:has([data-offside]) body::before {
     background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 6.25%, transparent 6.25% 12.5%);
   }
 }
-/* Players: --vx/--vy on the vertical pitch (mobile), --lx/--ly on the landscape pitch (lg). */
 .ofs-player {
   position: absolute;
   inset-inline-start: var(--vx);
@@ -409,194 +317,48 @@ html:has([data-offside]) body::before {
   }
 }
 
-/* Player-or-fan comparison: the player image is clipped from the inline-start side. */
-.ofs-compare-top {
-  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
-}
-[dir="rtl"] .ofs-compare-top {
-  clip-path: inset(0 0 0 calc(100% - var(--pos)));
-}
+/* ───────────── Category filters (CSS only; Base hooks [data-listing-toolbar], [data-filter-chip]) ───────────── */
 
-/* Version boards */
-.ofs-board {
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.ofs-board:hover {
-  transform: translateY(-4px);
-  border-color: var(--v);
-  box-shadow: 0 12px 30px -12px var(--v);
-}
-.ofs-board:active {
-  transform: scale(0.98);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ofs-reveal {
-    animation: none !important;
-  }
-  .ofs-parallax {
-    transform: none !important;
-  }
-  .ofs-board:hover {
-    transform: none;
-  }
-}
-
-/* ───────────── Product "player card" (phase 3) ───────────── */
-
-.ofs-card {
-  background: linear-gradient(150deg, rgb(255 227 0 / 0.55), rgb(241 106 33 / 0.25) 35%, rgb(244 241 234 / 0.08) 65%, rgb(241 106 33 / 0.4));
-  transform-style: preserve-3d;
-  transition:
-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.35s ease;
-}
-/* Navy panel with faint diagonal kit stripes (visible behind cut-out shirts and while loading). */
-.ofs-card-panel {
-  background-image: repeating-linear-gradient(-55deg, rgb(244 241 234 / 0.045) 0 9px, transparent 9px 20px);
-}
-.ofs-card-shine {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.22) 50%, transparent 65%);
-  transform: translateX(-120%);
-}
-[dir="rtl"] .ofs-card-shine {
-  transform: translateX(120%) scaleX(-1);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .ofs-card:hover {
-    transform: perspective(900px) rotateX(4deg) rotateY(-5deg) translateY(-4px);
-    box-shadow: 0 18px 40px -18px rgb(255 227 0 / 0.45);
-  }
-  [dir="rtl"] .ofs-card:hover {
-    transform: perspective(900px) rotateX(4deg) rotateY(5deg) translateY(-4px);
-  }
-  .ofs-card:hover .ofs-card-shine {
-    transform: translateX(120%);
-    transition: transform 0.9s ease;
-  }
-  [dir="rtl"] .ofs-card:hover .ofs-card-shine {
-    transform: translateX(-120%) scaleX(-1);
-  }
-}
-
-/* ───────────── Category filters: "tactical" chips (CSS only — core Listing logic untouched) ───────────── */
-/* Uses Base's data hooks: [data-listing-toolbar] (Filters · count · sort row) and [data-filter-chip]. */
-
-html:has([data-offside]) fieldset:has([data-filter-chip]) > legend {
-  font-family: var(--ofs-num);
-  letter-spacing: 0.2em;
-  font-weight: 400;
-  color: var(--signal-yellow);
-  text-transform: uppercase;
-}
-html:has([data-offside]) [data-filter-chip] {
-  border-radius: 6px;
-  border-color: rgb(244 241 234 / 0.18);
-  background: var(--surface-2);
+html[data-theme] fieldset:has([data-filter-chip]) > legend {
   font-family: var(--ofs-head);
-  font-weight: 700;
+  color: var(--ofs-fg);
+}
+html[data-theme] [data-filter-chip] {
+  border-color: var(--ofs-line);
+  background: var(--ofs-surface);
   min-height: 2.25rem;
   transition:
     border-color 0.15s ease,
-    background 0.15s ease;
+    background-color 0.15s ease;
 }
-html:has([data-offside]) [data-filter-chip]:hover {
-  border-color: var(--signal-yellow);
+html[data-theme] [data-filter-chip]:hover {
+  border-color: var(--ofs-fg);
 }
-html:has([data-offside]) [data-filter-chip]:has(:checked) {
-  background: var(--ofs-gradient);
+html[data-theme] [data-filter-chip]:has(:checked) {
+  background: var(--ofs-yellow);
   border-color: transparent;
-  color: var(--pitch-black);
+  color: var(--ofs-navy);
 }
-html:has([data-offside]) [data-filter-chip]:has(:focus-visible) {
-  outline: 2px solid var(--signal-yellow);
+html[data-theme] [data-filter-chip]:has(:focus-visible) {
+  outline: 2px solid var(--ofs-focus);
   outline-offset: 2px;
 }
-
-/* Mobile: the toolbar sticks under the header like a tactics board. */
+/* Mobile: the toolbar (Filters · count · sort) sticks under the header. */
 @media (max-width: 1023.98px) {
-  html:has([data-offside]) [data-listing-toolbar] {
+  html[data-theme] [data-listing-toolbar] {
     position: sticky;
     top: var(--ofs-header-h);
     z-index: 30;
     margin-inline: -0.75rem;
     padding: 0.5rem 0.75rem;
-    background: rgb(7 8 11 / 0.88);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgb(244 241 234 / 0.08);
-  }
-  html:has([data-offside]) [data-listing-toolbar] > details > summary {
-    font-family: var(--ofs-head);
-    border-color: var(--signal-yellow);
-    color: var(--signal-yellow);
-  }
-  html:has([data-offside]) [data-listing-toolbar] > details[open] > div {
-    border-top: 3px solid var(--signal-yellow);
-    background: var(--surface);
+    background: var(--ofs-bg);
+    border-bottom: 1px solid var(--ofs-line);
   }
 }
 
-/* ───────────── Product page (phase 4) ───────────── */
+/* ───────────── Product page ───────────── */
 
-/* Store page titles (product, cart, checkout…) in the heading font. */
-html:has([data-offside]) main h1 {
-  font-family: var(--ofs-head);
-  font-weight: 700;
-}
-/* Core's "only N left" hint (the only text-amber-600 in the store) → kick orange. */
-html:has([data-offside]) {
-  --color-amber-600: #f16a21;
-}
-/* Back print: the new name/number pops in when the player changes. */
-.ofs-print {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ofs-print-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@keyframes ofs-print-in {
-  from {
-    opacity: 0;
-    transform: scale(0.85);
-  }
-}
-
-/* ───────────── Feedback & states (phase 5) ───────────── */
-
-/* Toast: slides up (reduced motion: appears at once via the global reset). */
-.ofs-toast {
-  animation: ofs-toast-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@keyframes ofs-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.97);
-  }
-}
-/* Linesman's flag waves gently. */
-.ofs-flag-wave {
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation: ofs-flag 2.4s ease-in-out infinite;
-}
-@keyframes ofs-flag {
-  50% {
-    transform: skewY(-4deg) scaleX(0.96);
-  }
-}
-
-/* Decorative layers never take taps (they sit over content in a few places). */
-.ofs-stripes,
-.ofs-divider,
-.ofs-hero-glow,
-.ofs-card-shine,
-svg.ofs-pitch {
-  pointer-events: none;
+/* Core's "only N left" hint (Base hook). */
+html[data-theme] [data-stock-hint] {
+  color: var(--ofs-kick-ink);
 }

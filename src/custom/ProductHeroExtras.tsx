@@ -1,20 +1,25 @@
 "use client";
 
 /**
- * STORE SLOT — «اطبع ظهرك» / back print preview, under the pickers.
- * Shows the back of the shirt with the selected player's name (arched,
- * uppercase) above a big number, updating as the player choice changes.
- * The name comes from the ENGLISH value ("Lamine Yamal 10" → LAMINE YAMAL / 10)
- * because real shirts print Latin names. "No name" → a clean back.
- *
+ * STORE SLOT — under the pickers on the product page:
+ *   1. Player / fan products: «شو الفرق؟» / "What's the difference?" → a small
+ *      sheet comparing the two versions (text in compare.ts).
+ *   2. Products with a player attribute: «شوف طباعة ظهرك» / "Preview your print",
+ *      collapsible (closed on phones, open from 1024 px). The back of the shirt
+ *      with the selected player's name (arched, uppercase) above the number.
+ *      The name comes from the ENGLISH value ("Lamine Yamal 10" → LAMINE YAMAL / 10)
+ *      because real shirts print Latin names. "No name" → a clean back.
  * Shirt: a product image whose alt text says back / ظهر / خلف (admin → product
  * images) with the print overlaid; otherwise an SVG silhouette tinted with the
- * team color (config.ts). Renders nothing for products without a player attribute.
+ * team color (config.ts).
  */
+import { useEffect, useRef, useState } from "react";
 import type { ProductHeroExtrasProps } from "@/core/custom-types";
+import { Link } from "@/i18n/navigation";
 import { img } from "@/lib/images";
 import { tr } from "@/lib/t";
-import { BRAND, inkOn, isNoName, parsePlayer, PLAYER_ATTR, teamColor, VERSIONS } from "./config";
+import { COMPARE } from "./compare";
+import { BRAND, inkOn, isNoName, parsePlayer, PLAYER_ATTR, teamColor, versionOf, versionOfSlug, VERSIONS } from "./config";
 
 const BACK_ALT = /\b(back)\b|ظهر|خلف/i;
 
@@ -26,10 +31,128 @@ function teamFromSlug(slug: string | undefined): string | null {
 }
 
 export function ProductHeroExtras({ locale, product, selected }: ProductHeroExtrasProps) {
-  const t = tr(locale);
+  const version = versionOfSlug(product.category?.slug);
+  const compare = version?.slug === "player-version" || version?.slug === "fan-version";
   const attr = product.attributes.find((a) => a.code === PLAYER_ATTR);
-  if (!attr) return null;
+  if (!compare && !attr) return null;
+  return (
+    <div className="space-y-3">
+      {compare && <Difference locale={locale} />}
+      {attr && <BackPrint locale={locale} product={product} selected={selected} />}
+    </div>
+  );
+}
 
+/* ───────────── "What's the difference?" ───────────── */
+
+function Difference({ locale }: { locale: string }) {
+  const t = tr(locale);
+  const ar = locale === "ar";
+  const L = (x: { ar: string; en: string }) => (ar ? x.ar : x.en);
+  const [open, setOpen] = useState(false);
+  const closer = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  const player = versionOf("player-version")!;
+  const fan = versionOf("fan-version")!;
+  const pName = ar ? player.labelAr : player.labelEn;
+  const fName = ar ? fan.labelAr : fan.labelEn;
+
+  useEffect(() => {
+    if (!open) return;
+    const btn = opener.current;
+    closer.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      // Back to the link that opened it (Safari doesn't focus buttons on click, so not activeElement).
+      btn?.focus();
+    };
+  }, [open]);
+
+  return (
+    <>
+      <button ref={opener} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-fg underline decoration-fg/30 decoration-2 underline-offset-4 hover:decoration-fg">
+        <svg viewBox="0 0 24 24" className="size-4 text-muted" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.3M12 17h.01" />
+        </svg>
+        {L(COMPARE.link)}
+      </button>
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-labelledby="ofs-diff">
+          <div className="ofs-sheet absolute inset-0 bg-[var(--ofs-overlay)]" onClick={() => setOpen(false)} />
+          <div className="ofs-rise relative max-h-[85svh] w-full max-w-md overflow-y-auto rounded-t-2xl border-t border-line bg-surface p-5 pb-8 text-fg sm:rounded-2xl sm:border">
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <h2 id="ofs-diff" className="font-head text-xl">
+                {L(COMPARE.title)}
+              </h2>
+              <button ref={closer} type="button" onClick={() => setOpen(false)} aria-label={t("إغلاق", "Close")} className="inline-flex size-11 items-center justify-center rounded-full hover:bg-fg/5">
+                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              </button>
+            </div>
+            <p className="text-sm text-muted">{L(COMPARE.intro)}</p>
+            <table className="mt-4 w-full table-fixed text-start text-sm">
+              <thead>
+                <tr className="border-b border-line">
+                  <td className="w-[4.5rem] py-2" />
+                  {[player, fan].map((v) => (
+                    <th key={v.slug} scope="col" className="py-2 pe-2 text-start">
+                      <span className="font-head rounded px-1.5 py-0.5 text-[10px] tracking-wider" style={{ background: v.color, color: v.ink }}>
+                        {v.badge}
+                      </span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {COMPARE.points.map((p) => (
+                  <tr key={p.label.en}>
+                    <th scope="row" className="py-2.5 pe-2 text-start font-normal text-muted">
+                      {L(p.label)}
+                    </th>
+                    <td className="py-2.5 pe-2">{L(p.player)}</td>
+                    <td className="py-2.5">{L(p.fan)}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <th scope="row" className="py-2.5 pe-2 text-start font-normal text-muted">
+                    {t("السعر", "Price")}
+                  </th>
+                  <td className="py-2.5 pe-2 font-bold">{player.price != null ? `${player.price}₪` : "—"}</td>
+                  <td className="py-2.5 font-bold">{fan.price != null ? `${fan.price}₪` : "—"}</td>
+                </tr>
+              </tbody>
+            </table>
+            <p className="mt-4 rounded-lg bg-page px-3 py-2.5 text-sm">{L(COMPARE.tip)}</p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+              <Link href={`/c/${player.slug}`} className="underline underline-offset-4">
+                {pName}
+              </Link>
+              <Link href={`/c/${fan.slug}`} className="underline underline-offset-4">
+                {fName}
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+/* ───────────── Back print preview ───────────── */
+
+function BackPrint({ locale, product, selected }: Pick<ProductHeroExtrasProps, "locale" | "product" | "selected">) {
+  const t = tr(locale);
+  const details = useRef<HTMLDetailsElement>(null);
+  // Closed on phones (keeps the buy button close); open from 1024 px.
+  useEffect(() => {
+    if (details.current && window.matchMedia("(min-width: 1024px)").matches) details.current.open = true;
+  }, []);
+
+  const attr = product.attributes.find((a) => a.code === PLAYER_ATTR)!;
   const chosen = selected[PLAYER_ATTR];
   const value = chosen ? attr.values.find((v) => v.id === chosen.id) : undefined;
   const print = value ? parsePlayer(value.valueEn) : null;
@@ -47,17 +170,15 @@ export function ProductHeroExtras({ locale, product, selected }: ProductHeroExtr
       : t(`على الظهر: ${print?.name} ${print?.number}`, `On the back: ${print?.name} ${print?.number}`);
 
   return (
-    <section aria-labelledby="ofs-backprint" className="overflow-hidden rounded-2xl border border-chalk/10 bg-surface">
-      <div className="flex items-center justify-between gap-3 border-b border-chalk/10 px-4 py-2.5">
-        <h2 id="ofs-backprint" className="font-head text-base text-chalk">
-          {t("اطبع ظهرك", "Back print")}
-        </h2>
-        <span className="font-num text-[11px] tracking-[0.25em] text-signal" dir="ltr">
-          PREVIEW
-        </span>
-      </div>
-      <figure className="flex items-center gap-4 p-4">
-        <div className="relative aspect-[10/11] w-36 shrink-0 sm:w-44">
+    <details ref={details} className="group rounded-xl border border-line bg-surface">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-medium [&::-webkit-details-marker]:hidden">
+        {t("شوف طباعة ظهرك", "Preview your print")}
+        <svg viewBox="0 0 24 24" className="size-4 text-muted transition-transform duration-150 group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+      <figure className="flex items-center gap-4 border-t border-line p-4">
+        <div className="relative aspect-[10/11] w-24 shrink-0 sm:w-28">
           <svg viewBox="0 0 200 220" className="h-full w-full" role="img" aria-label={caption}>
             <defs>
               <clipPath id="ofs-shirt">
@@ -72,7 +193,7 @@ export function ProductHeroExtras({ locale, product, selected }: ProductHeroExtr
             </defs>
             {back ? (
               <g clipPath="url(#ofs-shirt)">
-                <image href={img(back.url, 480)} x="0" y="0" width="200" height="220" preserveAspectRatio="xMidYMid slice" />
+                <image href={img(back.url, 320)} x="0" y="0" width="200" height="220" preserveAspectRatio="xMidYMid slice" />
               </g>
             ) : (
               <>
@@ -81,17 +202,17 @@ export function ProductHeroExtras({ locale, product, selected }: ProductHeroExtr
                 <path d="M78 20 Q100 34 122 20" fill="none" stroke={ink} strokeOpacity=".35" strokeWidth="3" />
               </>
             )}
-            <path d={SHIRT} fill="none" stroke="#F4F1EA" strokeOpacity=".25" strokeWidth="1.5" />
+            <path d={SHIRT} fill="none" stroke="currentColor" strokeOpacity=".2" strokeWidth="1.5" />
 
             {print && (
-              <g key={`${print.name}-${print.number}`} className="ofs-print" fill={back ? "#F4F1EA" : ink} style={{ fontFamily: "var(--ofs-num)" }}>
-                <text fontSize={Math.max(10, Math.min(19, 190 / Math.max(print.name.length, 1)))} letterSpacing="1.2" textAnchor="middle">
+              <g key={`${print.name}-${print.number}`} className="ofs-print" fill={back ? BRAND.chalk : ink} style={{ fontFamily: "var(--ofs-head)", fontWeight: 700 }}>
+                <text fontSize={Math.max(10, Math.min(18, 180 / Math.max(print.name.length, 1)))} letterSpacing="1" textAnchor="middle">
                   <textPath href="#ofs-arc" startOffset="50%">
                     {print.name}
                   </textPath>
                 </text>
                 {print.number && (
-                  <text x="100" y="172" fontSize="86" textAnchor="middle" letterSpacing="2">
+                  <text x="100" y="170" fontSize="78" textAnchor="middle">
                     {print.number}
                   </text>
                 )}
@@ -99,16 +220,12 @@ export function ProductHeroExtras({ locale, product, selected }: ProductHeroExtr
             )}
           </svg>
         </div>
-        <figcaption aria-live="polite" className="text-sm text-grey1">
-          <span className="block text-chalk">{caption}</span>
-          {print && (
-            <span className="mt-2 block text-xs text-grey2">
-              {t("الاسم بالإنجليزي زي القميص الأصلي.", "Names are printed in Latin letters, like the real kit.")}
-            </span>
-          )}
+        <figcaption aria-live="polite" className="text-sm">
+          <span className="block text-fg">{caption}</span>
+          {print && <span className="mt-1.5 block text-xs text-muted">{t("الاسم بالإنجليزي زي القميص الأصلي.", "Names are printed in Latin letters, like the real kit.")}</span>}
         </figcaption>
       </figure>
-    </section>
+    </details>
   );
 }
 

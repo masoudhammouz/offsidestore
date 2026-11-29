@@ -1,17 +1,13 @@
 /**
- * «نسخة لاعب ولا جمهور؟» — text and images for the home comparison.
- * Edit freely. Images: public/custom/compare/ (placeholders until real fabric
- * close-ups are added — then change the paths here, e.g. "/custom/compare/player.jpg").
+ * «نسخة لاعب ولا جمهور؟» — text for the "What's the difference?" sheet on
+ * player / fan product pages (ProductHeroExtras). Edit freely.
  */
 export const COMPARE = {
-  images: {
-    player: "/custom/compare/player.svg",
-    fan: "/custom/compare/fan.svg",
-  },
+  link: { ar: "شو الفرق بين لاعب وجمهور؟", en: "What's the difference?" },
   title: { ar: "نسخة لاعب ولا جمهور؟", en: "Player or fan version?" },
   intro: {
-    ar: "اسحب الخط وشوف الفرق بالقماش. اختار صح من أول مرة وريّح حالك من التبديل.",
-    en: "Drag the line to see the fabric up close. Pick right the first time and skip the exchange.",
+    ar: "اختار صح من أول مرة وريّح حالك من التبديل.",
+    en: "Pick right the first time and skip the exchange.",
   },
   points: [
     {

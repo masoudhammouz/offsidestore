@@ -96,21 +96,20 @@ export function AddToCartFeedback({ locale, sourceRect, cartIcon, onDone }: AddT
         onMouseLeave={resume}
         onFocus={hold}
         onBlur={resume}
-        className="ofs-toast fixed inset-x-3 bottom-20 z-[65] mx-auto max-w-md overflow-hidden rounded-2xl bg-signal text-pitch shadow-[0_16px_40px_-12px_rgb(0_0_0/0.8)] sm:bottom-6"
+        className="ofs-toast fixed inset-x-3 bottom-20 z-[65] mx-auto max-w-md overflow-hidden rounded-2xl bg-signal text-navy shadow-[0_16px_40px_-16px_rgb(0_0_0/0.55)] sm:bottom-6"
       >
-        <div aria-hidden className="ofs-stripes absolute inset-0 opacity-60" />
-        <div className="relative flex flex-col gap-3 p-4">
+        <div className="flex flex-col gap-3 p-4">
           <p className="font-head text-lg leading-tight">
-            <span className="font-num me-2 tracking-wide" dir="ltr">
+            <span className="me-2" dir="ltr">
               {t("GOOOL!", "GOAL!")}
             </span>
             {t("انضاف للسلة ⚽", "Added to cart ⚽")}
           </p>
           <div className="flex gap-2">
-            <button type="button" onClick={onDone} className="font-head min-h-11 flex-1 rounded-full border-2 border-pitch/80 px-4 text-sm">
+            <button type="button" onClick={onDone} className="font-head min-h-11 flex-1 rounded-full border-2 border-navy px-4 text-sm">
               {t("كمّل تسوّق", "Keep shopping")}
             </button>
-            <Link href="/cart" onClick={onDone} className="font-head inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-pitch px-4 text-sm text-signal">
+            <Link href="/cart" onClick={onDone} className="font-head inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-navy px-4 text-sm text-signal">
               {t("روح للسلة", "Go to cart")}
             </Link>
           </div>

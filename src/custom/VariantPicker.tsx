@@ -43,10 +43,10 @@ export function VariantPicker({ locale, attributes, onSelect }: VariantPickerPro
                 title={v.colorHex ? v.label : undefined}
                 onClick={() => onSelect(a.id, v.id)}
                 className={`flex min-h-11 items-center gap-2 rounded-lg border px-3 text-sm transition ${
-                  v.selected ? "border-transparent bg-signal text-pitch" : "border-chalk/20 bg-surface hover:border-signal"
+                  v.selected ? "border-fg bg-fg text-page" : "border-line bg-surface hover:border-fg"
                 } ${v.available ? "" : "opacity-50 line-through"}`}
               >
-                {v.colorHex && <span aria-hidden className="size-5 rounded-full border border-chalk/30" style={{ background: v.colorHex }} />}
+                {v.colorHex && <span aria-hidden className="size-5 rounded-full border border-line" style={{ background: v.colorHex }} />}
                 {!v.colorHex && v.label}
               </button>
             ))}
@@ -65,9 +65,9 @@ function Group({ a, t, children, aside }: { a: PickerAttribute; t: T; children: 
     <div role="group" aria-labelledby={id}>
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <p id={id} className="text-sm">
-          <span className="font-head text-base text-chalk">{a.name}</span>
-          {a.selectedLabel && <span className="ms-2 text-grey1">{a.selectedLabel}</span>}
-          {!a.selectedLabel && <span className="ms-2 text-kick">{t("اختار", "Choose")}</span>}
+          <span className="font-head text-base text-fg">{a.name}</span>
+          {a.selectedLabel && <span className="ms-2 text-muted">{a.selectedLabel}</span>}
+          {!a.selectedLabel && <span className="ms-2 text-kick-ink">{t("اختار", "Choose")}</span>}
         </p>
         {aside}
       </div>
@@ -89,13 +89,13 @@ function TeamSheet({ a, onSelect, t }: { a: PickerAttribute; onSelect: VariantPi
                 type="button"
                 aria-pressed={v.selected}
                 onClick={() => onSelect(a.id, v.id)}
-                className={`flex w-full items-center gap-2.5 rounded-xl border p-1.5 pe-3 text-start transition ${
-                  v.selected ? "border-transparent bg-gradient-to-r from-signal to-kick text-pitch" : "border-chalk/15 bg-surface hover:border-signal"
+                className={`flex min-h-12 w-full items-center gap-2.5 rounded-xl border p-1.5 pe-3 text-start transition-colors duration-150 ${
+                  v.selected ? "border-fg bg-fg text-page" : "border-line bg-surface hover:border-fg"
                 } ${v.available ? "" : "opacity-45"}`}
               >
                 <span
                   aria-hidden
-                  className={`font-num flex size-10 shrink-0 items-center justify-center rounded-full text-lg leading-none ${v.selected ? "bg-pitch text-signal" : "bg-navy text-chalk"}`}
+                  className={`font-head flex size-9 shrink-0 items-center justify-center rounded-full text-sm leading-none tabular-nums ${v.selected ? "bg-signal text-navy" : "bg-plate text-fg"}`}
                 >
                   {plain ? "—" : number || "•"}
                 </span>
@@ -119,11 +119,11 @@ function Sizes({ a, onSelect, t }: { a: PickerAttribute; onSelect: VariantPicker
         help ? (
           <span className="flex gap-3 text-sm">
             {help.assistant && (
-              <button type="button" onClick={help.assistant} className="font-medium text-signal underline underline-offset-2">
+              <button type="button" onClick={help.assistant} className="font-medium text-link underline underline-offset-2">
                 {t("ساعدني أختار المقاس", "Find my size")}
               </button>
             )}
-            <button type="button" onClick={help.guide} className="text-grey1 underline underline-offset-2">
+            <button type="button" onClick={help.guide} className="text-muted underline underline-offset-2">
               {t("دليل المقاسات", "Size guide")}
             </button>
           </span>
@@ -139,9 +139,9 @@ function Sizes({ a, onSelect, t }: { a: PickerAttribute; onSelect: VariantPicker
             disabled={!v.available}
             aria-label={v.available ? v.label : t(`${v.label} — خالص`, `${v.label} — sold out`)}
             onClick={() => onSelect(a.id, v.id)}
-            className={`font-num min-h-12 min-w-14 rounded-lg border px-3 text-lg tracking-wide transition ${
-              v.selected ? "border-transparent bg-signal text-pitch" : "border-chalk/20 bg-surface text-chalk hover:border-signal"
-            } disabled:cursor-not-allowed disabled:border-chalk/10 disabled:bg-transparent disabled:text-grey3 disabled:line-through`}
+            className={`font-head min-h-12 min-w-14 rounded-lg border px-3 text-base transition-colors duration-150 ${
+              v.selected ? "border-fg bg-fg text-page" : "border-line bg-surface text-fg hover:border-fg"
+            } disabled:cursor-not-allowed disabled:border-line disabled:bg-transparent disabled:text-muted disabled:line-through`}
           >
             {v.label}
           </button>

@@ -74,21 +74,16 @@ export function TeamStrip({ teams }: { teams: StripTeam[] }) {
 
   const item = (team: StripTeam) => (
     <>
-      <span className="rounded-full p-[3px] ring-2 ring-chalk/10 transition group-hover:ring-signal group-focus-visible:ring-signal">
-        <TeamDot name={team.name} color={team.color} image={team.imageUrl} size="size-[68px] text-base" px={68} />
+      <span className="rounded-full p-0.5 ring-1 ring-line transition-shadow duration-150 group-hover:ring-2 group-hover:ring-fg group-focus-visible:ring-2 group-focus-visible:ring-fg">
+        <TeamDot name={team.name} color={team.color} image={team.imageUrl} size="size-14 text-sm" px={56} />
       </span>
-      <span className="mt-2 line-clamp-2 w-20 text-center text-xs font-medium leading-tight text-chalk">{team.name}</span>
-      <span aria-hidden className="mt-1 flex gap-1">
-        {team.versions.map((v) => (
-          <span key={v.slug} className="size-1.5 rounded-full" style={{ background: v.color }} />
-        ))}
-      </span>
+      <span className="mt-1.5 line-clamp-2 w-[4.5rem] text-center text-xs leading-tight text-fg">{team.name}</span>
     </>
   );
 
   return (
     <>
-      <ul ref={list} className="ofs-noscroll flex cursor-grab snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 select-none active:cursor-grabbing sm:px-6">
+      <ul ref={list} className="ofs-noscroll flex cursor-grab snap-x snap-mandatory gap-2 overflow-x-auto scroll-px-4 px-4 pb-2 select-none active:cursor-grabbing sm:px-6">
         {teams.map((team) => (
           <li key={team.key} className="shrink-0 snap-start">
             {team.versions.length === 1 ? (
@@ -123,14 +118,14 @@ function VersionSheet({ team, onClose, closeLabel, countLabel }: { team: StripTe
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-labelledby="ofs-team-sheet">
-      <div className="absolute inset-0 bg-black/70" onClick={onClose} />
-      <div className="ofs-motion-fade relative w-full max-w-md animate-[ofs-fade-up_.25s_ease-out] rounded-t-3xl border-t border-chalk/10 bg-surface p-5 pb-8 text-chalk sm:rounded-3xl sm:border">
+      <div className="ofs-sheet absolute inset-0 bg-[var(--ofs-overlay)]" onClick={onClose} />
+      <div className="ofs-rise relative w-full max-w-md rounded-t-2xl border-t border-line bg-surface p-5 pb-8 text-fg sm:rounded-2xl sm:border">
         <div className="mb-4 flex items-center gap-3">
           <TeamDot name={team.name} color={team.color} image={team.imageUrl} size="size-12 text-sm" px={48} />
-          <h3 id="ofs-team-sheet" className="font-head flex-1 text-2xl">
+          <h3 id="ofs-team-sheet" className="font-head flex-1 text-xl">
             {team.name}
           </h3>
-          <button type="button" onClick={onClose} aria-label={closeLabel} className="rounded-full p-2 hover:bg-chalk/10">
+          <button type="button" onClick={onClose} aria-label={closeLabel} className="inline-flex size-11 items-center justify-center rounded-full hover:bg-fg/5">
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <path d="M6 6l12 12M18 6 6 18" />
             </svg>
@@ -142,15 +137,14 @@ function VersionSheet({ team, onClose, closeLabel, countLabel }: { team: StripTe
               <Link
                 ref={i === 0 ? first : undefined}
                 href={`/c/${v.slug}`}
-                className="flex items-center gap-3 rounded-xl border border-chalk/10 bg-pitch/60 p-3 transition hover:border-[var(--v)]"
-                style={{ ["--v" as string]: v.color }}
+                className="flex min-h-12 items-center gap-3 rounded-xl border border-line bg-page p-3 transition-colors duration-150 hover:border-fg"
               >
-                <span className="font-num rounded px-2 py-0.5 text-xs tracking-wider" style={{ background: v.color, color: v.ink }}>
+                <span className="font-head rounded px-1.5 py-0.5 text-[10px] tracking-wider" style={{ background: v.color, color: v.ink }}>
                   {v.badge}
                 </span>
-                <span className="font-head flex-1">{v.label}</span>
-                <span className="text-xs text-grey2">{countLabel(v.productCount)}</span>
-                {v.price != null && <span className="font-num text-lg text-signal">{v.price}₪</span>}
+                <span className="flex-1 font-medium">{v.label}</span>
+                <span className="text-xs text-muted">{countLabel(v.productCount)}</span>
+                {v.price != null && <span className="font-bold">{v.price}₪</span>}
               </Link>
             </li>
           ))}

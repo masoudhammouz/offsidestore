@@ -1,10 +1,9 @@
 /**
- * STORE SLOT — OFFSIDE header: logo, version nav (teams in a dropdown), match
- * clock (home only), search, account, cart (data-cart-icon from core
- * HeaderActions) and language switch. Transparent over the home hero, solid +
- * blur once you scroll (HeaderShell).
+ * STORE SLOT — OFFSIDE header, calm: solid background, menu, logo, (desktop:
+ * version links with teams on hover), then theme toggle, search, account (sm+)
+ * and cart (data-cart-icon from core HeaderActions). The language switch lives
+ * in the menu.
  */
-import { Suspense } from "react";
 import { preconnect } from "react-dom";
 import { Link } from "@/i18n/navigation";
 import type { HeaderProps } from "@/core/custom-types";
@@ -13,34 +12,33 @@ import { tr } from "@/lib/t";
 import { HeaderActions } from "@/components/store/header-client";
 import { Logo } from "./brand";
 import { teamKey, versionNodes } from "./config";
-import { BenchMenu, HeaderShell, LangSwitch, MatchClock } from "./header-client";
+import { Menu } from "./header-client";
 
-export function Header({ locale, storeName: name, logoUrl, categories: tree, showSale }: HeaderProps) {
+export function Header({ locale, storeName: name, logoUrl, categories: tree, showSale, themeToggle }: HeaderProps) {
   const t = tr(locale);
   const versions = versionNodes(tree);
   // Product/hero images come from Cloudinary: open that connection while the HTML streams.
   preconnect("https://res.cloudinary.com");
   return (
-    <HeaderShell>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-2 sm:gap-4 sm:px-6">
-        <div className="flex items-center gap-1">
-          <BenchMenu tree={tree} storeName={name} showSale={showSale} />
+    <header className="sticky top-0 z-40 border-b border-line bg-page text-fg">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-2 sm:px-6">
+        <div className="flex min-w-0 items-center gap-1">
+          <Menu tree={tree} storeName={name} showSale={showSale} />
           <Link href="/" className="flex items-center" aria-label={name}>
-            <Logo logoUrl={logoUrl} name={name} className="h-9 w-auto sm:h-10" wordmark="hidden text-lg min-[400px]:inline sm:text-xl" priority />
+            <Logo logoUrl={logoUrl} name={name} className="h-8 w-auto" wordmark="hidden text-base min-[400px]:inline sm:text-lg" priority />
           </Link>
         </div>
 
         <nav aria-label={t("النسخ", "Versions")} className="hidden flex-1 items-center justify-center gap-1 lg:flex">
-          {versions.map(({ node, version: v }) => (
+          {versions.map(({ node }) => (
             <div key={node.id} className="group relative">
-              <Link href={`/c/${node.slug}`} className="font-head flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-chalk/10">
-                <span aria-hidden className="size-2 rounded-full" style={{ background: v.color }} />
+              <Link href={`/c/${node.slug}`} className="block rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-fg/5">
                 {pick(node, "name", locale)}
               </Link>
               {node.children.length > 0 && (
-                <div className="invisible absolute start-0 top-full z-10 grid min-w-56 grid-cols-1 rounded-xl border border-chalk/10 bg-surface p-2 opacity-0 shadow-2xl transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <div className="invisible absolute start-0 top-full z-10 min-w-56 rounded-xl border border-line bg-surface p-2 opacity-0 shadow-lg transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                   {node.children.map((ch) => (
-                    <Link key={ch.id} href={`/c/${ch.slug}`} data-team={teamKey(ch.slug, node.slug)} className="block rounded-lg px-3 py-2 text-sm hover:bg-chalk/10">
+                    <Link key={ch.id} href={`/c/${ch.slug}`} data-team={teamKey(ch.slug, node.slug)} className="block rounded-lg px-3 py-2 text-sm hover:bg-fg/5">
                       {pick(ch, "name", locale)}
                     </Link>
                   ))}
@@ -49,20 +47,17 @@ export function Header({ locale, storeName: name, logoUrl, categories: tree, sho
             </div>
           ))}
           {showSale && (
-            <Link href="/sale" className="font-head rounded-lg px-3 py-2 text-sm text-kick hover:bg-chalk/10">
+            <Link href="/sale" className="rounded-lg px-3 py-2 text-sm font-medium text-kick-ink hover:bg-fg/5">
               {t("العروض", "Sale")}
             </Link>
           )}
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <MatchClock />
+        <div className="flex items-center">
+          {themeToggle}
           <HeaderActions />
-          <Suspense>
-            <LangSwitch className="hidden sm:inline-flex" />
-          </Suspense>
         </div>
       </div>
-    </HeaderShell>
+    </header>
   );
 }

@@ -7,24 +7,19 @@ import type { CategoryNode } from "@/lib/catalog";
 
 /* ───────────── Brand ───────────── */
 
+/** Fixed brand colors (the same in both themes). Theme colors live in theme.css. */
 export const BRAND = {
-  pitchBlack: "#07080B",
   navy: "#0E2346",
   yellow: "#FFE300",
   orange: "#F16A21",
   chalk: "#F4F1EA",
-  /** Warm greys for secondary text (AA ≥ 4.5 on pitch-black and the dark surfaces). */
-  grey1: "#C9C3B8",
-  grey2: "#A39D92",
-  /** Lowest grey — ≥ 4.5 on black/surfaces, NOT on navy (4.3). */
-  grey3: "#8C867C",
 } as const;
 
 /**
  * The owner's logo (transparent PNG, 1081×1080): ring + ball + "OFFSIDE JERSEYS"
- * in navy. Navy is unreadable on the dark site, so the full lockup is only used
- * on light surfaces (og.png card). On dark the site shows LOGO_MARK (the ring +
- * ball emblem, cropped by scripts/custom/brand-assets.mjs) + an HTML wordmark.
+ * in navy. The site shows LOGO_MARK (the ring + ball emblem, cropped by
+ * scripts/custom/brand-assets.mjs) + an HTML wordmark in the theme's text color,
+ * so it reads in light and dark. The full lockup is used in og.png.
  * The admin logo (Settings → logo URL) wins over both when set.
  */
 export const LOGO_FILE: string | null = "/custom/logo.png";
@@ -43,22 +38,21 @@ export type Version = {
   badge: string;
   labelAr: string;
   labelEn: string;
-  /** Badge / accent color. */
+  /** Badge fill (a hex, or a theme variable for ECONOMY). */
   color: string;
-  /** Text color that reads on `color`. */
+  /** Text color on `color` (navy on yellow/orange, always ≥ 4.5:1). */
   ink: string;
-  /** Huge faint "shirt number" behind the version card. */
-  number: string;
   /** Price label shown on the version card (null = don't show a price). */
   price: number | null;
 };
 
 export const VERSIONS: Version[] = [
-  { slug: "player-version", badge: "PLAYER", labelAr: "نسخة لاعب", labelEn: "Player version", color: BRAND.yellow, ink: BRAND.pitchBlack, number: "10", price: 120 },
-  { slug: "fan-version", badge: "FAN", labelAr: "نسخة جمهور", labelEn: "Fan version", color: BRAND.orange, ink: BRAND.pitchBlack, number: "12", price: 100 },
-  { slug: "economy", badge: "ECONOMY", labelAr: "نسخة اقتصادية", labelEn: "Economy version", color: BRAND.chalk, ink: BRAND.pitchBlack, number: "08", price: 80 },
-  { slug: "kids", badge: "KIDS", labelAr: "أطفال", labelEn: "Kids", color: "#7F9CD6", ink: BRAND.pitchBlack, number: "06", price: null },
-  { slug: "tracks", badge: "TRACK", labelAr: "تراكات", labelEn: "Tracksuits", color: "#A8A39A", ink: BRAND.pitchBlack, number: "90", price: null },
+  { slug: "player-version", badge: "PLAYER", labelAr: "نسخة لاعب", labelEn: "Player version", color: BRAND.yellow, ink: BRAND.navy, price: 120 },
+  { slug: "fan-version", badge: "FAN", labelAr: "نسخة جمهور", labelEn: "Fan version", color: BRAND.orange, ink: BRAND.navy, price: 100 },
+  // Chalk on light pages would vanish: navy badge in light mode, chalk in dark (theme.css).
+  { slug: "economy", badge: "ECONOMY", labelAr: "نسخة اقتصادية", labelEn: "Economy version", color: "var(--ofs-economy)", ink: "var(--ofs-economy-ink)", price: 80 },
+  { slug: "kids", badge: "KIDS", labelAr: "أطفال", labelEn: "Kids", color: "#7F9CD6", ink: BRAND.navy, price: null },
+  { slug: "tracks", badge: "TRACK", labelAr: "تراكات", labelEn: "Tracksuits", color: "#A8A39A", ink: BRAND.navy, price: null },
 ];
 
 const BY_SLUG = new Map(VERSIONS.map((v) => [v.slug as string, v]));
@@ -66,6 +60,12 @@ const BY_SLUG = new Map(VERSIONS.map((v) => [v.slug as string, v]));
 /** Version of a top-level category slug (null for anything else). */
 export function versionOf(slug: string | null | undefined): Version | null {
   return slug ? (BY_SLUG.get(slug) ?? null) : null;
+}
+
+/** Version of a category slug, top level or team ("player-version-barcelona" → PLAYER). */
+export function versionOfSlug(slug: string | null | undefined): Version | null {
+  if (!slug) return null;
+  return versionOf(slug) ?? VERSIONS.find((v) => slug.startsWith(`${v.slug}-`)) ?? null;
 }
 
 /** Version of a product: its category's parent, or the category itself when top level (kids, tracks). */
@@ -128,9 +128,11 @@ const contrast = (a: string, b: string) => {
   return (x + 0.05) / (y + 0.05);
 };
 
-/** Readable ink (black or chalk) on a hex background: whichever contrasts more. */
+const INK_DARK = "#07080B";
+
+/** Readable ink (near-black or chalk) on a hex background: whichever contrasts more. */
 export function inkOn(hex: string): string {
-  return contrast(hex, BRAND.pitchBlack) >= contrast(hex, BRAND.chalk) ? BRAND.pitchBlack : BRAND.chalk;
+  return contrast(hex, INK_DARK) >= contrast(hex, BRAND.chalk) ? INK_DARK : BRAND.chalk;
 }
 
 /**

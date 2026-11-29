@@ -2,13 +2,25 @@
 
 import { useEffect, useState } from "react";
 
-/** Reduced-motion fallback of the LED board: one message at a time, swapped (no movement). */
-export function LedRotator({ items, intervalMs = 5000 }: { items: string[]; intervalMs?: number }) {
+/** One message at a time, fading in every `intervalMs`. Pauses while hovered or focused. */
+export function Rotator({ items, intervalMs = 4000 }: { items: string[]; intervalMs?: number }) {
   const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
-    if (items.length < 2 || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (items.length < 2 || paused) return;
     const id = setInterval(() => setI((n) => (n + 1) % items.length), intervalMs);
     return () => clearInterval(id);
-  }, [items.length, intervalMs]);
-  return <span>{items[i % items.length]}</span>;
+  }, [items.length, intervalMs, paused]);
+  return (
+    <p
+      aria-hidden
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="mx-auto flex h-8 max-w-7xl items-center justify-center overflow-hidden px-4 text-center text-xs"
+    >
+      <span key={i} className="ofs-ann truncate">
+        {items[i % items.length]}
+      </span>
+    </p>
+  );
 }
