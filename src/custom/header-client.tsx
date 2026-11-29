@@ -14,7 +14,7 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import type { CategoryNode } from "@/lib/catalog";
 import { img } from "@/lib/images";
 import { useT } from "@/lib/use-t";
-import { groupTeams, initials, inkOn, versionNodes } from "./config";
+import { groupTeams, initials, readableOn, versionNodes } from "./config";
 import { Ring } from "./brand";
 
 /** Calls fn(progress 0…1, scrollY) on scroll, at most once per frame. */
@@ -246,7 +246,7 @@ export function TeamDot({ name, color, image, size = "size-9 text-[11px]", px = 
     return <img src={img(image, px * 2)} alt="" width={px} height={px} loading="lazy" className={`${size} shrink-0 rounded-full object-cover`} />;
   }
   return (
-    <span aria-hidden className={`${size} font-head flex shrink-0 items-center justify-center rounded-full`} style={{ background: color, color: inkOn(color) }}>
+    <span aria-hidden className={`${size} font-head flex shrink-0 items-center justify-center rounded-full`} style={{ background: readableOn(color).bg, color: readableOn(color).ink }}>
       {initials(name)}
     </span>
   );

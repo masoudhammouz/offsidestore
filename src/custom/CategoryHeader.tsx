@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import type { CategoryHeaderProps } from "@/core/custom-types";
 import { img } from "@/lib/images";
 import { tr } from "@/lib/t";
-import { groupTeams, initials, inkOn, teamColor, teamKey, versionOf } from "./config";
+import { groupTeams, initials, readableOn, teamColor, teamKey, versionOf } from "./config";
 
 export function CategoryHeader({ locale, category: c, categoryTree }: CategoryHeaderProps) {
   const t = tr(locale);
@@ -38,7 +38,7 @@ export function CategoryHeader({ locale, category: c, categoryTree }: CategoryHe
             // eslint-disable-next-line @next/next/no-img-element
             <img src={img(c.imageUrl, 192)} alt="" width={96} height={96} className="size-16 shrink-0 rounded-full border-2 border-chalk/20 object-cover sm:size-24" />
           ) : (
-            <span aria-hidden className="font-head flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-chalk/20 text-xl sm:size-24 sm:text-3xl" style={{ background: accent, color: inkOn(accent) }}>
+            <span aria-hidden className="font-head flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-chalk/20 text-xl sm:size-24 sm:text-3xl" style={{ background: readableOn(accent).bg, color: readableOn(accent).ink }}>
               {initials(c.name)}
             </span>
           ))}

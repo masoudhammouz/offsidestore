@@ -10,7 +10,7 @@ import type { ResolvedHero } from "@/lib/home-content";
 import { img, srcSet } from "@/lib/images";
 import { tr } from "@/lib/t";
 import { PitchLines, Ring } from "../brand";
-import { LOGO_MARK } from "../config";
+import { LOGO_MARK_LARGE } from "../config";
 import { HeroParallax } from "./hero-client";
 
 // The image is 78% of the stage (stage: min(74vw, 42svh, 340px); 460px on lg).
@@ -60,7 +60,7 @@ export function Hero({ locale, hero, tagline }: { locale: string; hero: Resolved
             ) : (
               // No hero image yet: the logo emblem (it has its own ring) floats instead.
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={LOGO_MARK} alt="" width={192} height={192} fetchPriority="high" className="ofs-float relative h-full w-full" />
+              <img src={LOGO_MARK_LARGE} alt="" width={640} height={640} fetchPriority="high" className="ofs-float relative h-full w-full" />
             )}
           </div>
         </HeroParallax>

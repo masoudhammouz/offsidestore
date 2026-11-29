@@ -110,7 +110,8 @@ export function ProductCard({ product: p, locale, priority = false }: ProductCar
 
         {/* Name + player chips */}
         <div className="flex flex-1 flex-col gap-2 p-3">
-          <h3 className="line-clamp-2 text-sm leading-snug font-medium text-chalk">{p.name}</h3>
+          {/* Not a heading: cards sit under h1 (category) or h2 (home) — a fixed h3 broke heading order. */}
+          <p className="line-clamp-2 text-sm leading-snug font-medium text-chalk">{p.name}</p>
           {chips.length > 0 && !soldOut && (
             <ul className="mt-auto flex flex-wrap gap-1" aria-label={t("اللاعبين المتوفرين", "Players in stock")}>
               {chips.slice(0, 3).map((c, i) => (

@@ -2,7 +2,9 @@
  * OFFSIDE brand assets, generated from public/custom/logo.png (the owner's logo).
  *   node scripts/custom/brand-assets.mjs
  * Writes to public/custom/:
- *   logo-mark.png  192×192  the ring + ball emblem (header/footer, on dark)
+ *   logo-mark.png  192×192  the ring + ball emblem
+ *   logo-mark-96.png  96×96 header/footer emblem (≤ 48 px on screen)
+ *   logo-mark-640.webp      hero fallback emblem
  *   favicon.png     96×96   the emblem, transparent
  *   og.png        1200×630  share image: the full logo on a chalk card over a dark pitch
  *
@@ -27,6 +29,10 @@ async function main() {
   const mark = sharp(src).extract(MARK);
   await mark.clone().resize(192, 192).png({ compressionLevel: 9, palette: true }).toFile(path.join(dir, "logo-mark.png"));
   await mark.clone().resize(96, 96).png({ compressionLevel: 9, palette: true }).toFile(path.join(dir, "favicon.png"));
+  // Header/footer emblem is shown at ≤ 48 px → 96 px is enough for 2× screens.
+  await mark.clone().resize(96, 96).png({ compressionLevel: 9, palette: true }).toFile(path.join(dir, "logo-mark-96.png"));
+  // Hero fallback (≈ 340 px wide on phones, 460 px on desktop) → a 640 px WebP.
+  await mark.clone().resize(640, 640).webp({ quality: 86, alphaQuality: 90 }).toFile(path.join(dir, "logo-mark-640.webp"));
 
   // og.png — centred card (WhatsApp/Instagram crop previews to the centre square).
   const W = 1200, H = 630, CARD = 540;

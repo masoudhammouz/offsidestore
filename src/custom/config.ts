@@ -28,7 +28,9 @@ export const BRAND = {
  * The admin logo (Settings → logo URL) wins over both when set.
  */
 export const LOGO_FILE: string | null = "/custom/logo.png";
-export const LOGO_MARK = "/custom/logo-mark.png";
+export const LOGO_MARK = "/custom/logo-mark-96.png";
+/** Big emblem for the hero fallback (no hero image set). */
+export const LOGO_MARK_LARGE = "/custom/logo-mark-640.webp";
 export const OG_IMAGE = "/custom/og.png";
 export const FAVICON = "/custom/favicon.png";
 
@@ -113,15 +115,39 @@ export function teamColor(key: string, accent?: string | null): string {
   return TEAM_FALLBACK[h % TEAM_FALLBACK.length];
 }
 
-/** Readable ink (black or chalk) on a hex background. */
-export function inkOn(hex: string): string {
+function luminance(hex: string): number {
   const n = parseInt(hex.slice(1), 16);
   const lin = (c: number) => {
     const v = c / 255;
     return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
   };
-  const l = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
-  return l > 0.2 ? BRAND.pitchBlack : BRAND.chalk;
+  return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+}
+const contrast = (a: string, b: string) => {
+  const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+};
+
+/** Readable ink (black or chalk) on a hex background: whichever contrasts more. */
+export function inkOn(hex: string): string {
+  return contrast(hex, BRAND.pitchBlack) >= contrast(hex, BRAND.chalk) ? BRAND.pitchBlack : BRAND.chalk;
+}
+
+/**
+ * Background + ink for text on a team color with WCAG AA (4.5:1) for small text.
+ * Mid-tone colors (many kit reds) reach ~4.3 with either ink; those are
+ * darkened in small steps until chalk passes, so the hue stays recognisable.
+ */
+export function readableOn(hex: string): { bg: string; ink: string } {
+  let bg = hex;
+  for (let i = 0; i < 12; i++) {
+    const ink = inkOn(bg);
+    if (contrast(bg, ink) >= 4.5) return { bg, ink };
+    const n = parseInt(bg.slice(1), 16);
+    const d = (c: number) => Math.round(c * 0.92);
+    bg = `#${[d((n >> 16) & 255), d((n >> 8) & 255), d(n & 255)].map((c) => c.toString(16).padStart(2, "0")).join("")}`;
+  }
+  return { bg, ink: BRAND.chalk };
 }
 
 /** "Real Madrid" → "RM", "Barcelona" → "BAR", "برشلونة" → "بر", "البرتغال" → "بر" (Arabic article «ال» dropped). */

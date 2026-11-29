@@ -68,7 +68,7 @@ export function Wordmark({ className = "" }: { className?: string }) {
   );
 }
 
-/** Emblem + wordmark. The emblem is a 192 px PNG shown at ≤ 48 px (sharp on retina). */
+/** Emblem + wordmark. The emblem is a 96 px PNG shown at ≤ 48 px (sharp on 2× screens). */
 export function Logo({
   logoUrl,
   name,
@@ -92,7 +92,7 @@ export function Logo({
   return (
     <span className="inline-flex items-center gap-2">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={LOGO_MARK} alt={wordmark === null ? name : ""} width={192} height={192} className={`${className} aspect-square`} fetchPriority={priority ? "high" : undefined} decoding="async" />
+      <img src={LOGO_MARK} alt={wordmark === null ? name : ""} width={96} height={96} className={`${className} aspect-square`} fetchPriority={priority ? "high" : undefined} decoding="async" />
       {wordmark !== null && (
         <>
           <Wordmark className={wordmark} />

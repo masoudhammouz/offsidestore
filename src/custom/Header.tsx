@@ -5,6 +5,7 @@
  * blur once you scroll (HeaderShell).
  */
 import { Suspense } from "react";
+import { preconnect } from "react-dom";
 import { Link } from "@/i18n/navigation";
 import type { HeaderProps } from "@/core/custom-types";
 import { pick } from "@/lib/localized";
@@ -17,6 +18,8 @@ import { BenchMenu, HeaderShell, LangSwitch, MatchClock } from "./header-client"
 export function Header({ locale, storeName: name, logoUrl, categories: tree, showSale }: HeaderProps) {
   const t = tr(locale);
   const versions = versionNodes(tree);
+  // Product/hero images come from Cloudinary: open that connection while the HTML streams.
+  preconnect("https://res.cloudinary.com");
   return (
     <HeaderShell>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-2 sm:gap-4 sm:px-6">

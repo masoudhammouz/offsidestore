@@ -28,7 +28,7 @@ Concept **"Matchday"**: the site feels like walking into a stadium on match day.
 - The logo's navy parts read at only about 1.2:1 on the black site. So:
   - On dark, the site shows `logo-mark.png` (ring + ball; the white panels and ring carry it) plus an HTML wordmark in chalk + orange.
   - The full logo appears only on a light card, in `og.png`.
-- `scripts/custom/brand-assets.mjs` regenerates `logo-mark.png` (192 px), `favicon.png` (96 px) and `og.png` (1200×630; the logo on a chalk card, centred so square crops on WhatsApp/Instagram keep it).
+- `scripts/custom/brand-assets.mjs` regenerates `logo-mark.png` (192 px), `logo-mark-96.png` (header/footer), `logo-mark-640.webp` (hero fallback), `favicon.png` (96 px) and `og.png` (1200×630; the logo on a chalk card, centred so square crops on WhatsApp/Instagram keep it).
 
 **Fonts** (`fonts.ts`, next/font):
 - Changa 700/800, arabic + latin → `--ofs-font-head`, class `.font-head`.
@@ -232,10 +232,72 @@ Banners (after the hero) and "Most wanted" (best sellers, after latest drops) sh
 - **Timings:** UI transitions 0.15–0.35 s on `cubic-bezier(.2,.8,.2,1)`, entrances 0.25–0.35 s, the hero draw ≤ 1.15 s, and the ball 0.72 s.
 - **Scroll:** passive listeners + rAF, writing to the DOM directly. Entrances use scroll-driven CSS.
 - **Grain:** it no longer uses `mix-blend-mode`. Blending a fixed full-screen layer re-composited the page on every scroll frame.
-- **Taps:** every decorative layer (`.ofs-stripes`, `.ofs-divider`, `.ofs-hero-glow`, `.ofs-card-shine`, pitch-line SVGs, the ball, the grain) has `pointer-events: none`.
+- **Taps:** every decorative layer (`.ofs-stripes`, `.ofs-divider`, `.ofs-hero-glow`, `.ofs-card-s## Audit (phase 6, 2026-11-29)
+Production build (`next start`), real store data, read-only except for one test order.
+
+**Static checks:** `typecheck`, `lint` and `build` are clean (0 errors, 0 warnings).
+
+**Sweep: 9 pages × 360 / 768 / 1440 px × ar / en = 54 loads.**
+- Pages: home, version, team, product, cart, checkout, exchange page, track, unknown URL.
+- Each page is scrolled through (lazy images and reveals load) and checked for:
+  - horizontal overflow: none;
+  - CLS: max 0.004;
+  - `<img>` without dimensions or alt: none;
+  - heading count: exactly one `h1` per page;
+  - console errors or HTTP ≥ 400: none;
+  - the first 8 Tab stops all show a visible focus ring.
+
+**Admin on a phone (390 px):** dashboard, orders, products, settings and an order page.
+- No overflow, and the storefront theme never applies (white body, no `[data-offside]`).
+- Product images: every button is ≥ 44 px, pending → ✓ feedback, and the order survives a reload (tested on Base data).
+
+**Test order (real flow, 390 px):**
+- Barcelona Home 25/26 · Pedri 8 / S → cart → checkout → order **#100001** (₪50 + ₪20 delivery = ₪70 cash on delivery).
+- Stock went 5 → 4. The order was cancelled through admin → Change status, and stock went back 4 → 5.
+- What stays in the DB: the cancelled order, its history and stock movements, the guest customer «OFFSIDE TEST ORDER (cancel)» / 0599000000, and 2 notifications. No emails were sent (`RESEND_API_KEY` is empty).
+
+**Lighthouse (mobile, simulated slow 4G, local production server):**
+
+| Page | Perf | A11y | LCP | CLS |
+|---|---|---|---|---|
+| /en (home) | 90–91 | 100 | 3.3–3.5 s | 0–0.003 |
+| /ar (home) | 90 | 100 | 3.3 s | 0.002 |
+| /ar/c/player-version | 81–84 | 100 | 3.6–4.0 s | 0 |
+| /ar/c/player-version-barcelona | ~79–82 | 100 | 4.1 s | 0 |
+| /ar/products/… | ~82 | 100 | 4.1 s | 0 |
+
+- **Accessibility fixes from the audit:**
+  - Card titles are no longer `h3` (heading order).
+  - `readableOn()` darkens kit colors whose initials fell short of 4.5:1 (Portugal, AC Milan reds hit 4.31).
+- **Performance fixes:**
+  - Cloudinary `preconnect`. React sends it as an HTTP `Link` header, together with the hero preload.
+  - Right-sized emblems (96 px PNG, 640 px WebP).
+  - Changa reduced to one weight (700).
+  - Grain without `mix-blend-mode`.
+  - Changa stays **preloaded**: turning the preload off raised CLS to 0.05–0.08 and didn't improve LCP.
+- **What's left on category/product pages:**
+  - The images are small (6–10 KiB), so they aren't the problem.
+  - Fonts are: about 300 KiB, 9–13 files per Arabic page. Most come from core IBM Plex (400/500/700, every subset), plus the render-blocking CSS (about 160 ms).
+  - These are core items; see below. Expect real devices on 4G with a CDN (Vercel) to do better than this local simulation.
 
 ## Needs Base (core)
-- Nothing open. Done in Base: `categoryTree` on CategoryHeader, plus the `data-listing-toolbar` / `data-filter-chip` hooks.
+1. **Push Base `78e89b3`** (unknown URLs → store 404 via a `[locale]/[...rest]` catch-all). It's committed locally and already merged into OFFSIDE.
+2. **Fonts:**
+   - `globals.css` loads IBM Plex Sans Arabic (and Cairo/Tajawal) through @fontsource, with every weight and subset.
+   - Moving the chosen family to `next/font` would give only arabic + latin, preloaded, with a size-adjusted fallback. That should help Arabic pages most (~150–250 KiB less on first load).
+3. **Render-blocking CSS:** try Next's `experimental.inlineCss` (or trim the Tailwind bundle). Lighthouse estimates 0.6–1.8 s of savings on throttled mobile.
+4. **Admin, other screens:**
+   - Other admin forms (variants, stocktake, orders) still use plain server-action forms with small controls and no pending state.
+   - A shared submit button with pending and ✓/⚠ feedback, plus ≥ 44 px controls, would bring them in line with the new images manager.
+5. **404 inside the store layout:**
+   - `[locale]/not-found` renders without the store header and footer, so OFFSIDE adds `data-offside` itself.
+   - A store-group not-found (or passing the store chrome) would give the 404 the normal header/footer. Also give it a "404" `<title>`.
+6. **Stock hint hook:**
+   - The product page "only N left" text has no hook. OFFSIDE recolors it through `--color-amber-600`.
+   - A `data-stock-hint` attribute, or a slot, would be cleaner.
+7. **Base's default product card** uses `h3` titles. That breaks heading order on Base's own category pages (h1 → h3).
+
+egoryHeader, plus the `data-listing-toolbar` / `data-filter-chip` hooks.
 
 ## Settings to check in admin
 - **Size assistant:** `show_size_assistant` is currently **on** in the DB, but the brief says off. Turn it off in Settings → Look & colors.

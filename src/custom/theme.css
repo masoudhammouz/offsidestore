@@ -156,7 +156,7 @@ html:has([data-offside]) body::before {
 
 .font-head {
   font-family: var(--ofs-head);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
 }
 .font-num {
@@ -549,7 +549,7 @@ html:has([data-offside]) [data-filter-chip]:has(:focus-visible) {
 /* Store page titles (product, cart, checkout…) in the heading font. */
 html:has([data-offside]) main h1 {
   font-family: var(--ofs-head);
-  font-weight: 800;
+  font-weight: 700;
 }
 /* Core's "only N left" hint (the only text-amber-600 in the store) → kick orange. */
 html:has([data-offside]) {
