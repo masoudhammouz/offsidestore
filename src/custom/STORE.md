@@ -213,6 +213,27 @@ Banners (after the hero) and "Most wanted" (best sellers, after latest drops) sh
 - **Description, delivery zones and the exchange policy:** they stay in core's details blocks. The description and delivery are open by default.
 - **Headings:** store page `h1`s use the heading font (Changa).
 
+## Feedback & states (phase 5)
+- **AddToCartFeedback:**
+  - **Ball:**
+    - A small ball flies along a quadratic-Bézier arc from the pressed button (or the product image) to `[data-cart-icon]`, spinning and shrinking. It uses the Web Animations API, transform + opacity only, and `pointer-events: none`.
+    - When it lands, the cart icon bounces.
+  - **Toast:** yellow, «GOOOL! انضاف للسلة ⚽» / "GOAL! Added to cart ⚽", with «كمّل تسوّق» (close) and «روح للسلة» (go to cart).
+    - It closes itself after 4.5 s, and the timer pauses while it's hovered or focused.
+    - The buttons are 44 px tall.
+  - **Reduced motion:** the toast only.
+- **EmptyCart:** a raised linesman's flag (yellow/orange checks, gently waving), «تسلّل! سلتك فاضية», a button to /shop and chips for the five versions.
+- **NotFound:**
+  - The flag over drawn pitch lines, a big 404, «تسلّل! الصفحة مش موجودة», and buttons for home and all shirts.
+  - Core renders it outside the store layout (no header), so the slot carries `data-offside` itself to get the dark palette.
+  - Unknown URLs like `/ar/xyz` need Base's `[locale]/[...rest]` catch-all (Base commit `78e89b3`) to reach this slot.
+
+**Motion polish:**
+- **Timings:** UI transitions 0.15–0.35 s on `cubic-bezier(.2,.8,.2,1)`, entrances 0.25–0.35 s, the hero draw ≤ 1.15 s, and the ball 0.72 s.
+- **Scroll:** passive listeners + rAF, writing to the DOM directly. Entrances use scroll-driven CSS.
+- **Grain:** it no longer uses `mix-blend-mode`. Blending a fixed full-screen layer re-composited the page on every scroll frame.
+- **Taps:** every decorative layer (`.ofs-stripes`, `.ofs-divider`, `.ofs-hero-glow`, `.ofs-card-shine`, pitch-line SVGs, the ball, the grain) has `pointer-events: none`.
+
 ## Needs Base (core)
 - Nothing open. Done in Base: `categoryTree` on CategoryHeader, plus the `data-listing-toolbar` / `data-filter-chip` hooks.
 

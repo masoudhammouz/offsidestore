@@ -44,7 +44,7 @@ export function Ring({ className = "", stroke = 6, gap = 2.4, title }: { classNa
 export function PitchLines({ className = "", draw = false, opacity = 0.18 }: { className?: string; draw?: boolean; opacity?: number }) {
   const d = (len: number, delay = 0) => (draw ? { className: "ofs-draw", style: { "--len": len, animationDelay: `${delay}s` } as CSSProperties } : {});
   return (
-    <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden fill="none" stroke="#F4F1EA" strokeOpacity={opacity} strokeWidth="0.6" vectorEffect="non-scaling-stroke">
+    <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" className={`ofs-pitch ${className}`} aria-hidden fill="none" stroke="#F4F1EA" strokeOpacity={opacity} strokeWidth="0.6" vectorEffect="non-scaling-stroke">
       <rect x="4" y="4" width="152" height="92" {...d(490)} />
       <line x1="80" y1="4" x2="80" y2="96" {...d(92, 0.06)} />
       <circle cx="80" cy="50" r="14" {...d(90, 0.12)} />
@@ -100,5 +100,26 @@ export function Logo({
         </>
       )}
     </span>
+  );
+}
+
+/** A raised linesman's flag (yellow/orange checks) — the "Offside!" motif for empty / not-found states. */
+export function LinesmanFlag({ className = "" }: { className?: string }) {
+  const cells = [];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) cells.push(<rect key={`${r}-${c}`} x={c * 12} y={r * 10} width="12" height="10" fill={(r + c) % 2 ? BRAND.orange : BRAND.yellow} />);
+  return (
+    <svg viewBox="0 0 120 140" className={className} aria-hidden>
+      {/* the pole, raised at an angle */}
+      <g transform="rotate(-18 40 130)">
+        <rect x="36" y="18" width="6" height="116" rx="3" fill="#C9C3B8" />
+        <rect x="35" y="108" width="8" height="26" rx="3" fill="#0E2346" stroke="#F4F1EA" strokeOpacity=".3" />
+        <g transform="translate(42 20)" className="ofs-flag-wave">
+          <clipPath id="ofs-flag-clip">
+            <path d="M0 0 H60 Q54 20 60 40 H0 Z" />
+          </clipPath>
+          <g clipPath="url(#ofs-flag-clip)">{cells}</g>
+        </g>
+      </g>
+    </svg>
   );
 }
