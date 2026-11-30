@@ -2,9 +2,14 @@
  * OFFSIDE — prompt 7, part 2: size charts for the size assistant.
  *
  *   npx tsx --conditions=react-server scripts/custom/size-charts.ts --dry-run   → plan + coverage, writes nothing
- *   npx tsx --conditions=react-server scripts/custom/size-charts.ts --apply     → write (one transaction)
+ *   npx tsx --conditions=react-server scripts/custom/size-charts.ts --apply --force   → write (one transaction)
  *
- * (Without a flag it does a dry run.) --apply needs Base migration 0010 (products.size_chart): `npm run setup`.
+ * APPLIED ON 2026-11-30. From now on the charts are edited in admin (category →
+ * "Size chart & size assistant", product → "Product size chart"). Writing again
+ * would OVERWRITE those edits for every target below, so --apply alone refuses
+ * with a warning; --apply --force writes anyway.
+ *
+ * (Without a flag it does a dry run.) Writing needs Base migration 0010 (products.size_chart): `npm run setup`.
  *
  *   A  player-version (parent category)            slim, height + weight   (supplier chart; weights = owner's estimate)
  *   B  fan-version + economy (parent categories)   regular, height + weight
@@ -21,7 +26,15 @@ import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import type { SizeChart } from "@/db/schema";
 
-const apply = process.argv.includes("--apply") && !process.argv.includes("--dry-run");
+const wantsApply = process.argv.includes("--apply") && !process.argv.includes("--dry-run");
+const force = process.argv.includes("--force");
+const apply = wantsApply && force;
+const OVERWRITE_WARNING = [
+  "",
+  "  ⚠  These charts were applied on 2026-11-30 and may have been edited in admin since.",
+  "     Writing again replaces the player-version, fan-version and economy charts and the",
+  "     kids product charts with the values in this file — admin edits would be lost.",
+].join("\n");
 
 type R = [size: string, values: Record<string, number>, h: [number, number], w: [number, number] | null, age?: string];
 const rows = (list: R[]): SizeChart["rows"] =>
@@ -161,7 +174,7 @@ async function main() {
     }
   }
 
-  console.log(apply ? "APPLY" : "DRY RUN — nothing written.\n");
+  console.log(apply ? "APPLY (--force)" : "DRY RUN — nothing written.\n");
   for (const [k, v] of Object.entries(CHARTS)) {
     console.log(`Chart ${k} — ${v.title}${v.chart.noteAr ? `  · note «${v.chart.noteAr}» / "${v.chart.noteEn}"` : ""}`);
     for (const row of v.chart.rows) {
@@ -175,7 +188,14 @@ async function main() {
   console.log(`No chart (assistant hidden): ${noChart.join(", ") || "—"}`);
   console.log(warn.length ? `\nNotes:\n${warn.map((w) => `  ! ${w}`).join("\n")}` : "\nNotes: none");
 
-  if (!apply) process.exit(0);
+  if (!apply) {
+    if (wantsApply) {
+      console.log(`${OVERWRITE_WARNING}\n     Nothing was written. To write anyway: --apply --force`);
+      process.exit(1);
+    }
+    process.exit(0);
+  }
+  console.log(`${OVERWRITE_WARNING}\n     --force given: writing now.`);
 
   const [{ ok }] = (await db.execute<{ ok: boolean }>(sql`select exists (select 1 from information_schema.columns where table_name = 'products' and column_name = 'size_chart') ok`)).rows;
   if (!ok) throw new Error("products.size_chart is missing — run `npm run setup` first (Base migration 0010).");

@@ -193,4 +193,4 @@ Round 1 had removed too much; round 2 restored the motifs from `dd4940b` and ton
 ## Size assistant «شو مقاسي؟» (2026-11-30)
 - `SizeAssistant.tsx` (slot): bottom sheet on phones, popover beside the product info on desktop. Height / weight steppers (weight hidden on height-only kids charts), fit as 3 chips (signal yellow when on), the answer as a big navy size badge + alternative, then the chart (collapsible; opens expanded from «الجدول»).
 - `VariantPicker.tsx`: «شو مقاسي؟» pill + «الجدول» link next to the sizes; under the sizes «مقاسك حسب قياساتك: L · غيّر» once a profile is saved.
-- Charts: `scripts/custom/size-charts.ts` (A player-version, B fan-version + economy, C/D per kids product by its sizes; tracksuits none). Edit later in admin: category → "Size chart & size assistant", or product → "Product size chart (optional)".
+- Charts: `scripts/custom/size-charts.ts` (A player-version, B fan-version + economy, C/D per kids product by its sizes; tracksuits none) — applied 2026-11-30; re-applying needs `--apply --force` and overwrites admin edits. Edit in admin: category → "Size chart & size assistant", or product → "Product size chart (optional)".
