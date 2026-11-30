@@ -117,7 +117,7 @@ Round 1 had removed too much; round 2 restored the motifs from `dd4940b` and ton
 |---|---|---|---|
 | `player-version` | PLAYER | yellow / navy | 120₪ |
 | `fan-version` | FAN | orange / navy | 100₪ |
-| `economy` | ECONOMY | navy·chalk by theme | 80₪ |
+| `economy` | ECO PLAYER («نسخة لاعب اقتصادية» / Economy player version: player design, cut closer to fan) | navy·chalk by theme | 80₪ |
 | `kids` | KIDS | `#7F9CD6` / navy | none |
 | `tracks` | TRACK | `#A8A39A` / navy | none |
 
@@ -184,3 +184,8 @@ Round 1 had removed too much; round 2 restored the motifs from `dd4940b` and ton
   - Admin on phones.
   - `zones` / `exchangeDays` / `productCount` / `categoryTree` on slots.
   - Favicon / og paths.
+
+## Seasons (collections, 2026-11-30)
+- Base collections, used as seasons: `season-26-27`, `season-25-26`, `season-24-25`, `world-cup-2026`, then `retro` («كلاسيك» / Retro, the Ronaldinho shirt). Filter label «الموسم» / Season (admin → Collections).
+- Assigned by `scripts/custom/assign-seasons.ts` (`--dry-run` / `--apply`, re-runnable): season in the name → that season; `-wc` → World Cup 2026; else the source sheet; owner decisions in `OWNER` (tracksuits and the Real Madrid black kids shirt: no season). New products: pick the season on the product form.
+- Economy = «نسخة لاعب اقتصادية» / Economy player version (badge ECO PLAYER): player-version design, cut closer to the fan version. Names end with that label; `scripts/custom/fix-economy.ts` (already applied) holds the wording. The «نسخة مصر» rows are `morocco-home-wc-economy` / `egypt-home-wc-economy` (old slugs are gone, no redirect).

@@ -8,8 +8,8 @@
  *    They are the ECONOMY PLAYER version at 80₪: move to economy-<team> (created if missing),
  *    price 80, economy name + description, slug …-economy. Variants, stock and stock
  *    movements are untouched (same product rows; only product fields change).
- * 2. The economy category reads «نسخة لاعب اقتصادية» / "Economy player version", and every
- *    economy product's description says what it is.
+ * 2. The economy category reads «نسخة لاعب اقتصادية» / "Economy player version"; every
+ *    economy product's name ends with that label and its description says what it is.
  * 3. Kids: Kids-World-cup-egypt20/5 → kids economy player version; Kids-World-cup-China6 →
  *    kids fan version (names + descriptions; they stay in `kids`).
  *
@@ -52,15 +52,15 @@ const EGYPT_ROWS = [
     from: "morocco-home-wc-fan-egypt",
     to: "morocco-home-wc-economy",
     category: { slug: "economy-morocco", ar: "المغرب", en: "Morocco" },
-    nameAr: "المغرب أساسي كأس العالم (أحمر) – نسخة اقتصادية",
-    nameEn: "Morocco Home World Cup (Red) – Economy version",
+    nameAr: "المغرب أساسي كأس العالم (أحمر) – نسخة لاعب اقتصادية",
+    nameEn: "Morocco Home World Cup (Red) – Economy player version",
   },
   {
     from: "egypt-home-wc-fan",
     to: "egypt-home-wc-economy",
     category: { slug: "economy-egypt", ar: "مصر", en: "Egypt" },
-    nameAr: "مصر أساسي كأس العالم (أحمر) – نسخة اقتصادية",
-    nameEn: "Egypt Home World Cup (Red) – Economy version",
+    nameAr: "مصر أساسي كأس العالم (أحمر) – نسخة لاعب اقتصادية",
+    nameEn: "Egypt Home World Cup (Red) – Economy player version",
   },
 ];
 
@@ -73,6 +73,14 @@ const note = (what: string, before: unknown, after: unknown) => {
   const a = after == null ? "∅" : String(after);
   if (b !== a) plan.push({ what, before: b, after: a });
 };
+
+/** Economy product name → ends with the economy player version label (owner, prompt 6 follow-up). */
+function economyName(name: string, label: string) {
+  const parts = name.split(" – ");
+  const last = parts[parts.length - 1].trim();
+  if (/^(نسخة (لاعب )?اقتصادية|Economy( player)? version)$/i.test(last)) parts.pop();
+  return `${parts.join(" – ")} – ${label}`;
+}
 
 /** "Spain Home World Cup (Orange) – Kids" / "… – Kids, Fan version" → base + new suffix. */
 function withSuffix(name: string, suffix: string) {
@@ -145,9 +153,13 @@ async function main() {
     const ecoProducts = await tx.select().from(P).where(inArray(P.categoryId, ecoIds));
     for (const p of ecoProducts) {
       if (EGYPT_ROWS.some((r) => r.to === p.slug || r.from === p.slug)) continue;
+      const nameAr = economyName(p.nameAr, ECONOMY.categoryAr);
+      const nameEn = economyName(p.nameEn, ECONOMY.categoryEn);
+      note(`#${p.id} ${p.slug}: nameAr`, p.nameAr, nameAr);
+      note(`#${p.id} ${p.slug}: nameEn`, p.nameEn, nameEn);
       note(`#${p.id} ${p.slug}: descriptionAr`, p.descriptionAr, ECONOMY.descAr);
       note(`#${p.id} ${p.slug}: descriptionEn`, p.descriptionEn, ECONOMY.descEn);
-      if (apply) await tx.update(P).set({ descriptionAr: ECONOMY.descAr, descriptionEn: ECONOMY.descEn, updatedAt: new Date() }).where(eq(P.id, p.id));
+      if (apply) await tx.update(P).set({ nameAr, nameEn, descriptionAr: ECONOMY.descAr, descriptionEn: ECONOMY.descEn, updatedAt: new Date() }).where(eq(P.id, p.id));
     }
 
     // 3. kids

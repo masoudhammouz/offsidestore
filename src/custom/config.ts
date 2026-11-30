@@ -55,7 +55,7 @@ export const VERSIONS: Version[] = [
   { slug: "player-version", badge: "PLAYER", labelAr: "نسخة لاعب", labelEn: "Player version", color: BRAND.yellow, ink: BRAND.navy, number: "10", price: 120 },
   { slug: "fan-version", badge: "FAN", labelAr: "نسخة جمهور", labelEn: "Fan version", color: BRAND.orange, ink: BRAND.navy, number: "12", price: 100 },
   // Chalk on light pages would vanish: navy badge in light mode, chalk in dark (theme.css).
-  { slug: "economy", badge: "ECONOMY", labelAr: "نسخة اقتصادية", labelEn: "Economy version", color: "var(--ofs-economy)", ink: "var(--ofs-economy-ink)", number: "08", price: 80 },
+  { slug: "economy", badge: "ECO PLAYER", labelAr: "نسخة لاعب اقتصادية", labelEn: "Economy player version", color: "var(--ofs-economy)", ink: "var(--ofs-economy-ink)", number: "08", price: 80 },
   { slug: "kids", badge: "KIDS", labelAr: "أطفال", labelEn: "Kids", color: "#7F9CD6", ink: BRAND.navy, number: "06", price: null },
   { slug: "tracks", badge: "TRACK", labelAr: "تراكات", labelEn: "Tracksuits", color: "#A8A39A", ink: BRAND.navy, number: "90", price: null },
 ];

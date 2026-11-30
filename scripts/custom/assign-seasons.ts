@@ -33,7 +33,17 @@ export const SEASONS = [
   { slug: "season-25-26", nameAr: "موسم 25/26", nameEn: "Season 25/26", sortOrder: 1 },
   { slug: "season-24-25", nameAr: "موسم 24/25", nameEn: "Season 24/25", sortOrder: 2 },
   { slug: "world-cup-2026", nameAr: "كأس العالم 2026", nameEn: "World Cup 2026", sortOrder: 3 },
+  // Not a season: classic shirts (owner, 2026-11-30). After the seasons.
+  { slug: "retro", nameAr: "كلاسيك", nameEn: "Retro", sortOrder: 4 },
 ] as const;
+
+/** Owner decisions for products the rules can't place (2026-11-30). null = no season. */
+const OWNER: Record<string, SeasonSlug | null> = {
+  "brazil-retro-ronaldinho-economy": "retro",
+  "kids-real-madrid-black": null,
+  "real-madrid-track-black": null,
+  "barcelona-track-black": null,
+};
 type SeasonSlug = (typeof SEASONS)[number]["slug"];
 
 const BY_YEARS: Record<string, SeasonSlug> = { "24-25": "season-24-25", "25-26": "season-25-26", "26-27": "season-26-27" };
@@ -58,6 +68,7 @@ const RENAMED: Record<string, string> = {
 type Row = { id: number; slug: string; name: string; season: SeasonSlug | null; reason: string };
 
 function decide(p: { slug: string; nameEn: string }, source: string): Pick<Row, "season" | "reason"> {
+  if (p.slug in OWNER) return { season: OWNER[p.slug], reason: OWNER[p.slug] ? "owner's decision" : "owner's decision: no season" };
   const years = `${p.slug} ${p.nameEn}`.match(/\b(24|25|26)[-/](25|26|27)\b/);
   if (years && BY_YEARS[`${years[1]}-${years[2]}`]) return { season: BY_YEARS[`${years[1]}-${years[2]}`], reason: `season ${years[1]}/${years[2]} in the name` };
   if (/-wc(-|$)/.test(p.slug)) return { season: "world-cup-2026", reason: "national-team World Cup shirt (-wc)" };
@@ -88,7 +99,7 @@ async function main() {
   console.log(apply ? "APPLY" : "DRY RUN — nothing written.");
   for (const s of [...SEASONS.map((x) => x.slug), null] as (SeasonSlug | null)[]) {
     const list = rows.filter((r) => r.season === s);
-    console.log(`\n## ${s ? `${label(s)} (${s})` : "UNCLEAR — not assigned"}: ${list.length}`);
+    console.log(`\n## ${s ? `${label(s)} (${s})` : "No season (owner) or UNCLEAR — not assigned"}: ${list.length}`);
     for (const r of list) console.log(`  #${r.id}\t${r.slug}\t${r.reason}`);
   }
 
@@ -111,7 +122,11 @@ async function main() {
     }
     const seasonIds = [...ids.values()];
     for (const r of rows) {
-      if (!r.season) continue;
+      if (!r.season) {
+        // Owner said "no season": make sure it isn't in one (re-runnable). UNCLEAR ones are left alone.
+        if (r.reason.startsWith("owner")) await tx.delete(PC).where(and(eq(PC.productId, r.id), inArray(PC.collectionId, seasonIds)));
+        continue;
+      }
       await tx.delete(PC).where(and(eq(PC.productId, r.id), inArray(PC.collectionId, seasonIds)));
       await tx.insert(PC).values({ productId: r.id, collectionId: ids.get(r.season)! }).onConflictDoNothing();
     }
