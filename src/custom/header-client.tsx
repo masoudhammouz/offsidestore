@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { rememberLocaleChoice } from "@/i18n/routing";
 import type { CategoryNode } from "@/lib/catalog";
 import { img } from "@/lib/images";
 import { useT } from "@/lib/use-t";
@@ -91,7 +92,10 @@ export function LangSwitch({ className = "" }: { className?: string }) {
     <button
       type="button"
       lang={other}
-      onClick={() => router.replace(`${pathname}${q ? `?${q}` : ""}`, { locale: other })}
+      onClick={() => {
+        rememberLocaleChoice(other);
+        router.replace(`${pathname}${q ? `?${q}` : ""}`, { locale: other });
+      }}
       className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium transition-colors hover:border-fg ${className}`}
     >
       <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
