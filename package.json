@@ -16,7 +16,8 @@
     "import:order": "tsx scripts/import-order.ts",
     "import:offside": "tsx --conditions=react-server scripts/offside/import-opening-stock.ts",
     "offside:publish": "tsx --conditions=react-server scripts/offside/publish.ts",
-    "offside:unpublish": "tsx --conditions=react-server scripts/offside/publish.ts --unpublish"
+    "offside:unpublish": "tsx --conditions=react-server scripts/offside/publish.ts --unpublish",
+    "test": "tsx --test src/lib/*.test.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
