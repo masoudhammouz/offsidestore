@@ -1,5 +1,12 @@
 # OFFSIDE JERSEYS — store notes (`src/custom/`)
 
+**Status: stable v1.0** (2026-11-30, git tag `v1.0-stable`). Stable mode rules: top of `CLAUDE.md`.
+
+**Pending (owner):**
+- Real product photos (the seed images are placeholders; transparent or plain backgrounds show the `plate` color).
+- Measured fan-chart numbers: chart B (fan-version + economy) uses estimates. Edit in admin → category → "Size chart & size assistant".
+- WhatsApp number in admin → Settings. Until it is set, the size assistant's "ask us on WhatsApp" button stays hidden.
+
 Football shirts, Palestine. Traffic: mobile, from Instagram ads.
 Concept **"Matchday, calm"** (2026-11-29, round 2): the original Matchday concept (stadium on match day: pitch lines, logo ring, match clock, dressing room, line-up on the pitch, LED board, players' tunnel) brought back from git history, but calmer and easier on the eyes. Light **and** dark mode, with light as finished as dark.
 Round 1 had removed too much; round 2 restored the motifs from `dd4940b` and toned them down.
@@ -150,7 +157,7 @@ Round 1 had removed too much; round 2 restored the motifs from `dd4940b` and ton
 **Round 1 (calm v1), for reference:** home 85 → 92, category 86 → 87, product 84 → 75–80 (noisy). Accessibility 100 in light and dark.
 
 ## Settings to check in admin
-- **Size assistant:** `show_size_assistant` is **on** in the DB, but the brief says off. Turn it off in Look & colors.
+- **Size assistant:** `show_size_assistant` is **on** (owner's decision, 2026-11-30, with the size charts applied). Switch: Look & colors.
 - **Favicon:** `/custom/favicon.png`. **Default share image:** `/custom/og.png`. Set `NEXT_PUBLIC_SITE_URL` to the real domain.
 - **Home:**
   - Pick up to 11 featured products (the 4-3-3 pitch shows 11).
