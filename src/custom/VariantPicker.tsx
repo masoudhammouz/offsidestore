@@ -117,14 +117,22 @@ function Sizes({ a, onSelect, t }: { a: PickerAttribute; onSelect: VariantPicker
       t={t}
       aside={
         help ? (
-          <span className="flex gap-3 text-sm">
+          <span className="flex items-center gap-3 text-sm">
             {help.assistant && (
-              <button type="button" onClick={help.assistant} className="font-medium text-link underline underline-offset-2">
-                {t("ساعدني أختار المقاس", "Find my size")}
+              <button
+                type="button"
+                onClick={help.assistant}
+                aria-haspopup="dialog"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 font-medium text-fg transition-colors duration-150 hover:border-fg"
+              >
+                <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+                  <path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4" />
+                </svg>
+                {t("شو مقاسي؟", "What's my size?")}
               </button>
             )}
-            <button type="button" onClick={help.guide} className="text-muted underline underline-offset-2">
-              {t("دليل المقاسات", "Size guide")}
+            <button type="button" onClick={help.guide} aria-haspopup="dialog" className="min-h-9 text-muted underline underline-offset-2">
+              {t("الجدول", "Chart")}
             </button>
           </span>
         ) : null
@@ -147,6 +155,17 @@ function Sizes({ a, onSelect, t }: { a: PickerAttribute; onSelect: VariantPicker
           </button>
         ))}
       </div>
+      {help?.assistant && help.advice?.status === "ok" && (
+        <p data-size-advice="" className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-muted">
+          <span>
+            {t("مقاسك حسب قياساتك:", "Your size from your measurements:")} <b className="font-head text-fg">{help.advice.size}</b>
+            {!help.advice.inStock && <span> · {t("خلصان بهالاختيار", "sold out for this choice")}</span>}
+          </span>
+          <button type="button" onClick={help.assistant} className="min-h-9 font-medium text-fg underline underline-offset-4">
+            {t("غيّر", "Change")}
+          </button>
+        </p>
+      )}
     </Group>
   );
 }

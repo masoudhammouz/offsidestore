@@ -189,3 +189,8 @@ Round 1 had removed too much; round 2 restored the motifs from `dd4940b` and ton
 - Base collections, used as seasons: `season-26-27`, `season-25-26`, `season-24-25`, `world-cup-2026`, then `retro` («كلاسيك» / Retro, the Ronaldinho shirt). Filter label «الموسم» / Season (admin → Collections).
 - Assigned by `scripts/custom/assign-seasons.ts` (`--dry-run` / `--apply`, re-runnable): season in the name → that season; `-wc` → World Cup 2026; else the source sheet; owner decisions in `OWNER` (tracksuits and the Real Madrid black kids shirt: no season). New products: pick the season on the product form.
 - Economy = «نسخة لاعب اقتصادية» / Economy player version (badge ECO PLAYER): player-version design, cut closer to the fan version. Names end with that label; `scripts/custom/fix-economy.ts` (already applied) holds the wording. The «نسخة مصر» rows are `morocco-home-wc-economy` / `egypt-home-wc-economy` (old slugs are gone, no redirect).
+
+## Size assistant «شو مقاسي؟» (2026-11-30)
+- `SizeAssistant.tsx` (slot): bottom sheet on phones, popover beside the product info on desktop. Height / weight steppers (weight hidden on height-only kids charts), fit as 3 chips (signal yellow when on), the answer as a big navy size badge + alternative, then the chart (collapsible; opens expanded from «الجدول»).
+- `VariantPicker.tsx`: «شو مقاسي؟» pill + «الجدول» link next to the sizes; under the sizes «مقاسك حسب قياساتك: L · غيّر» once a profile is saved.
+- Charts: `scripts/custom/size-charts.ts` (A player-version, B fan-version + economy, C/D per kids product by its sizes; tracksuits none). Edit later in admin: category → "Size chart & size assistant", or product → "Product size chart (optional)".
