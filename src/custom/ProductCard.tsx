@@ -87,6 +87,7 @@ export function ProductCard({ product: p, locale, priority = false }: ProductCar
           )}
         </p>
         {players && !soldOut && <p className="truncate text-xs text-muted">{players}</p>}
+        {p.longSleeve && <p className="text-xs font-medium text-fg">{t("كم طويل متوفر", "Long sleeve available")}</p>}
       </div>
     </Link>
   );

@@ -18,6 +18,7 @@ import type { ProductHeroExtrasProps } from "@/core/custom-types";
 import { Link } from "@/i18n/navigation";
 import { img } from "@/lib/images";
 import { tr } from "@/lib/t";
+import { isLongSleeveSelected } from "@/lib/sleeve";
 import { COMPARE } from "./compare";
 import { BRAND, inkOn, isNoName, parsePlayer, PLAYER_ATTR, teamColor, versionOf, versionOfSlug, VERSIONS } from "./config";
 
@@ -162,6 +163,8 @@ function BackPrint({ locale, product, selected }: Pick<ProductHeroExtrasProps, "
   const tint = team ? teamColor(team) : BRAND.navy;
   const ink = inkOn(tint);
   const back = product.images.find((im) => BACK_ALT.test(`${im.altEn ?? ""} ${im.altAr ?? ""}`));
+  // «كم طويل» selected → the silhouette gets long sleeves.
+  const shirt = isLongSleeveSelected(product.attributes, selected) ? SHIRT_LONG : SHIRT;
 
   const caption = !value
     ? t("اختار لاعب وشوف الاسم والرقم على ظهر القميص", "Pick a player to see the name and number on the back")
@@ -182,7 +185,7 @@ function BackPrint({ locale, product, selected }: Pick<ProductHeroExtrasProps, "
           <svg viewBox="0 0 200 220" className="h-full w-full" role="img" aria-label={caption}>
             <defs>
               <clipPath id="ofs-shirt">
-                <path d={SHIRT} />
+                <path d={shirt} />
               </clipPath>
               <path id="ofs-arc" d="M48 84 Q100 62 152 84" />
               <linearGradient id="ofs-shade" x1="0" x2="1">
@@ -197,12 +200,12 @@ function BackPrint({ locale, product, selected }: Pick<ProductHeroExtrasProps, "
               </g>
             ) : (
               <>
-                <path d={SHIRT} fill={tint} />
-                <path d={SHIRT} fill="url(#ofs-shade)" />
+                <path d={shirt} fill={tint} />
+                <path d={shirt} fill="url(#ofs-shade)" />
                 <path d="M78 20 Q100 34 122 20" fill="none" stroke={ink} strokeOpacity=".35" strokeWidth="3" />
               </>
             )}
-            <path d={SHIRT} fill="none" stroke="currentColor" strokeOpacity=".2" strokeWidth="1.5" />
+            <path d={shirt} fill="none" stroke="currentColor" strokeOpacity=".2" strokeWidth="1.5" />
 
             {print && (
               <g key={`${print.name}-${print.number}`} className="ofs-print" fill={back ? BRAND.chalk : ink} style={{ fontFamily: "var(--ofs-head)", fontWeight: 700 }}>
@@ -229,6 +232,8 @@ function BackPrint({ locale, product, selected }: Pick<ProductHeroExtrasProps, "
   );
 }
 
-/** Shirt back silhouette (viewBox 0 0 200 220): shoulders, short sleeves, straight body. */
+/** Shirt back silhouettes (viewBox 0 0 200 220): shoulders, short / long sleeves, straight body. */
 const SHIRT =
   "M70 12 Q100 26 130 12 L168 26 Q186 34 196 62 L174 78 L164 66 L164 206 Q164 214 156 214 L44 214 Q36 214 36 206 L36 66 L26 78 L4 62 Q14 34 32 26 Z";
+const SHIRT_LONG =
+  "M70 12 Q100 26 130 12 L168 26 Q188 34 192 62 L199 196 L178 199 L164 92 L164 206 Q164 214 156 214 L44 214 Q36 214 36 206 L36 92 L22 199 L1 196 L8 62 Q12 34 32 26 Z";

@@ -3,6 +3,8 @@
 /**
  * STORE SLOT — product page pickers, OFFSIDE style.
  *   Player («اللاعب») → a team sheet: numbered circle + name per player.
+ *   Sleeve («الكم», only on products with long sleeves) → two buttons with a
+ *   short / long sleeve shirt icon, between the player and the size.
  *   Size → clear buttons; a size out of stock for the chosen player is struck
  *   through and disabled.
  *   Anything else (color…) → simple chips / swatches.
@@ -13,6 +15,7 @@
 import type { ReactNode } from "react";
 import type { PickerAttribute, VariantPickerProps } from "@/core/custom-types";
 import { tr } from "@/lib/t";
+import { SLEEVE_ATTR } from "@/lib/sleeve";
 import { isNoName, PLAYER_ATTR, SIZE_ATTR } from "./config";
 
 /** "لامين يامال 10" / "Lamine Yamal 10" → { name, number }. */
@@ -25,11 +28,14 @@ export function VariantPicker({ locale, attributes, onSelect }: VariantPickerPro
   const t = tr(locale);
   const player = attributes.find((a) => a.code === PLAYER_ATTR);
   const size = attributes.find((a) => a.code === SIZE_ATTR);
-  const rest = attributes.filter((a) => a !== player && a !== size);
+  // Core only passes the sleeve when the product has long sleeves too (short preselected).
+  const sleeve = attributes.find((a) => a.code === SLEEVE_ATTR);
+  const rest = attributes.filter((a) => a !== player && a !== size && a !== sleeve);
 
   return (
     <div className="space-y-6">
       {player && <TeamSheet a={player} onSelect={onSelect} t={t} />}
+      {sleeve && <Sleeve a={sleeve} onSelect={onSelect} t={t} />}
       {size && <Sizes a={size} onSelect={onSelect} t={t} />}
       {rest.map((a) => (
         <Group key={a.id} a={a} t={t}>
@@ -108,6 +114,35 @@ function TeamSheet({ a, onSelect, t }: { a: PickerAttribute; onSelect: VariantPi
     </Group>
   );
 }
+
+/** «الكم»: two equal buttons with a small shirt (short / long sleeves). First value = short. */
+function Sleeve({ a, onSelect, t }: { a: PickerAttribute; onSelect: VariantPickerProps["onSelect"]; t: T }) {
+  return (
+    <Group a={a} t={t}>
+      <div className="grid grid-cols-2 gap-2">
+        {a.values.map((v, i) => (
+          <button
+            key={v.id}
+            type="button"
+            aria-pressed={v.selected}
+            aria-label={v.available ? v.label : t(`${v.label} — خالص بهالاختيار`, `${v.label} — sold out for this choice`)}
+            onClick={() => onSelect(a.id, v.id)}
+            className={`font-head flex min-h-12 items-center justify-center gap-2 rounded-lg border px-3 text-base transition-colors duration-150 ${
+              v.selected ? "border-fg bg-fg text-page" : "border-line bg-surface text-fg hover:border-fg"
+            } ${v.available ? "" : "opacity-50 line-through"}`}
+          >
+            <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden>
+              <path d={i === 0 ? TEE_SHORT : TEE_LONG} />
+            </svg>
+            {v.label}
+          </button>
+        ))}
+      </div>
+    </Group>
+  );
+}
+const TEE_SHORT = "M8.5 3.5Q12 5.5 15.5 3.5L20.5 6.5 19 10.5 17 9.5V20.5H7V9.5L5 10.5 3.5 6.5Z";
+const TEE_LONG = "M8.5 3.5Q12 5.5 15.5 3.5L19.5 5.5 21.5 20 19 20.5 17 10.5V20.5H7V10.5L5 20.5 2.5 20 4.5 5.5Z";
 
 function Sizes({ a, onSelect, t }: { a: PickerAttribute; onSelect: VariantPickerProps["onSelect"]; t: T }) {
   const help = a.sizeHelp;

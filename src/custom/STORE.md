@@ -194,3 +194,12 @@ Round 1 had removed too much; round 2 restored the motifs from `dd4940b` and ton
 - `SizeAssistant.tsx` (slot): bottom sheet on phones, popover beside the product info on desktop. Height / weight steppers (weight hidden on height-only kids charts), fit as 3 chips (signal yellow when on), the answer as a big navy size badge + alternative, then the chart (collapsible; opens expanded from «الجدول»).
 - `VariantPicker.tsx`: «شو مقاسي؟» pill + «الجدول» link next to the sizes; under the sizes «مقاسك حسب قياساتك: L · غيّر» once a profile is saved.
 - Charts: `scripts/custom/size-charts.ts` (A player-version, B fan-version + economy, C/D per kids product by its sizes; tracksuits none) — applied 2026-11-30; re-applying needs `--apply --force` and overwrites admin edits. Edit in admin: category → "Size chart & size assistant", or product → "Product size chart (optional)".
+
+## Sleeve «الكم» (نص كم / كم طويل, 2026-11-30)
+- Base feature (`src/lib/sleeve.ts`): attribute code `sleeve`, first value «نص كم» = default. Every existing product is short sleeve with no tags; nothing changes until the owner adds long sleeves.
+- Admin → product → «أضف نسخة كم طويل»: tags the variants «نص كم» and creates the same players × sizes in «كم طويل» with stock 0 (then add stock in inventory). Undo («تراجع: شيل الكم الطويل») only while the long ones have no stock, orders or purchases.
+- `VariantPicker.tsx`: «الكم» sits between the player and the size, two buttons with a short / long sleeve shirt icon; short is preselected. Only on products that have long sleeves.
+- `ProductHeroExtras.tsx`: the back-print shirt switches to long sleeves (`SHIRT_LONG`) when «كم طويل» is selected.
+- `ProductCard.tsx`: «كم طويل متوفر» under the players when a long-sleeve variant is in stock.
+- Listings: Base's «الكم» chip row (`?sleeve=short|long`) uses the same classes as the season row, so it matches without extra CSS. It only shows when a listed product has long sleeves.
+- The size assistant uses the same chart for both sleeves.
