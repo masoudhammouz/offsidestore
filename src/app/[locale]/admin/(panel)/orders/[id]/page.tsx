@@ -14,6 +14,7 @@ import { Badge, Card, PageHeader } from "@/components/ui";
 import { setOrderStatus, updateOrderMeta } from "../actions";
 import { ActionForm } from "@/components/form";
 import { ItemsEditor } from "./items-editor";
+import { BostaOrderCard } from "../../bosta/order-card";
 
 export default async function OrderAdminPage({ params, searchParams }: PageProps<"/[locale]/admin/orders/[id]">) {
   const { locale, id } = await params;
@@ -49,7 +50,8 @@ export default async function OrderAdminPage({ params, searchParams }: PageProps
       : Promise.resolve([{ n: 0, refused: 0 }]),
     db.select({ id: schema.orders.id, orderNumber: schema.orders.orderNumber }).from(schema.orders).where(eq(schema.orders.exchangeOfOrderId, order.id)).orderBy(desc(schema.orders.id)),
     order.exchangeOfOrderId ? db.query.orders.findFirst({ where: eq(schema.orders.id, order.exchangeOfOrderId), columns: { id: true, orderNumber: true } }) : Promise.resolve(null),
-    order.items.length
+    // Only when at least one item still has a variant (deleted variants leave variantId null → "in ()").
+    order.items.some((i) => i.variantId)
       ? db
           .select({ id: schema.productVariants.id, stock: schema.productVariants.stockQuantity })
           .from(schema.productVariants)
@@ -306,6 +308,8 @@ export default async function OrderAdminPage({ params, searchParams }: PageProps
               )}
             </div>
           </Card>
+
+          <BostaOrderCard order={order} locale={locale} role={user.role} currency={cur} />
 
           <Card title={t("ملاحظة داخلية", "Internal note")}>
             <ActionForm action={updateOrderMeta} className="space-y-2">
