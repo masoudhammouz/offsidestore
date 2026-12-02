@@ -20,7 +20,7 @@
  * (removed from the other three seasons) only when a rule gives it one. UNCLEAR
  * products and other collections are never touched. One transaction.
  */
-import "dotenv/config";
+import "../env";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { and, eq, inArray, ne } from "drizzle-orm";

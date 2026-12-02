@@ -15,7 +15,7 @@
  *
  * Safe to re-run: every step sets a final value (a second run changes nothing).
  */
-import "dotenv/config";
+import "../env";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { and, eq, inArray, sql } from "drizzle-orm";

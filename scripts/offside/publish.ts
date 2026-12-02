@@ -13,7 +13,7 @@
  * The script can't clear the Next.js cache: afterwards press "Save" on any product
  * in the admin (it calls invalidate("catalog")) so the shop updates immediately.
  */
-import "dotenv/config";
+import "../env";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { and, eq, inArray, notExists } from "drizzle-orm";

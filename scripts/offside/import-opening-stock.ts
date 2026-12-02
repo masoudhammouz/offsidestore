@@ -18,7 +18,7 @@
  * Runs with `tsx --conditions=react-server` so the real server-only moveStock()
  * from src/lib/inventory.ts can be imported.
  */
-import "dotenv/config";
+import "../env";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";

@@ -21,7 +21,7 @@
  * extrapolation. Re-runnable: each target gets exactly this chart (fine-tune later
  * in admin — but re-running overwrites those edits for the targets listed here).
  */
-import "dotenv/config";
+import "../env";
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import type { SizeChart } from "@/db/schema";
