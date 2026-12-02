@@ -4,10 +4,11 @@ import { after } from "next/server";
 import { and, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { invalidate } from "./cache";
-import { sendEmail } from "./email";
+import { escapeHtml, sendEmail } from "./email";
 import { moveStock, OutOfStockError } from "./inventory";
 import { evaluateCoupon, priceLines, shippingFee, type CartLine } from "./pricing";
 import { getSettings } from "./settings";
+import { authSecret } from "./session";
 import { money, normalizePhone, toNumber } from "./utils";
 
 export type OrderStatus = (typeof schema.orderStatus.enumValues)[number];
@@ -53,7 +54,8 @@ export const TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
 
 /** Short token so a guest can open their order page without logging in. */
 export function orderToken(orderId: number) {
-  return createHmac("sha256", process.env.AUTH_SECRET ?? "dev").update(`order:${orderId}`).digest("base64url").slice(0, 16);
+  // No "dev" fallback: without AUTH_SECRET anyone could compute an order link.
+  return createHmac("sha256", authSecret()).update(`order:${orderId}`).digest("base64url").slice(0, 16);
 }
 
 export class OrderError extends Error {
@@ -94,7 +96,8 @@ export type CreateOrderInput = {
 export async function createOrder(input: CreateOrderInput) {
   const phone = normalizePhone(input.phone);
   if (!phone) throw new OrderError("phone");
-  const altPhone = input.altPhone ? normalizePhone(input.altPhone) : null;
+  const altPhone = input.altPhone?.trim() ? normalizePhone(input.altPhone) : null;
+  if (input.altPhone?.trim() && !altPhone) throw new OrderError("phone", "altPhone");
 
   const zone = await db.query.shippingZones.findFirst({
     where: and(eq(schema.shippingZones.id, input.zoneId), eq(schema.shippingZones.isActive, true)),
@@ -308,13 +311,13 @@ async function notifyNewOrder(orderId: number) {
     if (!o) return;
     const customerEmail = await accountEmail(o.accountCustomerId);
     if (s.email) {
-      await sendEmail(s.email, `طلب جديد #${o.orderNumber} — ${o.total}`, `<p dir="rtl">طلب جديد من ${o.customerName} (${o.phone}) بقيمة ${o.total}.</p>`);
+      await sendEmail(s.email, `طلب جديد #${o.orderNumber} — ${o.total}`, `<p dir="rtl">طلب جديد من ${escapeHtml(o.customerName)} (${escapeHtml(o.phone)}) بقيمة ${escapeHtml(o.total)}.</p>`);
     }
     if (customerEmail) {
       await sendEmail(
         customerEmail,
         `${s.storeNameAr}: استلمنا طلبك #${o.orderNumber}`,
-        `<div dir="rtl" style="font-family:sans-serif"><p>شكراً ${o.customerName}! استلمنا طلبك رقم <b>#${o.orderNumber}</b> بقيمة ${o.total}.</p><p>رح نتواصل معك لتأكيده.</p></div>`,
+        `<div dir="rtl" style="font-family:sans-serif"><p>شكراً ${escapeHtml(o.customerName)}! استلمنا طلبك رقم <b>#${o.orderNumber}</b> بقيمة ${escapeHtml(o.total)}.</p><p>رح نتواصل معك لتأكيده.</p></div>`,
       );
     }
   } catch (e) {
@@ -341,6 +344,20 @@ export function isEditable(status: OrderStatus) {
 }
 
 /**
+ * Sent to Bosta (or being sent): items, quantities and amount are locked. An edit
+ * here wouldn't reach Bosta, so the cash it collects would be wrong.
+ */
+export function isSentToBosta(order: { bostaOrderId: string | null; bostaSentAt: Date | null }) {
+  return !!order.bostaOrderId || !!order.bostaSentAt;
+}
+
+export class OrderSentToBostaError extends Error {
+  constructor() {
+    super("Order was sent to Bosta; items can't be edited");
+  }
+}
+
+/**
  * Replace the items of an order that hasn't shipped yet.
  * Stock is adjusted by the difference only. Existing lines keep their price.
  */
@@ -352,6 +369,7 @@ export async function updateOrderItems(orderId: number, wanted: CartLine[], user
   await db.transaction(async (tx) => {
     const [order] = await tx.select().from(schema.orders).where(eq(schema.orders.id, orderId)).for("update");
     if (!order || !isEditable(order.status)) throw new Error("Order can't be edited");
+    if (isSentToBosta(order)) throw new OrderSentToBostaError();
     const current = await tx.select().from(schema.orderItems).where(eq(schema.orderItems.orderId, orderId));
     const currentQty = new Map<number, number>();
     for (const it of current) if (it.variantId) currentQty.set(it.variantId, (currentQty.get(it.variantId) ?? 0) + it.quantity);
