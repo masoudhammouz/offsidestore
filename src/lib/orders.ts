@@ -1,5 +1,6 @@
 import "server-only";
 import { createHmac } from "node:crypto";
+import { after } from "next/server";
 import { and, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { invalidate } from "./cache";
@@ -126,7 +127,17 @@ export async function createOrder(input: CreateOrderInput) {
   const total = subtotal - discount + fee;
 
   const order = await db.transaction(async (tx) => {
-    // Customer: logged-in account, else find/create by phone.
+    // The signed-in account sees this order in "My orders". Never matched by phone:
+    // a guest order stays out of every account. An exchange follows its original order.
+    let accountCustomerId = input.customerId ?? null;
+    if (!accountCustomerId && input.exchangeOfOrderId) {
+      const [orig] = await tx
+        .select({ a: schema.orders.accountCustomerId })
+        .from(schema.orders)
+        .where(eq(schema.orders.id, input.exchangeOfOrderId));
+      accountCustomerId = orig?.a ?? null;
+    }
+    // Customer record (admin: customer list & history): logged-in account, else find/create by phone.
     let customerId = input.customerId ?? null;
     if (!customerId) {
       const existing = await tx.query.customers.findFirst({ where: eq(schema.customers.phone, phone) });
@@ -153,6 +164,7 @@ export async function createOrder(input: CreateOrderInput) {
       .insert(schema.orders)
       .values({
         customerId,
+        accountCustomerId,
         customerName: input.name,
         phone,
         altPhone,
@@ -205,14 +217,16 @@ export async function createOrder(input: CreateOrderInput) {
     }
 
     await tx.insert(schema.orderStatusHistory).values({ orderId: o.id, toStatus: "pending", userId: input.adminUserId ?? null, note: input.source && input.source !== "website" ? input.source : null });
-    await tx.insert(schema.customerNotifications).values({
-      customerId: customerId!,
-      orderId: o.id,
-      titleAr: `استلمنا طلبك #${o.orderNumber}`,
-      titleEn: `We received your order #${o.orderNumber}`,
-      bodyAr: "رح نتواصل معك قريباً لتأكيد الطلب.",
-      bodyEn: "We'll contact you soon to confirm it.",
-    });
+    if (accountCustomerId) {
+      await tx.insert(schema.customerNotifications).values({
+        customerId: accountCustomerId,
+        orderId: o.id,
+        titleAr: `استلمنا طلبك #${o.orderNumber}`,
+        titleEn: `We received your order #${o.orderNumber}`,
+        bodyAr: "رح نتواصل معك قريباً لتأكيد الطلب.",
+        bodyEn: "We'll contact you soon to confirm it.",
+      });
+    }
     return o;
   }).catch((e) => {
     if (e instanceof OutOfStockError) throw new OrderError("out_of_stock", [{ variantId: e.variantId, available: e.available }]);
@@ -220,7 +234,7 @@ export async function createOrder(input: CreateOrderInput) {
   });
 
   invalidate("catalog");
-  void notifyNewOrder(order.id);
+  inBackground(() => notifyNewOrder(order.id));
   return { order, token: orderToken(order.id) };
 }
 
@@ -248,10 +262,10 @@ export async function changeOrderStatus(orderId: number, to: OrderStatus, opts: 
     const [updated] = await tx.update(schema.orders).set(patch).where(eq(schema.orders.id, orderId)).returning();
     await tx.insert(schema.orderStatusHistory).values({ orderId, fromStatus: order.status, toStatus: to, note: opts.note ?? null, userId: opts.userId ?? null });
 
-    if (order.customerId) {
+    if (order.accountCustomerId) {
       const [ar, en] = STATUS_LABELS[to];
       await tx.insert(schema.customerNotifications).values({
-        customerId: order.customerId,
+        customerId: order.accountCustomerId,
         orderId,
         titleAr: `طلبك #${order.orderNumber}: ${ar}`,
         titleEn: `Order #${order.orderNumber}: ${en}`,
@@ -262,21 +276,43 @@ export async function changeOrderStatus(orderId: number, to: OrderStatus, opts: 
     return updated;
   });
   invalidate("catalog");
-  void emailStatus(result.id);
+  inBackground(() => emailStatus(result.id));
   return result;
+}
+
+/**
+ * Emails go out after the response, without slowing the checkout. after() keeps the
+ * serverless function alive until they're sent (a bare `void promise` can be frozen
+ * on Vercel once the response is out, so the email silently never leaves).
+ * Errors are caught inside the senders: a failed email never affects the order.
+ */
+function inBackground(task: () => Promise<void>) {
+  try {
+    after(task);
+  } catch {
+    void task(); // outside a request (scripts)
+  }
+}
+
+/** Email of the account that placed the order (guest orders: none, never matched by phone). */
+async function accountEmail(accountCustomerId: number | null | undefined) {
+  if (!accountCustomerId) return null;
+  const c = await db.query.customers.findFirst({ where: eq(schema.customers.id, accountCustomerId), columns: { email: true } });
+  return c?.email ?? null;
 }
 
 async function notifyNewOrder(orderId: number) {
   try {
     const s = await getSettings();
-    const o = await db.query.orders.findFirst({ where: eq(schema.orders.id, orderId), with: { customer: true } });
+    const o = await db.query.orders.findFirst({ where: eq(schema.orders.id, orderId) });
     if (!o) return;
+    const customerEmail = await accountEmail(o.accountCustomerId);
     if (s.email) {
       await sendEmail(s.email, `طلب جديد #${o.orderNumber} — ${o.total}`, `<p dir="rtl">طلب جديد من ${o.customerName} (${o.phone}) بقيمة ${o.total}.</p>`);
     }
-    if (o.customer?.email) {
+    if (customerEmail) {
       await sendEmail(
-        o.customer.email,
+        customerEmail,
         `${s.storeNameAr}: استلمنا طلبك #${o.orderNumber}`,
         `<div dir="rtl" style="font-family:sans-serif"><p>شكراً ${o.customerName}! استلمنا طلبك رقم <b>#${o.orderNumber}</b> بقيمة ${o.total}.</p><p>رح نتواصل معك لتأكيده.</p></div>`,
       );
@@ -289,10 +325,11 @@ async function notifyNewOrder(orderId: number) {
 async function emailStatus(orderId: number) {
   try {
     const s = await getSettings();
-    const o = await db.query.orders.findFirst({ where: eq(schema.orders.id, orderId), with: { customer: true } });
-    if (!o?.customer?.email) return;
+    const o = await db.query.orders.findFirst({ where: eq(schema.orders.id, orderId) });
+    const customerEmail = await accountEmail(o?.accountCustomerId);
+    if (!o || !customerEmail) return;
     const [ar] = STATUS_LABELS[o.status];
-    await sendEmail(o.customer.email, `${s.storeNameAr}: طلبك #${o.orderNumber} — ${ar}`, `<p dir="rtl">حالة طلبك رقم #${o.orderNumber} صارت: <b>${ar}</b>.</p>`);
+    await sendEmail(customerEmail, `${s.storeNameAr}: طلبك #${o.orderNumber} — ${ar}`, `<p dir="rtl">حالة طلبك رقم #${o.orderNumber} صارت: <b>${ar}</b>.</p>`);
   } catch (e) {
     console.error("emailStatus", e);
   }

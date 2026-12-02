@@ -2,7 +2,6 @@
 
 import { redirect } from "next/navigation";
 import { addressFields } from "@/lib/address";
-import { headers } from "next/headers";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/db";
@@ -15,19 +14,13 @@ import { evaluateCoupon, priceLines, type PricedLine } from "@/lib/pricing";
 import { getSettings } from "@/lib/settings";
 import { bestSale, getRunningSales } from "@/lib/sales";
 import { normalizePhone } from "@/lib/utils";
+import { clientIp, hitLimit } from "@/lib/rate-limit";
 import type { ActionState } from "@/lib/action-types";
 
-/* ───────────── Rate limiting (per server instance) ───────────── */
+/* ───────────── Rate limiting (in the database: shared by all server instances) ───────────── */
 
-const hits = new Map<string, number[]>();
 async function limited(bucket: string, max: number, windowMs: number) {
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  const key = `${bucket}:${ip}`;
-  const now = Date.now();
-  const list = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
-  list.push(now);
-  hits.set(key, list);
-  return list.length > max;
+  return hitLimit(`${bucket}:${await clientIp()}`, max, windowMs);
 }
 
 /* ───────────── Search ───────────── */
@@ -204,8 +197,11 @@ export async function registerCustomer(_prev: ActionState, fd: FormData): Promis
   const passwordHash = await hashPassword(d.password);
   let id: number;
   if (existing) {
-    // A guest who ordered before: claim their history.
+    // A guest who ordered before: the phone is the same customer record (admin history),
+    // but the new account sees none of the guest orders: nobody proves they own the phone.
+    // Older guest orders left notifications on this record; drop them so they don't show.
     await db.update(schema.customers).set({ name: d.name, email, passwordHash }).where(eq(schema.customers.id, existing.id));
+    await db.delete(schema.customerNotifications).where(eq(schema.customerNotifications.customerId, existing.id));
     id = existing.id;
   } else {
     const [c] = await db.insert(schema.customers).values({ name: d.name, phone, email, passwordHash }).returning({ id: schema.customers.id });
@@ -294,7 +290,7 @@ export async function requestExchange(fd: FormData) {
   const token = String(fd.get("t") ?? "");
   const customer = await getCurrentCustomer();
   const order = await db.query.orders.findFirst({ where: eq(schema.orders.orderNumber, number) });
-  const allowed = order && ((customer && order.customerId === customer.id) || token === orderToken(order.id));
+  const allowed = order && ((customer && order.accountCustomerId === customer.id) || token === orderToken(order.id));
   if (!order || !allowed) redirect(`/${locale}`);
   const s = await getSettings();
   const deadline = order.deliveredAt ? order.deliveredAt.getTime() + s.exchangeDays * 86400_000 : 0;
