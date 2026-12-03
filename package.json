@@ -14,13 +14,10 @@
     "typecheck": "tsc --noEmit",
     "seed:demo": "tsx scripts/seed-demo.ts",
     "import:order": "tsx scripts/import-order.ts",
-<<<<<<< HEAD
     "import:offside": "tsx --conditions=react-server scripts/offside/import-opening-stock.ts",
     "offside:publish": "tsx --conditions=react-server scripts/offside/publish.ts",
     "offside:unpublish": "tsx --conditions=react-server scripts/offside/publish.ts --unpublish",
-=======
     "discord:register": "tsx scripts/discord-register.ts",
->>>>>>> e8023cb3f635596a5e5279d47aefd1420c33ab88
     "test": "tsx --test src/lib/*.test.ts"
   },
   "dependencies": {
