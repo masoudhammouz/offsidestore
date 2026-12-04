@@ -6,15 +6,17 @@ import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/db";
 import { q as qcol } from "@/db/qualify";
-import { createCustomerSession, destroyCustomerSession, getCurrentCustomer } from "@/lib/customer-auth";
-import { hashPassword, verifyPassword } from "@/lib/auth";
-import { createOrder, OrderError, orderToken } from "@/lib/orders";
+import { createCustomerSession, destroyCustomerSession, getCurrentCustomer, visibleNotifications } from "@/lib/customer-auth";
+import { registerAccount } from "@/lib/customer-register";
+import { checkCustomerLogin } from "@/lib/login-guard";
+import { createOrder, isBlockedBuyer, OrderError, orderToken } from "@/lib/orders";
 import { getBostaCheckoutLocations, resolveBostaCheckoutLocation } from "@/lib/bosta/checkout";
 import { evaluateCoupon, priceLines, type PricedLine } from "@/lib/pricing";
 import { getSettings } from "@/lib/settings";
 import { bestSale, getRunningSales } from "@/lib/sales";
 import { normalizePhone } from "@/lib/utils";
 import { clientIp, hitLimit } from "@/lib/rate-limit";
+import { checkCartLimits, MAX_PENDING_PER_PHONE } from "@/lib/order-limits";
 import type { ActionState } from "@/lib/action-types";
 
 /* ───────────── Rate limiting (in the database: shared by all server instances) ───────────── */
@@ -26,8 +28,10 @@ async function limited(bucket: string, max: number, windowMs: number) {
 /* ───────────── Search ───────────── */
 
 export async function searchSuggest(q: string) {
-  const term = q.trim().slice(0, 60);
+  const term = String(q ?? "").trim().slice(0, 60);
   if (term.length < 2) return [];
+  // Public DB query on every keystroke: generous per-IP limit (many phones share one IP).
+  if (await limited("search", 120, 60_000)) return [];
   const p = schema.products;
   const [rows, rules] = await Promise.all([
     db
@@ -65,7 +69,9 @@ const LinesSchema = z
   )
   .max(100);
 
-export async function refreshCart(lines: { variantId: number; qty: number }[]): Promise<PricedLine[]> {
+/** null = too many requests: the browser keeps the cart as it is (checkout re-prices on the server anyway). */
+export async function refreshCart(lines: { variantId: number; qty: number }[]): Promise<PricedLine[] | null> {
+  if (await limited("cart", 120, 60_000)) return null;
   const parsed = LinesSchema.safeParse(lines);
   if (!parsed.success) return [];
   return (await priceLines(parsed.data)).lines;
@@ -103,14 +109,20 @@ const CheckoutSchema = z.object({
 
 export type CheckoutResult =
   | { ok: true; url: string }
-  | { ok: false; error: "invalid" | "phone" | "zone" | "empty" | "coupon" | "out_of_stock" | "rate"; details?: unknown };
+  | { ok: false; error: "invalid" | "phone" | "zone" | "empty" | "coupon" | "out_of_stock" | "rate" | "limit" | "pending" | "blocked"; details?: unknown };
 
 export async function placeOrder(input: z.infer<typeof CheckoutSchema>): Promise<CheckoutResult> {
   if (await limited("order", 8, 10 * 60_000)) return { ok: false, error: "rate" };
   const parsed = CheckoutSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "invalid", details: parsed.error.issues.map((i) => i.path[0]) };
   const d = parsed.data;
+  // Fake orders take stock: max pieces per variant / per order (src/lib/order-limits.ts).
+  const overLimit = checkCartLimits(d.lines);
+  if (overLimit) return { ok: false, error: "limit", details: overLimit };
   const customer = await getCurrentCustomer();
+
+  // Blocked customer (by this phone, or the signed-in account): a neutral "no", nothing else.
+  if (await isBlockedBuyer(normalizePhone(d.phone), customer?.id ?? null)) return { ok: false, error: "blocked" };
 
   // Bosta checkout: the chosen sub-area decides zone (price), city (= area name) and
   // neighbourhood (= sub-area name). What the browser sent for those is ignored.
@@ -128,6 +140,7 @@ export async function placeOrder(input: z.infer<typeof CheckoutSchema>): Promise
       ...bosta,
       customerId: customer?.id ?? null,
       source: "website",
+      maxPendingPerPhone: MAX_PENDING_PER_PHONE,
     });
     if (customer && d.saveAddress) {
       const A = schema.customerAddresses;
@@ -148,14 +161,20 @@ export async function placeOrder(input: z.infer<typeof CheckoutSchema>): Promise
 
 /* ───────────── Back in stock ───────────── */
 
+const BackInStockSchema = z.object({ variantId: z.number().int().positive(), contact: z.string().trim().min(1).max(160) });
+
 export async function requestBackInStock(variantId: number, contact: string): Promise<{ ok: boolean }> {
   if (await limited("bis", 10, 60_000)) return { ok: false };
-  const c = contact.trim().slice(0, 160);
+  const parsed = BackInStockSchema.safeParse({ variantId, contact });
+  if (!parsed.success) return { ok: false };
+  const c = parsed.data.contact;
   const phone = normalizePhone(c);
   const email = !phone && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c) ? c : null;
   if (!phone && !email) return { ok: false };
   const customer = await getCurrentCustomer();
-  await db.insert(schema.backInStockRequests).values({ variantId, phone, email, customerId: customer?.id ?? null });
+  const variant = await db.query.productVariants.findFirst({ where: eq(schema.productVariants.id, parsed.data.variantId), columns: { id: true } });
+  if (!variant) return { ok: false };
+  await db.insert(schema.backInStockRequests).values({ variantId: variant.id, phone, email, customerId: customer?.id ?? null });
   return { ok: true };
 }
 
@@ -188,25 +207,11 @@ export async function registerCustomer(_prev: ActionState, fd: FormData): Promis
   const email = d.email ? d.email.toLowerCase() : null;
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, errors: { email: "invalid" } };
 
-  const existing = await db.query.customers.findFirst({ where: eq(schema.customers.phone, phone) });
-  if (existing?.passwordHash) return { ok: false, errors: { phone: "taken" } };
-  if (email) {
-    const byEmail = await db.query.customers.findFirst({ where: eq(schema.customers.email, email) });
-    if (byEmail && byEmail.id !== existing?.id) return { ok: false, errors: { email: "taken" } };
-  }
-  const passwordHash = await hashPassword(d.password);
-  let id: number;
-  if (existing) {
-    // A guest who ordered before: the phone is the same customer record (admin history),
-    // but the new account sees none of the guest orders: nobody proves they own the phone.
-    // Older guest orders left notifications on this record; drop them so they don't show.
-    await db.update(schema.customers).set({ name: d.name, email, passwordHash }).where(eq(schema.customers.id, existing.id));
-    await db.delete(schema.customerNotifications).where(eq(schema.customerNotifications.customerId, existing.id));
-    id = existing.id;
-  } else {
-    const [c] = await db.insert(schema.customers).values({ name: d.name, phone, email, passwordHash }).returning({ id: schema.customers.id });
-    id = c.id;
-  }
+  // Phone or email already used: one generic answer that doesn't say which (or whether) one exists.
+  // A guest record of this phone is linked without changing or revealing it: src/lib/customer-register.ts.
+  const r = await registerAccount({ name: d.name, phone, email, password: d.password });
+  if (!r.ok) return { ok: false, message: r.message };
+  const id = r.id;
   await createCustomerSession(id);
   redirect(safeNext(d.next, d.locale));
 }
@@ -216,14 +221,11 @@ export async function loginCustomer(_prev: ActionState, fd: FormData): Promise<A
   const login = String(fd.get("login") ?? "").trim();
   const password = String(fd.get("password") ?? "");
   const locale = fd.get("locale") === "en" ? "en" : "ar";
-  const phone = normalizePhone(login);
-  const c = await db.query.customers.findFirst({
-    where: phone ? eq(schema.customers.phone, phone) : eq(schema.customers.email, login.toLowerCase()),
-  });
-  const ok = c?.passwordHash ? await verifyPassword(password, c.passwordHash) : false;
-  if (!c || !ok) return { ok: false, message: "invalid" };
-  await db.update(schema.customers).set({ lastLoginAt: new Date() }).where(eq(schema.customers.id, c.id));
-  await createCustomerSession(c.id);
+  // Per-account limit (10 / 15 min, any IP) + same timing with or without an account: src/lib/login-guard.ts.
+  const r = await checkCustomerLogin(normalizePhone(login), login, password, await clientIp());
+  if (!r.ok) return { ok: false, message: r.error };
+  await db.update(schema.customers).set({ lastLoginAt: new Date() }).where(eq(schema.customers.id, r.customerId));
+  await createCustomerSession(r.customerId);
   redirect(safeNext(String(fd.get("next") ?? ""), locale));
 }
 
@@ -278,7 +280,7 @@ export async function markNotificationsRead(fd: FormData) {
   await db
     .update(schema.customerNotifications)
     .set({ readAt: new Date() })
-    .where(and(eq(schema.customerNotifications.customerId, c.id), sql`${schema.customerNotifications.readAt} is null`));
+    .where(and(visibleNotifications(c), sql`${schema.customerNotifications.readAt} is null`));
   redirect(`/${locale}/account/notifications`);
 }
 

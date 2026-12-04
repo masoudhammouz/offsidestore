@@ -1,7 +1,7 @@
 import "server-only";
 import { createHmac } from "node:crypto";
 import { after } from "next/server";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, ne, or, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { invalidate } from "./cache";
 import { escapeHtml, sendEmail } from "./email";
@@ -61,7 +61,7 @@ export function orderToken(orderId: number) {
 
 export class OrderError extends Error {
   constructor(
-    public code: "empty" | "out_of_stock" | "zone" | "phone" | "coupon",
+    public code: "empty" | "out_of_stock" | "zone" | "phone" | "coupon" | "pending",
     public details?: unknown,
   ) {
     super(code);
@@ -92,7 +92,18 @@ export type CreateOrderInput = {
   /** Bosta area / sub-area chosen at checkout (only when Bosta checkout is on). */
   bostaAreaId?: number | null;
   bostaSubAreaId?: number | null;
+  /** Website checkout: refuse when this phone already has this many "pending" orders. */
+  maxPendingPerPhone?: number;
 };
+
+/** Website checkout: true when this phone, or the signed-in account, belongs to a blocked customer. */
+export async function isBlockedBuyer(phone: string | null, customerId: number | null): Promise<boolean> {
+  const C = schema.customers;
+  const who = [phone ? eq(C.phone, phone) : undefined, customerId ? eq(C.id, customerId) : undefined].filter((w) => w !== undefined);
+  if (!who.length) return false;
+  const row = await db.query.customers.findFirst({ where: and(eq(C.isBlocked, true), or(...who)), columns: { id: true } });
+  return !!row;
+}
 
 export async function createOrder(input: CreateOrderInput) {
   const phone = normalizePhone(input.phone);
@@ -116,6 +127,7 @@ export async function createOrder(input: CreateOrderInput) {
   let discount = Math.max(0, Math.min(subtotal, input.extraDiscount ?? 0));
   let couponId: number | null = null;
   let couponCode: string | null = null;
+  let couponPerPhone: number | null = null;
   let couponDiscount = 0;
   let freeShipping = false;
   if (input.couponCode?.trim()) {
@@ -125,12 +137,23 @@ export async function createOrder(input: CreateOrderInput) {
     discount = Math.min(subtotal, discount + c.discount);
     couponId = c.coupon.id;
     couponCode = c.coupon.code;
+    couponPerPhone = c.coupon.maxUsesPerPhone;
     freeShipping = c.freeShipping;
   }
   const fee = shippingFee(zone, subtotal - discount, freeShipping);
   const total = subtotal - discount + fee;
 
   const order = await db.transaction(async (tx) => {
+    if (input.maxPendingPerPhone) {
+      // One checkout per phone at a time (lock ends with the transaction), so two orders sent
+      // together can't both pass the count.
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`order-phone:${phone}`}))`);
+      const [{ n }] = await tx
+        .select({ n: sql<number>`count(*)::int` })
+        .from(schema.orders)
+        .where(and(eq(schema.orders.phone, phone), eq(schema.orders.status, "pending")));
+      if (n >= input.maxPendingPerPhone) throw new OrderError("pending");
+    }
     // The signed-in account sees this order in "My orders". Never matched by phone:
     // a guest order stays out of every account. An exchange follows its original order.
     let accountCustomerId = input.customerId ?? null;
@@ -153,6 +176,16 @@ export async function createOrder(input: CreateOrderInput) {
           .returning({ id: schema.customers.id });
         customerId = c.id;
       }
+    }
+
+    if (couponId && couponPerPhone) {
+      // Per-phone limit, under the same per-phone lock as above (taken again here for manual orders).
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`order-phone:${phone}`}))`);
+      const [{ n }] = await tx
+        .select({ n: sql<number>`count(*)::int` })
+        .from(schema.orders)
+        .where(and(eq(schema.orders.couponId, couponId), eq(schema.orders.phone, phone), ne(schema.orders.status, "cancelled")));
+      if (n >= couponPerPhone) throw new OrderError("coupon", "used_up");
     }
 
     if (couponId) {
