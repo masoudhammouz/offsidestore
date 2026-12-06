@@ -3,7 +3,8 @@
  * Same structure as the Base banner strip (src/core/defaults/home-page.tsx):
  * a CSS scroll-snap slider (no JS), desktop image + optional mobile image
  * (≤640px), first image eager/high priority. One banner = a static image.
- * OFFSIDE look: Changa title + subtitle on the dark bottom of the image,
+ * OFFSIDE look: Changa title + subtitle on the dark side of the image (phones:
+ * bottom, centered; ≥768px: left 40%, vertically centered, any language),
  * the primary button for "Shop now". The whole banner links to its saved URL.
  */
 import type { HomeBanner } from "@/core/custom-types";
@@ -33,8 +34,8 @@ export function Banners({ locale, banners, storeName }: { locale: string; banner
                 />
               </picture>
               {(b.title || b.subtitle) && (
-                <div className="absolute inset-0 flex flex-col items-center justify-end gap-2 bg-gradient-to-t from-black/75 via-black/25 to-transparent px-5 pb-8 pt-16 text-center text-[#F4F1EA] [text-shadow:0_1px_8px_rgb(0_0_0/0.45)] sm:pb-12">
-                  {b.title && <h2 className="font-head text-[clamp(1.75rem,8vw,3.5rem)] leading-[1.1]">{b.title}</h2>}
+                <div className="absolute inset-0 flex flex-col items-center justify-end gap-2 bg-gradient-to-t from-black/75 via-black/25 to-transparent px-5 pb-8 pt-16 text-center text-[#F4F1EA] [text-shadow:0_1px_8px_rgb(0_0_0/0.45)] sm:pb-12 md:items-start md:justify-center md:bg-gradient-to-r md:from-black/80 md:via-black/35 md:py-8 md:pl-12 md:pr-[60%] md:text-left md:rtl:items-end">
+                  {b.title && <h2 className="font-head text-[clamp(1.75rem,8vw,3.5rem)] leading-[1.1] md:text-[clamp(1.75rem,3.6vw,3.5rem)]">{b.title}</h2>}
                   {b.subtitle && <p className="line-clamp-2 max-w-xl text-base opacity-90 sm:text-lg">{b.subtitle}</p>}
                   {b.href && <span className="btn-primary mt-3 inline-flex min-h-11 items-center rounded-full px-7 text-sm [text-shadow:none]">{t("تسوّق الآن", "Shop now")}</span>}
                 </div>
