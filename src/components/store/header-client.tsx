@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useLocale } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useT } from "@/lib/use-t";
@@ -8,6 +9,8 @@ import { productImg } from "@/lib/images";
 import type { CategoryNode } from "@/lib/catalog";
 import { searchSuggest } from "@/app/[locale]/(store)/actions";
 import { CartCount } from "./cart";
+import { LanguageList } from "./language-menu";
+import { byLocale } from "@/lib/localized";
 
 const Icon = {
   menu: <path d="M3 6h18M3 12h18M3 18h18" />,
@@ -121,7 +124,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
                   ) : (
                     <span className="h-14 w-10.5 shrink-0 rounded bg-neutral-100" />
                   )}
-                  <span className="text-sm">{locale === "ar" ? h.nameAr : h.nameEn}</span>
+                  <span className="text-sm">{byLocale(locale, h.nameAr, h.nameEn, h.nameHe)}</span>
                 </Link>
               </li>
             ))}
@@ -137,7 +140,7 @@ export function MobileMenu({ tree, storeName, showSale = false }: { tree: Catego
   const locale = useLocale();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const name = (c: CategoryNode) => (locale === "ar" ? c.nameAr : c.nameEn);
+  const name = (c: CategoryNode) => byLocale(locale, c.nameAr, c.nameEn, c.nameHe);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- close the drawer after navigation
   useEffect(() => setOpen(false), [pathname]);
@@ -147,8 +150,10 @@ export function MobileMenu({ tree, storeName, showSale = false }: { tree: Catego
       <button type="button" onClick={() => setOpen(true)} className="rounded-full p-2 hover:bg-neutral-100" aria-label={t("القائمة", "Menu")}>
         <Svg name="menu" />
       </button>
-      {open && (
-        <div className="fixed inset-0 z-50 flex">
+      {/* Portal: the header's backdrop-blur makes it the box for "fixed" children, which clipped the drawer to the header's height. */}
+      {open &&
+        createPortal(
+        <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="absolute inset-0 bg-black/40" onClick={() => setOpen(false)} />
           <nav className="relative flex h-full w-[82%] max-w-sm flex-col overflow-y-auto bg-white">
             <div className="flex items-center justify-between border-b p-4">
@@ -187,10 +192,14 @@ export function MobileMenu({ tree, storeName, showSale = false }: { tree: Catego
               <Link href="/track" className="mt-3 block text-sm">
                 {t("تتبع طلبك", "Track your order")}
               </Link>
+              <div className="mt-4">
+                <LanguageList />
+              </div>
             </div>
           </nav>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </div>
   );
 }
