@@ -66,7 +66,7 @@ export function HomePage(props: HomePageProps) {
 
       {on("countdown") && countdown && <Scoreboard countdown={countdown} fallbackTitle={t("المباراة الجاية", "Next match", "המשחק הבא")} />}
 
-      {on("categories") && <Versions locale={locale} tree={categoryTree} />}
+      {on("categories") && <Versions locale={locale} tree={categoryTree} sale={props.saleCampaign} />}
 
       {on("categories") && teams.length > 0 && (
         <section id="teams" className={`${SECTION} scroll-mt-20`} aria-labelledby="ofs-teams">
