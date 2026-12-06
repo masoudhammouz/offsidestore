@@ -19,10 +19,10 @@ const WIDTHS = [240, 320, 480, 640];
 export function Hero({ locale, hero, tagline }: { locale: string; hero: ResolvedHero | null; tagline: string }) {
   const t = tr(locale);
   const image = hero?.image ?? null;
-  const title = hero?.title || t("البس فريقك", "Wear Your Club");
-  const subtitle = hero?.subtitle || tagline || t("دفع عند الاستلام وتوصيل لكل المناطق", "Cash on delivery, delivered everywhere");
+  const title = hero?.title || t("البس فريقك", "Wear Your Club", "לבשו את הקבוצה שלכם");
+  const subtitle = hero?.subtitle || tagline || t("دفع عند الاستلام وتوصيل لكل المناطق", "Cash on delivery, delivered everywhere", "תשלום במסירה ומשלוח לכל האזורים");
   const primary = hero?.primary ?? { text: t("تسوّق الآن", "Shop now"), href: `/${locale}/shop` };
-  const secondary = hero?.secondary ?? { text: t("اختار فريقك", "Pick your team"), href: "#teams" };
+  const secondary = hero?.secondary ?? { text: t("اختار فريقك", "Pick your team", "בחרו את הקבוצה שלכם"), href: "#teams" };
 
   if (image) {
     preload(img(image, 480), { as: "image", fetchPriority: "high", imageSrcSet: srcSet(image, WIDTHS), imageSizes: SIZES });

@@ -36,11 +36,11 @@ export function Footer({ locale, storeName: name, tagline, categories: tree, pag
           <svg viewBox="0 0 32 20" className="h-4 w-6" fill="currentColor" aria-hidden>
             <path d="M11 3h19a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-6.5A9 9 0 1 1 11 3Zm0 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z" />
           </svg>
-          <span className="font-head text-sm tracking-[0.2em]">{t("صافرة النهاية", "FULL TIME")}</span>
+          <span className="font-head text-sm tracking-[0.2em]">{t("صافرة النهاية", "FULL TIME", "שריקת הסיום")}</span>
         </p>
         <span aria-hidden className="h-px flex-1 bg-line" />
       </div>
-      <p className="mt-2 text-center text-sm text-muted">{t("شكراً إنك لبست فريقك معنا", "Thanks for wearing your club with us")}</p>
+      <p className="mt-2 text-center text-sm text-muted">{t("شكراً إنك لبست فريقك معنا", "Thanks for wearing your club with us", "תודה שאתם לובשים את הקבוצה שלכם איתנו")}</p>
 
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div className="space-y-3">
@@ -60,17 +60,17 @@ export function Footer({ locale, storeName: name, tagline, categories: tree, pag
             <li>
               {deliveryPage ? (
                 <Link href={`/p/${deliveryPage.slug}`} className={link}>
-                  {t("توصيل لكل المناطق", "Delivery to all areas")}
+                  {t("توصيل لكل المناطق", "Delivery to all areas", "משלוח לכל האזורים")}
                 </Link>
               ) : (
-                t("توصيل لكل المناطق", "Delivery to all areas")
+                t("توصيل لكل المناطق", "Delivery to all areas", "משלוח לכל האזורים")
               )}
               {zones.length > 0 && <span className="mt-1 block text-xs">{zonesText(zones, s.currencyCode, locale)}</span>}
             </li>
           </ul>
         </div>
 
-        <Col title={t("النسخ", "Versions")}>
+        <Col title={t("النسخ", "Versions", "גרסאות")}>
           {versions.map(({ node }) => (
             <li key={node.id}>
               <Link href={`/c/${node.slug}`} className={link}>

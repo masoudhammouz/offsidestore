@@ -73,7 +73,7 @@ function Group({ a, t, children, aside }: { a: PickerAttribute; t: T; children: 
         <p id={id} className="text-sm">
           <span className="font-head text-base text-fg">{a.name}</span>
           {a.selectedLabel && <span className="ms-2 text-muted">{a.selectedLabel}</span>}
-          {!a.selectedLabel && <span className="ms-2 text-kick-ink">{t("اختار", "Choose")}</span>}
+          {!a.selectedLabel && <span className="ms-2 text-kick-ink">{t("اختار", "Choose", "בחרו")}</span>}
         </p>
         {aside}
       </div>
@@ -125,7 +125,7 @@ function Sleeve({ a, onSelect, t }: { a: PickerAttribute; onSelect: VariantPicke
             key={v.id}
             type="button"
             aria-pressed={v.selected}
-            aria-label={v.available ? v.label : t(`${v.label} — خالص بهالاختيار`, `${v.label} — sold out for this choice`)}
+            aria-label={v.available ? v.label : t(`${v.label} — خالص بهالاختيار`, `${v.label} — sold out for this choice`, `${v.label} — אזל בבחירה הזו`)}
             onClick={() => onSelect(a.id, v.id)}
             className={`font-head flex min-h-12 items-center justify-center gap-2 rounded-lg border px-3 text-base transition-colors duration-150 ${
               v.selected ? "border-fg bg-fg text-page" : "border-line bg-surface text-fg hover:border-fg"
@@ -163,11 +163,11 @@ function Sizes({ a, onSelect, t }: { a: PickerAttribute; onSelect: VariantPicker
                 <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
                   <path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4" />
                 </svg>
-                {t("شو مقاسي؟", "What's my size?")}
+                {t("شو مقاسي؟", "What's my size?", "מה המידה שלי?")}
               </button>
             )}
             <button type="button" onClick={help.guide} aria-haspopup="dialog" className="min-h-9 text-muted underline underline-offset-2">
-              {t("الجدول", "Chart")}
+              {t("الجدول", "Chart", "טבלה")}
             </button>
           </span>
         ) : null
@@ -180,7 +180,7 @@ function Sizes({ a, onSelect, t }: { a: PickerAttribute; onSelect: VariantPicker
             type="button"
             aria-pressed={v.selected}
             disabled={!v.available}
-            aria-label={v.available ? v.label : t(`${v.label} — خالص`, `${v.label} — sold out`)}
+            aria-label={v.available ? v.label : t(`${v.label} — خالص`, `${v.label} — sold out`, `${v.label} — אזל`)}
             onClick={() => onSelect(a.id, v.id)}
             className={`font-head min-h-12 min-w-14 rounded-lg border px-3 text-base transition-colors duration-150 ${
               v.selected ? "border-fg bg-fg text-page" : "border-line bg-surface text-fg hover:border-fg"
@@ -193,8 +193,8 @@ function Sizes({ a, onSelect, t }: { a: PickerAttribute; onSelect: VariantPicker
       {help?.assistant && help.advice?.status === "ok" && (
         <p data-size-advice="" className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-muted">
           <span>
-            {t("مقاسك حسب قياساتك:", "Your size from your measurements:")} <b className="font-head text-fg">{help.advice.size}</b>
-            {!help.advice.inStock && <span> · {t("خلصان بهالاختيار", "sold out for this choice")}</span>}
+            {t("مقاسك حسب قياساتك:", "Your size from your measurements:", "המידה שלכם לפי המידות שלכם:")} <b className="font-head text-fg">{help.advice.size}</b>
+            {!help.advice.inStock && <span> · {t("خلصان بهالاختيار", "sold out for this choice", "אזל בבחירה הזו")}</span>}
           </span>
           <button type="button" onClick={help.assistant} className="min-h-9 font-medium text-fg underline underline-offset-4">
             {t("غيّر", "Change")}

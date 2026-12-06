@@ -15,10 +15,11 @@
 import { Link } from "@/i18n/navigation";
 import type { HomePageProps, ProductCardData } from "@/core/custom-types";
 import { customOption } from "@/lib/custom-options";
+import { pick } from "@/lib/localized";
 import { tr } from "@/lib/t";
 import { ProductGrid } from "@/components/store/product-card";
 import { ProductCard } from "./ProductCard";
-import { groupTeams, versionOf } from "./config";
+import { groupTeams, versionLabel, versionOf } from "./config";
 import { Banners } from "./home/Banners";
 import { Hero } from "./home/Hero";
 import { LineUp } from "./home/LineUp";
@@ -32,18 +33,17 @@ import { MoreLink, SECTION, SectionHead } from "./home/ui";
 export function HomePage(props: HomePageProps) {
   const { locale, settings: s, storeName, tagline, sections, hero, banners, countdown, categoryTree, newArrivals, featured, bestSellers, zones, exchangeDays, extra } = props;
   const t = tr(locale);
-  const ar = locale === "ar";
   const on = (k: (typeof sections)[number]) => sections.includes(k);
 
   const teams: StripTeam[] = groupTeams(categoryTree).map((tm) => ({
     key: tm.key,
-    name: ar ? tm.nameAr : tm.nameEn,
+    name: pick(tm, "name", locale),
     color: tm.color,
     imageUrl: tm.imageUrl,
     versions: tm.versions.map((v) => ({
       slug: v.slug,
       badge: v.version.badge,
-      label: ar ? v.version.labelAr : v.version.labelEn,
+      label: versionLabel(v.version, locale),
       color: v.version.color,
       ink: v.version.ink,
       price: v.version.price,
@@ -64,13 +64,13 @@ export function HomePage(props: HomePageProps) {
         on("hero") && <Hero locale={locale} hero={hero} tagline={tagline} />
       )}
 
-      {on("countdown") && countdown && <Scoreboard countdown={countdown} fallbackTitle={t("المباراة الجاية", "Next match")} />}
+      {on("countdown") && countdown && <Scoreboard countdown={countdown} fallbackTitle={t("المباراة الجاية", "Next match", "המשחק הבא")} />}
 
       {on("categories") && <Versions locale={locale} tree={categoryTree} />}
 
       {on("categories") && teams.length > 0 && (
         <section id="teams" className={`${SECTION} scroll-mt-20`} aria-labelledby="ofs-teams">
-          <SectionHead id="ofs-teams" eyebrow="TEAM SHEET" locale={locale} title={t("اختار فريقك", "Pick your team")} />
+          <SectionHead id="ofs-teams" eyebrow="TEAM SHEET" locale={locale} title={t("اختار فريقك", "Pick your team", "בחרו את הקבוצה שלכם")} />
           <TeamStrip teams={teams} />
         </section>
       )}
@@ -79,12 +79,12 @@ export function HomePage(props: HomePageProps) {
         (pitch ? (
           <LineUp locale={locale} products={lineup} />
         ) : (
-          <Grid id="ofs-lineup" eyebrow="LINE-UP" title={t("تشكيلة اليوم", "Today's line-up")} items={lineup.slice(0, 8)} href="/shop" locale={locale} more={t("كل المنتجات", "All products")} />
+          <Grid id="ofs-lineup" eyebrow="LINE-UP" title={t("تشكيلة اليوم", "Today's line-up", "ההרכב של היום")} items={lineup.slice(0, 8)} href="/shop" locale={locale} more={t("كل المنتجات", "All products")} />
         ))}
 
-      {on("new") && <Grid id="ofs-new" eyebrow="NEW SIGNINGS" title={t("آخر الوصول", "Latest drops")} items={newArrivals} href="/shop?sort=new" locale={locale} more={t("عرض الكل", "View all")} />}
+      {on("new") && <Grid id="ofs-new" eyebrow="NEW SIGNINGS" title={t("آخر الوصول", "Latest drops", "הגיעו לאחרונה")} items={newArrivals} href="/shop?sort=new" locale={locale} more={t("عرض الكل", "View all", "הצג הכל")} />}
 
-      {newArrivals.length === 0 && lineup.length === 0 && <p className="mx-auto max-w-7xl px-6 py-16 text-center text-muted">{t("القمصان نازلة على الملعب قريباً.", "The shirts are coming out of the tunnel soon.")}</p>}
+      {newArrivals.length === 0 && lineup.length === 0 && <p className="mx-auto max-w-7xl px-6 py-16 text-center text-muted">{t("القمصان نازلة على الملعب قريباً.", "The shirts are coming out of the tunnel soon.", "החולצות עולות למגרש בקרוב.")}</p>}
 
       {player && fan && <PlayerOrFan locale={locale} player={player} fan={fan} />}
 

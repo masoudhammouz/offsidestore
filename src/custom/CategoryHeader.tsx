@@ -9,11 +9,10 @@ import { Link } from "@/i18n/navigation";
 import type { CategoryHeaderProps } from "@/core/custom-types";
 import { img } from "@/lib/images";
 import { tr } from "@/lib/t";
-import { groupTeams, initials, readableOn, teamColor, teamKey, versionOf } from "./config";
+import { groupTeams, initials, readableOn, teamColor, teamKey, versionLabel, versionOf } from "./config";
 
 export function CategoryHeader({ locale, category: c, categoryTree }: CategoryHeaderProps) {
   const t = tr(locale);
-  const ar = locale === "ar";
   const version = versionOf(c.parent?.slug) ?? versionOf(c.slug);
   const isTeam = !!c.parent && !!versionOf(c.parent.slug);
   const key = isTeam ? teamKey(c.slug, c.parent?.slug) : null;
@@ -55,7 +54,7 @@ export function CategoryHeader({ locale, category: c, categoryTree }: CategoryHe
 
       <p className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-muted">
         <span>
-          <span className="font-bold text-fg">{c.productCount}</span> {t("موديل", c.productCount === 1 ? "style" : "styles")}
+          <span className="font-bold text-fg">{c.productCount}</span> {t("موديل", c.productCount === 1 ? "style" : "styles", c.productCount === 1 ? "דגם" : "דגמים")}
         </span>
         {version?.price != null && (
           <span>
@@ -66,14 +65,14 @@ export function CategoryHeader({ locale, category: c, categoryTree }: CategoryHe
       {c.description && <p className="mt-2 max-w-2xl text-sm text-muted">{c.description}</p>}
 
       {elsewhere.length > 0 && (
-        <nav aria-label={t("نفس الفريق بنسخ ثانية", "Same team in other versions")} className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-muted">{t("كمان موجود بـ:", "Also in:")}</span>
+        <nav aria-label={t("نفس الفريق بنسخ ثانية", "Same team in other versions", "אותה קבוצה בגרסאות אחרות")} className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-muted">{t("كمان موجود بـ:", "Also in:", "זמין גם ב:")}</span>
           {elsewhere.map((v) => (
             <Link key={v.slug} href={`/c/${v.slug}`} className="flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface ps-1.5 pe-3 transition-colors duration-150 hover:border-fg">
               <span className="font-head rounded-full px-1.5 py-0.5 text-[10px] tracking-wider" style={{ background: v.version.color, color: v.version.ink }}>
                 {v.version.badge}
               </span>
-              {ar ? v.version.labelAr : v.version.labelEn}
+              {versionLabel(v.version, locale)}
               {v.version.price != null && <span className="font-bold">{v.version.price}₪</span>}
             </Link>
           ))}

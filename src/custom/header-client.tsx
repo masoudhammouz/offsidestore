@@ -2,20 +2,20 @@
 
 /**
  * OFFSIDE header islands: MatchClock + ScrollLine (home only), Menu (side
- * sheet: versions, teams, account, language), LangSwitch, and TeamDot
+ * sheet: versions, teams, account, language: the template's LanguageList), and TeamDot
  * (shared with the home team strip).
  * Scroll work: one passive listener per island, coalesced with rAF, writing to
  * the DOM directly (no React re-render per frame).
  */
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
-import { useSearchParams } from "next/navigation";
-import { Link, usePathname, useRouter } from "@/i18n/navigation";
-import { rememberLocaleChoice } from "@/i18n/routing";
+import { Link, usePathname } from "@/i18n/navigation";
+import { LanguageList } from "@/components/store/language-menu";
 import type { CategoryNode } from "@/lib/catalog";
 import { img } from "@/lib/images";
+import { pick } from "@/lib/localized";
 import { useT } from "@/lib/use-t";
-import { groupTeams, initials, readableOn, versionNodes } from "./config";
+import { groupTeams, initials, readableOn, versionLabel, versionNodes } from "./config";
 
 /** Calls fn(progress 0…1) on scroll, at most once per frame. */
 function useScrollProgress(fn: (p: number) => void, enabled: boolean) {
@@ -61,7 +61,7 @@ export function MatchClock() {
   }, isHome);
   if (!isHome) return null;
   return (
-    <span className="me-1 inline-flex h-7 min-w-11 items-center justify-center rounded-full border border-line px-2 text-xs font-bold text-muted tabular-nums" dir="ltr" title={t("دقيقة المباراة", "Match minute")}>
+    <span className="me-1 inline-flex h-7 min-w-11 items-center justify-center rounded-full border border-line px-2 text-xs font-bold text-muted tabular-nums" dir="ltr" title={t("دقيقة المباراة", "Match minute", "דקת המשחק")}>
       <span ref={out} aria-hidden>
         0&apos;
       </span>
@@ -80,38 +80,10 @@ export function ScrollLine() {
   return <div ref={bar} aria-hidden className="ofs-progress absolute inset-x-0 -bottom-px h-0.5" />;
 }
 
-/** Language switch (keeps path and query): «English» / «العربية». */
-export function LangSwitch({ className = "" }: { className?: string }) {
-  const locale = useLocale();
-  const pathname = usePathname();
-  const router = useRouter();
-  const search = useSearchParams();
-  const other = locale === "ar" ? "en" : "ar";
-  const q = search.toString();
-  return (
-    <button
-      type="button"
-      lang={other}
-      onClick={() => {
-        rememberLocaleChoice(other);
-        router.replace(`${pathname}${q ? `?${q}` : ""}`, { locale: other });
-      }}
-      className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium transition-colors hover:border-fg ${className}`}
-    >
-      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
-      </svg>
-      {other === "en" ? "English" : "العربية"}
-    </button>
-  );
-}
-
 /** Menu button + side sheet (all widths). Focus moves in, Escape closes, body scroll locks. */
 export function Menu({ tree, storeName, showSale }: { tree: CategoryNode[]; storeName: string; showSale: boolean }) {
   const t = useT();
   const locale = useLocale();
-  const ar = locale === "ar";
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const opener = useRef<HTMLButtonElement>(null);
@@ -168,7 +140,7 @@ export function Menu({ tree, storeName, showSale }: { tree: CategoryNode[]; stor
                     <span className="font-head w-[4.75rem] shrink-0 rounded px-1.5 py-0.5 text-center text-[10px] tracking-wider" style={{ background: v.color, color: v.ink }}>
                       {v.badge}
                     </span>
-                    <span className="flex-1 font-medium">{ar ? node.nameAr : node.nameEn}</span>
+                    <span className="flex-1 font-medium">{pick(node, "name", locale)}</span>
                     {v.price != null && <span className="text-muted">{v.price}₪</span>}
                   </Link>
                 </li>
@@ -176,7 +148,7 @@ export function Menu({ tree, storeName, showSale }: { tree: CategoryNode[]; stor
               {others.map((c) => (
                 <li key={c.id}>
                   <Link href={`/c/${c.slug}`} className={`${row} font-medium`}>
-                    {ar ? c.nameAr : c.nameEn}
+                    {pick(c, "name", locale)}
                   </Link>
                 </li>
               ))}
@@ -196,10 +168,10 @@ export function Menu({ tree, storeName, showSale }: { tree: CategoryNode[]; stor
 
             {teams.length > 0 && (
               <div className="border-t border-line p-2">
-                <p className="px-3 pt-2 pb-1 text-xs text-muted">{t("الفرق", "Teams")}</p>
+                <p className="px-3 pt-2 pb-1 text-xs text-muted">{t("الفرق", "Teams", "קבוצות")}</p>
                 <ul>
                   {teams.map((team) => {
-                    const name = ar ? team.nameAr : team.nameEn;
+                    const name = pick(team, "name", locale);
                     return (
                       <li key={team.key} className="flex items-center gap-3 px-3 py-1.5">
                         <TeamDot name={name} color={team.color} image={team.imageUrl} size="size-8 text-[10px]" px={32} />
@@ -209,7 +181,7 @@ export function Menu({ tree, storeName, showSale }: { tree: CategoryNode[]; stor
                             <Link
                               key={tv.slug}
                               href={`/c/${tv.slug}`}
-                              aria-label={`${name} — ${ar ? tv.version.labelAr : tv.version.labelEn}`}
+                              aria-label={`${name} — ${versionLabel(tv.version, locale)}`}
                               className="font-head flex min-h-8 items-center gap-1 rounded border border-line px-1.5 text-[10px] tracking-wider text-muted transition-colors hover:border-fg hover:text-fg"
                             >
                               <span aria-hidden className="size-1.5 rounded-full" style={{ background: tv.version.color }} />
@@ -232,7 +204,7 @@ export function Menu({ tree, storeName, showSale }: { tree: CategoryNode[]; stor
                 {t("تتبع طلبك", "Track your order")}
               </Link>
               <div className="px-3 pt-2 pb-3">
-                <LangSwitch />
+                <LanguageList />
               </div>
             </div>
             <span className="sr-only">{storeName}</span>

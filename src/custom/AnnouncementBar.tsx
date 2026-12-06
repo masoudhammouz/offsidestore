@@ -26,7 +26,7 @@ export function AnnouncementBar({ locale, messages }: AnnouncementBarProps) {
     </ul>
   );
   return (
-    <section aria-label={t("إعلانات", "Announcements")} className="ofs-led relative overflow-hidden text-xs leading-7 text-muted" tabIndex={0}>
+    <section aria-label={t("إعلانات", "Announcements", "הודעות")} className="ofs-led relative overflow-hidden text-xs leading-7 text-muted" tabIndex={0}>
       <ul className="sr-only">
         {messages.map((m, i) => (
           <li key={i}>{m}</li>

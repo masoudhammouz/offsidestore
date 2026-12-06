@@ -67,7 +67,7 @@ export function ProductCard({ product: p, locale, priority = false }: ProductCar
 
         {soldOut ? (
           <span className="absolute inset-0 flex items-center justify-center bg-page/55">
-            <span className="font-head rounded bg-fg px-2.5 py-1 text-xs tracking-wide text-page">{t("نفدت", "SOLD OUT")}</span>
+            <span className="font-head rounded bg-fg px-2.5 py-1 text-xs tracking-wide text-page">{t("نفدت", "SOLD OUT", "אזל")}</span>
           </span>
         ) : (
           p.lowStock && <span className="absolute start-2 bottom-2 rounded bg-surface px-1.5 py-0.5 text-[11px] font-medium text-kick-ink">{t("آخر القطع", "Last pieces")}</span>
@@ -81,7 +81,7 @@ export function ProductCard({ product: p, locale, priority = false }: ProductCar
           <span className={`text-[15px] font-bold ${onSale ? "text-kick-ink" : "text-fg"}`}>{formatPrice(price, p.currency, locale)}</span>
           {was && (
             <span className="text-xs text-muted line-through">
-              <span className="sr-only">{t("بدل", "was")} </span>
+              <span className="sr-only">{t("بدل", "was", "במקום")} </span>
               {formatPrice(was, p.currency, locale)}
             </span>
           )}

@@ -4,6 +4,7 @@
  * client components. Store-owned file (src/custom/**, merge=ours).
  */
 import type { CategoryNode } from "@/lib/catalog";
+import { byLocale } from "@/lib/localized";
 
 /* ───────────── Brand ───────────── */
 
@@ -41,6 +42,7 @@ export type Version = {
   badge: string;
   labelAr: string;
   labelEn: string;
+  labelHe: string;
   /** Badge fill (a hex, or a theme variable for ECONOMY). */
   color: string;
   /** Text color on `color` (navy on yellow/orange, always ≥ 4.5:1). */
@@ -52,13 +54,16 @@ export type Version = {
 };
 
 export const VERSIONS: Version[] = [
-  { slug: "player-version", badge: "PLAYER", labelAr: "نسخة لاعب", labelEn: "Player version", color: BRAND.yellow, ink: BRAND.navy, number: "10", price: 120 },
-  { slug: "fan-version", badge: "FAN", labelAr: "نسخة جمهور", labelEn: "Fan version", color: BRAND.orange, ink: BRAND.navy, number: "12", price: 100 },
+  { slug: "player-version", badge: "PLAYER", labelAr: "نسخة لاعب", labelEn: "Player version", labelHe: "גרסת שחקן", color: BRAND.yellow, ink: BRAND.navy, number: "10", price: 120 },
+  { slug: "fan-version", badge: "FAN", labelAr: "نسخة جمهور", labelEn: "Fan version", labelHe: "גרסת אוהדים", color: BRAND.orange, ink: BRAND.navy, number: "12", price: 100 },
   // Chalk on light pages would vanish: navy badge in light mode, chalk in dark (theme.css).
-  { slug: "economy", badge: "ECO PLAYER", labelAr: "نسخة لاعب اقتصادية", labelEn: "Economy player version", color: "var(--ofs-economy)", ink: "var(--ofs-economy-ink)", number: "08", price: 80 },
-  { slug: "kids", badge: "KIDS", labelAr: "أطفال", labelEn: "Kids", color: "#7F9CD6", ink: BRAND.navy, number: "06", price: null },
-  { slug: "tracks", badge: "TRACK", labelAr: "تراكات", labelEn: "Tracksuits", color: "#A8A39A", ink: BRAND.navy, number: "90", price: null },
+  { slug: "economy", badge: "ECO PLAYER", labelAr: "نسخة لاعب اقتصادية", labelEn: "Economy player version", labelHe: "גרסת שחקן חסכונית", color: "var(--ofs-economy)", ink: "var(--ofs-economy-ink)", number: "08", price: 80 },
+  { slug: "kids", badge: "KIDS", labelAr: "أطفال", labelEn: "Kids", labelHe: "ילדים", color: "#7F9CD6", ink: BRAND.navy, number: "06", price: null },
+  { slug: "tracks", badge: "TRACK", labelAr: "تراكات", labelEn: "Tracksuits", labelHe: "טרנינגים", color: "#A8A39A", ink: BRAND.navy, number: "90", price: null },
 ];
+
+/** The version's label in the page language (Hebrew on /he). */
+export const versionLabel = (v: Version, locale: string) => byLocale(locale, v.labelAr, v.labelEn, v.labelHe);
 
 const BY_SLUG = new Map(VERSIONS.map((v) => [v.slug as string, v]));
 
@@ -178,6 +183,8 @@ export type TeamEntry = {
   key: string;
   nameAr: string;
   nameEn: string;
+  /** Hebrew name when the admin filled it (pick() falls back to Arabic). */
+  nameHe: string | null;
   imageUrl: string | null;
   color: string;
   /** One link per version this team appears in, in version order. */
@@ -196,7 +203,7 @@ export function groupTeams(tree: CategoryNode[]): TeamEntry[] {
       const key = teamKey(ch.slug, parent.slug);
       const t =
         map.get(key) ??
-        ({ key, nameAr: ch.nameAr, nameEn: ch.nameEn, imageUrl: null, color: teamColor(key, ch.accentColor), versions: [], productCount: 0 } satisfies TeamEntry);
+        ({ key, nameAr: ch.nameAr, nameEn: ch.nameEn, nameHe: ch.nameHe, imageUrl: null, color: teamColor(key, ch.accentColor), versions: [], productCount: 0 } satisfies TeamEntry);
       t.imageUrl ??= ch.imageUrl;
       if (ch.accentColor && /^#[0-9a-fA-F]{6}$/.test(ch.accentColor)) t.color = ch.accentColor;
       t.versions.push({ slug: ch.slug, version, productCount: ch.productCount });

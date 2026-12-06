@@ -98,7 +98,7 @@ export function TeamStrip({ teams }: { teams: StripTeam[] }) {
           </li>
         ))}
       </ul>
-      {open && <VersionSheet team={open} onClose={() => setOpen(null)} closeLabel={t("إغلاق", "Close")} countLabel={(n) => t(`${n} موديل`, `${n} style${n === 1 ? "" : "s"}`)} />}
+      {open && <VersionSheet team={open} onClose={() => setOpen(null)} closeLabel={t("إغلاق", "Close")} countLabel={(n) => t(`${n} موديل`, `${n} style${n === 1 ? "" : "s"}`, n === 1 ? "דגם אחד" : `${n} דגמים`)} />}
     </>
   );
 }

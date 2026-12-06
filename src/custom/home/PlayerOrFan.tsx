@@ -10,18 +10,18 @@
  */
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { byLocale } from "@/lib/localized";
 import { useT } from "@/lib/use-t";
 import { COMPARE } from "../compare";
-import type { Version } from "../config";
+import { versionLabel, type Version } from "../config";
 import { SECTION, SectionHead } from "./ui";
 
 export function PlayerOrFan({ locale, player, fan }: { locale: string; player: Version; fan: Version }) {
   const t = useT();
-  const ar = locale === "ar";
-  const L = (x: { ar: string; en: string }) => (ar ? x.ar : x.en);
+  const L = (x: { ar: string; en: string; he: string }) => byLocale(locale, x.ar, x.en, x.he);
   const [pos, setPos] = useState(50);
-  const pName = ar ? player.labelAr : player.labelEn;
-  const fName = ar ? fan.labelAr : fan.labelEn;
+  const pName = versionLabel(player, locale);
+  const fName = versionLabel(fan, locale);
 
   return (
     <section className={SECTION} aria-labelledby="ofs-compare">
@@ -55,7 +55,7 @@ export function PlayerOrFan({ locale, player, fan }: { locale: string; player: V
             max={100}
             value={pos}
             onChange={(e) => setPos(Number(e.target.value))}
-            aria-label={t(`قارن: ${pName} مقابل ${fName}`, `Compare: ${pName} vs ${fName}`)}
+            aria-label={t(`قارن: ${pName} مقابل ${fName}`, `Compare: ${pName} vs ${fName}`, `השוואה: ${pName} מול ${fName}`)}
             aria-valuetext={`${pos}% ${pName}`}
             className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
           />

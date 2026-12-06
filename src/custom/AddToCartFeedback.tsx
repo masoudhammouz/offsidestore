@@ -101,13 +101,13 @@ export function AddToCartFeedback({ locale, sourceRect, cartIcon, onDone }: AddT
         <div className="flex flex-col gap-3 p-4">
           <p className="font-head text-lg leading-tight">
             <span className="me-2" dir="ltr">
-              {t("GOOOL!", "GOAL!")}
+              {t("GOOOL!", "GOAL!", "גוווול!")}
             </span>
-            {t("انضاف للسلة ⚽", "Added to cart ⚽")}
+            {t("انضاف للسلة ⚽", "Added to cart ⚽", "נוסף לסל ⚽")}
           </p>
           <div className="flex gap-2">
             <button type="button" onClick={onDone} className="font-head min-h-11 flex-1 rounded-full border-2 border-navy px-4 text-sm">
-              {t("كمّل تسوّق", "Keep shopping")}
+              {t("كمّل تسوّق", "Keep shopping", "המשך קנייה")}
             </button>
             <Link href="/cart" onClick={onDone} className="font-head inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-navy px-4 text-sm text-signal">
               {t("روح للسلة", "Go to cart")}

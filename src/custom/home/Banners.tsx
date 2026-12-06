@@ -15,7 +15,7 @@ import { tr } from "@/lib/t";
 export function Banners({ locale, banners, storeName }: { locale: string; banners: HomeBanner[]; storeName: string }) {
   const t = tr(locale);
   return (
-    <section className="relative" aria-label={t("العروض", "Offers")}>
+    <section className="relative" aria-label={t("العروض", "Offers", "מבצעים")}>
       {/* The Hero holds the page's h1; with banners in its place, keep one (hidden). */}
       <h1 className="sr-only">{storeName}</h1>
       <div className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none]">

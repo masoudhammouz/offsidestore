@@ -11,7 +11,7 @@ export function Loader({ locale, size = "sm" }: LoaderProps) {
   return (
     <div role="status" className={`flex ${size === "md" ? "h-60" : "h-40"} items-center justify-center`}>
       <Ring className="ofs-spin size-14" stroke={8} />
-      <span className="sr-only">{t("جاري التحميل…", "Loading…")}</span>
+      <span className="sr-only">{t("جاري التحميل…", "Loading…", "טוען…")}</span>
     </div>
   );
 }

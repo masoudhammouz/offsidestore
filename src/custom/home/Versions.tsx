@@ -5,18 +5,18 @@
  */
 import { Link } from "@/i18n/navigation";
 import type { CategoryNode } from "@/lib/catalog";
+import { pick } from "@/lib/localized";
 import { tr } from "@/lib/t";
 import { versionNodes } from "../config";
 import { SECTION, SectionHead } from "./ui";
 
 export function Versions({ locale, tree }: { locale: string; tree: CategoryNode[] }) {
   const t = tr(locale);
-  const ar = locale === "ar";
   const versions = versionNodes(tree);
   if (versions.length === 0) return null;
   return (
     <section className={SECTION} aria-labelledby="ofs-versions">
-      <SectionHead id="ofs-versions" eyebrow="DRESSING ROOM" locale={locale} title={t("اختار نسختك", "Pick your version")} />
+      <SectionHead id="ofs-versions" eyebrow="DRESSING ROOM" locale={locale} title={t("اختار نسختك", "Pick your version", "בחרו את הגרסה שלכם")} />
       <ul className="ofs-noscroll flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 sm:px-6 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible">
         {versions.map(({ node, version: v }) => (
           <li key={node.id} className="w-[46%] shrink-0 snap-start sm:w-[30%] lg:w-auto">
@@ -36,10 +36,10 @@ export function Versions({ locale, tree }: { locale: string; tree: CategoryNode[
               <span className="font-head relative w-fit rounded px-1.5 py-0.5 text-[10px] tracking-wider" style={{ background: v.color, color: v.ink }}>
                 {v.badge}
               </span>
-              <span className="font-head relative mt-2 text-lg text-fg">{ar ? node.nameAr : node.nameEn}</span>
+              <span className="font-head relative mt-2 text-lg text-fg">{pick(node, "name", locale)}</span>
               <span className="relative mt-1 flex items-baseline justify-between gap-2">
                 {v.price != null ? <span className="text-base font-bold text-fg">{v.price}₪</span> : <span />}
-                <span className="text-xs text-muted">{t(`${node.productCount} موديل`, `${node.productCount} style${node.productCount === 1 ? "" : "s"}`)}</span>
+                <span className="text-xs text-muted">{t(`${node.productCount} موديل`, `${node.productCount} style${node.productCount === 1 ? "" : "s"}`, node.productCount === 1 ? "דגם אחד" : `${node.productCount} דגמים`)}</span>
               </span>
             </Link>
           </li>

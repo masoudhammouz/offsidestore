@@ -5,9 +5,10 @@ import { formatPrice } from "@/lib/utils";
 
 /** "تبديل خلال يوم من الاستلام" / "Exchange within 1 day of delivery". */
 export function exchangeText(days: number, t: T): string {
-  if (days <= 0) return t("بدون تبديل", "No exchanges");
+  if (days <= 0) return t("بدون تبديل", "No exchanges", "ללא החלפות");
   const ar = days === 1 ? "يوم" : days === 2 ? "يومين" : days <= 10 ? `${days} أيام` : `${days} يوماً`;
-  return t(`تبديل خلال ${ar} من الاستلام`, `Exchange within ${days} day${days === 1 ? "" : "s"} of delivery`);
+  const he = days === 1 ? "יום" : days === 2 ? "יומיים" : `${days} ימים`;
+  return t(`تبديل خلال ${ar} من الاستلام`, `Exchange within ${days} day${days === 1 ? "" : "s"} of delivery`, `החלפה תוך ${he} מהמסירה`);
 }
 
 /** "الضفة الغربية 20 ₪ · القدس 30 ₪ · …" */

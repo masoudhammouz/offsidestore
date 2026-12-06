@@ -50,7 +50,7 @@ export function SizeAssistant(p: SizeAssistantProps) {
       <div className="ofs-rise relative max-h-[88svh] w-full overflow-y-auto rounded-t-2xl border-t border-line bg-surface p-5 pb-8 text-fg sm:w-[400px] sm:rounded-2xl sm:border sm:shadow-xl">
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 id="ofs-size" className="font-head text-xl">
-            {p.assistantEnabled ? t("شو مقاسي؟", "What's my size?") : t("جدول المقاسات", "Size chart")}
+            {p.assistantEnabled ? t("شو مقاسي؟", "What's my size?", "מה המידה שלי?") : t("جدول المقاسات", "Size chart")}
           </h2>
           <button ref={closer} type="button" onClick={p.onClose} aria-label={t("إغلاق", "Close")} className="inline-flex size-11 items-center justify-center rounded-full hover:bg-fg/5">
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
@@ -67,7 +67,7 @@ export function SizeAssistant(p: SizeAssistantProps) {
                   {p.needsHeight && (
                     <Stepper
                       t={t}
-                      label={kids ? t("طول الطفل", "Child's height") : t("طولك", "Height")}
+                      label={kids ? t("طول الطفل", "Child's height", "גובה הילד") : t("طولك", "Height", "גובה")}
                       unit={t("سم", "cm")}
                       value={p.profile.height}
                       start={kids ? 120 : 172}
@@ -77,11 +77,11 @@ export function SizeAssistant(p: SizeAssistantProps) {
                     />
                   )}
                   {p.needsWeight && (
-                    <Stepper t={t} label={t("وزنك", "Weight")} unit={t("كغ", "kg")} value={p.profile.weight} start={70} min={25} max={200} onChange={(weight) => p.onProfileChange({ ...p.profile, weight })} />
+                    <Stepper t={t} label={t("وزنك", "Weight", "משקל")} unit={t("كغ", "kg")} value={p.profile.weight} start={70} min={25} max={200} onChange={(weight) => p.onProfileChange({ ...p.profile, weight })} />
                   )}
                 </div>
                 <fieldset>
-                  <legend className="mb-2 text-sm text-muted">{t("كيف بتحبها؟", "How do you like it?")}</legend>
+                  <legend className="mb-2 text-sm text-muted">{t("كيف بتحبها؟", "How do you like it?", "איזו גזרה אתם אוהבים?")}</legend>
                   <div className="grid grid-cols-3 gap-2">
                     {fits.map(([k, label]) => (
                       <button
@@ -144,12 +144,12 @@ export function SizeAssistant(p: SizeAssistantProps) {
                   <div className="mt-4 flex flex-wrap gap-2">
                     {a.inStock && (
                       <button type="button" onClick={() => p.onPick(a.size)} className="btn-primary min-h-11 flex-1">
-                        {t(`اختار ${a.size}`, `Pick ${a.size}`)}
+                        {t(`اختار ${a.size}`, `Pick ${a.size}`, `בחרו ${a.size}`)}
                       </button>
                     )}
                     {a.alternative?.inStock && (
                       <button type="button" onClick={() => p.onPick(a.alternative!.size)} className="btn-secondary min-h-11 flex-1">
-                        {t(`اختار ${a.alternative.size}`, `Pick ${a.alternative.size}`)}
+                        {t(`اختار ${a.alternative.size}`, `Pick ${a.alternative.size}`, `בחרו ${a.alternative.size}`)}
                       </button>
                     )}
                   </div>
@@ -188,7 +188,7 @@ function Stepper({ t, label, unit, value, start, min, max, onChange }: { t: T; l
     <div className="flex items-center gap-3 rounded-card border border-line bg-page px-3 py-2">
       <span className="w-20 shrink-0 text-sm text-muted">{label}</span>
       <span className="flex flex-1 items-center gap-2">
-        <button type="button" className={btn} onClick={() => step(-1)} disabled={value != null && value <= min} aria-label={t(`${label} ناقص 1`, `${label} minus 1`)}>
+        <button type="button" className={btn} onClick={() => step(-1)} disabled={value != null && value <= min} aria-label={t(`${label} ناقص 1`, `${label} minus 1`, `${label} פחות 1`)}>
           −
         </button>
         <span className="flex min-w-0 flex-1 items-baseline justify-center gap-1">
@@ -203,7 +203,7 @@ function Stepper({ t, label, unit, value, start, min, max, onChange }: { t: T; l
           />
           <span className="text-sm text-muted">{unit}</span>
         </span>
-        <button type="button" className={btn} onClick={() => step(1)} disabled={value != null && value >= max} aria-label={t(`${label} زايد 1`, `${label} plus 1`)}>
+        <button type="button" className={btn} onClick={() => step(1)} disabled={value != null && value >= max} aria-label={t(`${label} زايد 1`, `${label} plus 1`, `${label} ועוד 1`)}>
           +
         </button>
       </span>

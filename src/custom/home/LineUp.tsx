@@ -63,7 +63,7 @@ export function LineUp({ locale, products }: { locale: string; products: Product
         id="ofs-lineup"
         eyebrow={label ? `LINE-UP · ${label}` : "LINE-UP"}
         locale={locale}
-        title={t("تشكيلة اليوم", "Today's line-up")}
+        title={t("تشكيلة اليوم", "Today's line-up", "ההרכב של היום")}
         action={
           <Link href="/shop" className="group shrink-0">
             <MoreLink>{t("كل المنتجات", "All products")}</MoreLink>

@@ -10,10 +10,10 @@ import type { ResolvedCountdown } from "@/lib/home-content";
 import { useT } from "@/lib/use-t";
 
 const UNITS = [
-  { ar: "يوم", en: "Days", div: 86400, mod: Infinity },
-  { ar: "ساعة", en: "Hrs", div: 3600, mod: 24 },
-  { ar: "دقيقة", en: "Min", div: 60, mod: 60 },
-  { ar: "ثانية", en: "Sec", div: 1, mod: 60 },
+  { ar: "يوم", en: "Days", he: "ימים", div: 86400, mod: Infinity },
+  { ar: "ساعة", en: "Hrs", he: "שעות", div: 3600, mod: 24 },
+  { ar: "دقيقة", en: "Min", he: "דקות", div: 60, mod: 60 },
+  { ar: "ثانية", en: "Sec", he: "שניות", div: 1, mod: 60 },
 ];
 
 export function Scoreboard({ countdown, fallbackTitle }: { countdown: ResolvedCountdown; fallbackTitle: string }) {
@@ -48,7 +48,7 @@ export function Scoreboard({ countdown, fallbackTitle }: { countdown: ResolvedCo
         <h2 id="ofs-countdown" className="font-head text-xl text-fg">
           {countdown.title || fallbackTitle}
         </h2>
-        <div className="flex items-start gap-2" dir="ltr" role="timer" aria-label={t("الوقت المتبقي", "Time left")}>
+        <div className="flex items-start gap-2" dir="ltr" role="timer" aria-label={t("الوقت المتبقي", "Time left", "הזמן שנותר")}>
           {UNITS.map((u, i) => (
             <div key={u.en} className="flex flex-col items-center">
               <span
@@ -59,13 +59,13 @@ export function Scoreboard({ countdown, fallbackTitle }: { countdown: ResolvedCo
               >
                 --
               </span>
-              <span className="mt-1 text-[11px] text-muted">{t(u.ar, u.en)}</span>
+              <span className="mt-1 text-[11px] text-muted">{t(u.ar, u.en, u.he)}</span>
             </div>
           ))}
         </div>
         {countdown.href && (
           <a href={countdown.href} className="btn-primary inline-flex min-h-11 items-center rounded-full px-6 text-sm">
-            {t("لا تفوّتها", "Don't miss it")}
+            {t("لا تفوّتها", "Don't miss it", "אל תפספסו")}
           </a>
         )}
       </div>

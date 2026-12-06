@@ -41,6 +41,13 @@
   --ofs-head: var(--ofs-font-head), var(--store-font), system-ui, sans-serif;
 }
 
+/* /he: Changa has no Hebrew letters, and its metric fallback ("Changa Fallback" =
+   local Arial) would draw them before Heebo is reached. Hebrew goes straight to
+   Heebo (core font, Hebrew subset only); Latin/Arabic stay in Changa. */
+html[lang="he"] {
+  --ofs-head: "Changa", "Heebo", var(--store-font), system-ui, sans-serif;
+}
+
 /* ───────────── Palettes ───────────── */
 
 html[data-theme="light"] {

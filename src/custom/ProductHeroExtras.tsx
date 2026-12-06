@@ -17,10 +17,11 @@ import { useEffect, useRef, useState } from "react";
 import type { ProductHeroExtrasProps } from "@/core/custom-types";
 import { Link } from "@/i18n/navigation";
 import { img } from "@/lib/images";
+import { byLocale } from "@/lib/localized";
 import { tr } from "@/lib/t";
 import { isLongSleeveSelected } from "@/lib/sleeve";
 import { COMPARE } from "./compare";
-import { BRAND, inkOn, isNoName, parsePlayer, PLAYER_ATTR, teamColor, versionOf, versionOfSlug, VERSIONS } from "./config";
+import { BRAND, inkOn, isNoName, parsePlayer, PLAYER_ATTR, teamColor, versionLabel, versionOf, versionOfSlug, VERSIONS } from "./config";
 
 const BACK_ALT = /\b(back)\b|ظهر|خلف/i;
 
@@ -48,15 +49,14 @@ export function ProductHeroExtras({ locale, product, selected }: ProductHeroExtr
 
 function Difference({ locale }: { locale: string }) {
   const t = tr(locale);
-  const ar = locale === "ar";
-  const L = (x: { ar: string; en: string }) => (ar ? x.ar : x.en);
+  const L = (x: { ar: string; en: string; he: string }) => byLocale(locale, x.ar, x.en, x.he);
   const [open, setOpen] = useState(false);
   const closer = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const player = versionOf("player-version")!;
   const fan = versionOf("fan-version")!;
-  const pName = ar ? player.labelAr : player.labelEn;
-  const fName = ar ? fan.labelAr : fan.labelEn;
+  const pName = versionLabel(player, locale);
+  const fName = versionLabel(fan, locale);
 
   useEffect(() => {
     if (!open) return;
@@ -167,15 +167,15 @@ function BackPrint({ locale, product, selected }: Pick<ProductHeroExtrasProps, "
   const shirt = isLongSleeveSelected(product.attributes, selected) ? SHIRT_LONG : SHIRT;
 
   const caption = !value
-    ? t("اختار لاعب وشوف الاسم والرقم على ظهر القميص", "Pick a player to see the name and number on the back")
+    ? t("اختار لاعب وشوف الاسم والرقم على ظهر القميص", "Pick a player to see the name and number on the back", "בחרו שחקן כדי לראות את השם והמספר על הגב")
     : plain
-      ? t("ظهر سادة — بدون اسم ولا رقم", "Plain back — no name or number")
-      : t(`على الظهر: ${print?.name} ${print?.number}`, `On the back: ${print?.name} ${print?.number}`);
+      ? t("ظهر سادة — بدون اسم ولا رقم", "Plain back — no name or number", "גב חלק — בלי שם ומספר")
+      : t(`على الظهر: ${print?.name} ${print?.number}`, `On the back: ${print?.name} ${print?.number}`, `על הגב: ${print?.name} ${print?.number}`);
 
   return (
     <details ref={details} className="group rounded-xl border border-line bg-surface">
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-medium [&::-webkit-details-marker]:hidden">
-        {t("شوف طباعة ظهرك", "Preview your print")}
+        {t("شوف طباعة ظهرك", "Preview your print", "תצוגה מקדימה של ההדפסה")}
         <svg viewBox="0 0 24 24" className="size-4 text-muted transition-transform duration-150 group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
           <path d="m6 9 6 6 6-6" />
         </svg>
@@ -225,7 +225,7 @@ function BackPrint({ locale, product, selected }: Pick<ProductHeroExtrasProps, "
         </div>
         <figcaption aria-live="polite" className="text-sm">
           <span className="block text-fg">{caption}</span>
-          {print && <span className="mt-1.5 block text-xs text-muted">{t("الاسم بالإنجليزي زي القميص الأصلي.", "Names are printed in Latin letters, like the real kit.")}</span>}
+          {print && <span className="mt-1.5 block text-xs text-muted">{t("الاسم بالإنجليزي زي القميص الأصلي.", "Names are printed in Latin letters, like the real kit.", "השמות מודפסים באותיות לועזיות, כמו בחולצה המקורית.")}</span>}
         </figcaption>
       </figure>
     </details>

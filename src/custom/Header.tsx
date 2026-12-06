@@ -2,7 +2,8 @@
  * STORE SLOT — OFFSIDE header, calm: solid background, menu, logo, (desktop:
  * version links with teams on hover), then the match clock (home only), theme
  * toggle, search, account (sm+) and cart (data-cart-icon from core
- * HeaderActions). The language switch lives in the menu. Home only: a 2 px,
+ * HeaderActions). Language: globe + code from 640 px (the template's
+ * LanguageMenu, next to the theme toggle), the three languages in the menu. Home only: a 2 px,
  * low-opacity progress line under the header. Nothing else moves here.
  */
 import { preconnect } from "react-dom";
@@ -11,6 +12,7 @@ import type { HeaderProps } from "@/core/custom-types";
 import { pick } from "@/lib/localized";
 import { tr } from "@/lib/t";
 import { HeaderActions } from "@/components/store/header-client";
+import { LanguageMenu } from "@/components/store/language-menu";
 import { Logo } from "./brand";
 import { teamKey, versionNodes } from "./config";
 import { MatchClock, Menu, ScrollLine } from "./header-client";
@@ -30,7 +32,7 @@ export function Header({ locale, storeName: name, logoUrl, categories: tree, sho
           </Link>
         </div>
 
-        <nav aria-label={t("النسخ", "Versions")} className="hidden flex-1 items-center justify-center gap-1 lg:flex">
+        <nav aria-label={t("النسخ", "Versions", "גרסאות")} className="hidden flex-1 items-center justify-center gap-1 lg:flex">
           {versions.map(({ node }) => (
             <div key={node.id} className="group relative">
               <Link href={`/c/${node.slug}`} className="block rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-fg/5">
@@ -56,6 +58,7 @@ export function Header({ locale, storeName: name, logoUrl, categories: tree, sho
 
         <div className="flex items-center">
           <MatchClock />
+          <LanguageMenu />
           {themeToggle}
           <HeaderActions />
         </div>
