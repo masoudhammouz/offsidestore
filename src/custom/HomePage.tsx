@@ -1,11 +1,14 @@
 /**
  * STORE SLOT — OFFSIDE home page, "Matchday, calm". Fixed order:
- *   Hero · (countdown, only when set) · Versions (dressing-room boards) ·
+ *   Hero or Banners · (countdown, only when set) · Versions (dressing-room boards) ·
  *   Pick your team · Today's line-up (the pitch, main featured) · Latest ·
  *   Player or fan? (slider) · Trust strip
  * The admin's section switches (Settings → Look & colors) still turn them off:
- * hero, countdown, categories → versions + teams, featured → line-up,
- * new → latest, trust-bar. Banners and best sellers are not shown here.
+ * hero, banners, countdown, categories → versions + teams, featured → line-up,
+ * new → latest, trust-bar. Best sellers are not shown here.
+ * Banners take the Hero's place at the top when at least one is shown
+ * (active, in its dates, "banners" switch on); with none, the Hero is back.
+ * More than one = a slider (home/Banners.tsx), one = a static image.
  * The line-up is a 4-3-3 pitch (store option "pitch-layout", on by default; off = grid).
  * Spacing: 64 px between sections on phones, 96 px on desktop (home/ui.tsx SECTION).
  */
@@ -16,6 +19,7 @@ import { tr } from "@/lib/t";
 import { ProductGrid } from "@/components/store/product-card";
 import { ProductCard } from "./ProductCard";
 import { groupTeams, versionOf } from "./config";
+import { Banners } from "./home/Banners";
 import { Hero } from "./home/Hero";
 import { LineUp } from "./home/LineUp";
 import { PlayerOrFan } from "./home/PlayerOrFan";
@@ -26,7 +30,7 @@ import { Versions } from "./home/Versions";
 import { MoreLink, SECTION, SectionHead } from "./home/ui";
 
 export function HomePage(props: HomePageProps) {
-  const { locale, settings: s, tagline, sections, hero, countdown, categoryTree, newArrivals, featured, bestSellers, zones, exchangeDays, extra } = props;
+  const { locale, settings: s, storeName, tagline, sections, hero, banners, countdown, categoryTree, newArrivals, featured, bestSellers, zones, exchangeDays, extra } = props;
   const t = tr(locale);
   const ar = locale === "ar";
   const on = (k: (typeof sections)[number]) => sections.includes(k);
@@ -54,7 +58,11 @@ export function HomePage(props: HomePageProps) {
 
   return (
     <>
-      {on("hero") && <Hero locale={locale} hero={hero} tagline={tagline} />}
+      {on("banners") && banners.length > 0 ? (
+        <Banners locale={locale} banners={banners} storeName={storeName} />
+      ) : (
+        on("hero") && <Hero locale={locale} hero={hero} tagline={tagline} />
+      )}
 
       {on("countdown") && countdown && <Scoreboard countdown={countdown} fallbackTitle={t("المباراة الجاية", "Next match")} />}
 
